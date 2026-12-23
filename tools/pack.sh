@@ -75,6 +75,11 @@ start "" "http://127.0.0.1:%PORT%/"
 echo 引擎在 http://127.0.0.1:%PORT/ 上跑着，关掉这个窗口就会停。
 pause
 BAT
+# 关键：Windows 的 cmd.exe 解析 .bat 要求 CRLF 换行；LF 会导致 "不是内部或外部命令" 一类的报错。
+sed -i 's/\r$//; s/$/\r/' "$win/$NAME/启动游戏.bat"
+grep -q $'\r' "$win/$NAME/启动游戏.bat" || { echo "!! 启动游戏.bat 还是 LF"; exit 1; }
+# zip 是“更新”语义：不先删会把上一轮的旧条目（已删除的文件）留在包里。
+rm -f "$dist/diaoxiedazuozhan-${VER}-windows-x86_64.zip"
 (cd "$win" && zip -qr "$dist/diaoxiedazuozhan-${VER}-windows-x86_64.zip" "$NAME")
 echo "windows-> $dist/diaoxiedazuozhan-${VER}-windows-x86_64.zip"
 
