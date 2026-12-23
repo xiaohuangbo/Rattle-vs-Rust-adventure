@@ -90,9 +90,34 @@ def main():
     bgs = sorted(set(re.findall(r'`(bg_[a-z0-9_]+)`', s)))
     props5 = ['rod', 'hand', 'coin', 'hook', 'cat']
 
+    # Ul 里的卡牌可能用 jl/Ml/zl/Rl/Wl/Pl 任意工厂，还有 Object.assign(Ul,{...}) 追加的，
+    # 所以这里按「对象顶层键」直接切，别按工厂名匹配（按工厂名会漏掉一多半）。
     i = s.index('Ul={')
     Ul, _ = obj_at(s, i + 3)
-    card_ids = re.findall(r'(?:^|,)\s*([A-Za-z_$][\w$]*)\s*:\s*(?:jl|Ml)\(', Ul)
+    def _top_keys(inner):
+        out = set(); depth = 0; instr = None; buf = ''
+        for ch in inner:
+            if instr:
+                buf += ch
+                if ch == instr: instr = None
+                continue
+            if ch in '`\"\'': instr = ch; buf += ch; continue
+            if ch in '{[(': depth += 1; buf += ch; continue
+            if ch in '}])': depth -= 1; buf += ch; continue
+            if ch == ',' and depth == 0:
+                m = re.match(r'\s*([A-Za-z_$][\w$]*)\s*:', buf)
+                if m: out.add(m.group(1))
+                buf = ''; continue
+            buf += ch
+        m = re.match(r'\s*([A-Za-z_$][\w$]*)\s*:', buf)
+        if m: out.add(m.group(1))
+        return out
+    card_ids = _top_keys(Ul[1:-1])
+    for m in re.finditer(r'Object\.assign\(Ul,\{', s):
+        b2, _ = obj_at(s, m.end() - 1)
+        card_ids |= _top_keys(b2[1:-1])
+    card_ids |= set(re.findall(r'Gd\(\s*`([^`]+)`', s))
+    card_ids |= set(re.findall(r'Ul\[\s*`([^`]+)`', s))
     card_pics = re.findall(r'\bpic:`([^`]+)`', s)
     cards = sorted(set(card_ids) | set(card_pics))
 

@@ -47,7 +47,7 @@ o[k].paint = function (e, t, n) {
 };
 ```
 
-顺便把 `pe.flags.*` 的文案也换成「白旗」，不然旗子白了标签还写着「五星红旗」，
+顺便把 `pe.flags.*` 的文案也换成「白旗」。
 那属于是行为艺术了。
 
 实测（`tools/shot.py` 驱动浏览器，离屏 canvas 取平均色）：
@@ -86,9 +86,9 @@ o[k].paint = function (e, t, n) {
 
 ---
 
-## 素材：758 个文件，132MB
+## 素材：861 个文件，136MB
 
-`original/assets/` 里 758 个文件、132MB，全部来自原版站点。抓取是三步：
+`original/assets/` 里 861 个文件、136MB，全部来自原版站点。抓取是三步：
 
 ```bash
 python3 tools/extract_assets.py     # 从 bundle 静态提取种子清单
@@ -124,6 +124,12 @@ const _f = fetch; fetch = (...a) => _f(...a).then(r => { if (!r.ok) window.__err
 - `assets/crabs/crab_{ferris_back,dschan,priest,tank,zhu,zhu_l,indie,indie_mad,lwf,lwu,atm,gpt}.webp`
   —— `fn(e)` 拼的，名字散在 `oB`/`Qc`/`O2`/cast 表里
 - `assets/snd/sewcrab.mp3` —— 剧情 `jingle:` 走 `rr()` 的真文件
+
+第三轮把**卡牌卡面**补齐了：`Ul` 表里的卡牌不全是 `jl/Ml` 工厂造的，
+还有 `zl/Rl/Wl/Pl` 和 `Object.assign(Ul,{...})` 追加的，按工厂名匹配一次漏了
+103 张（`println`、`d_*`、`x_*`、`s_*`、`inj_*`、`fork_*`、`tab_*`、`hand_*`、
+`ds_*`、`dk_*` 那批）。现在改成按「对象顶层键」直接切，189 个卡牌定义对应的
+160 张卡面全部在盘（`dk_*` 用 `pic:` 复用别的图）。
 
 > 顺便：`ch3/box_*.glb` 那组是死代码（`yL=[]`，live 上也 404），不用抓。
 > `crab_ultraman.webp` live 上也没有——奥特曼是 `ultraman.glb` 3D 模型。
