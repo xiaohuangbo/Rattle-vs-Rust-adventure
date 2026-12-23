@@ -169,9 +169,34 @@ fn main() {
             let _ = http::write_response(&mut stream, &http::Response::text(400, "bad upgrade"));
             continue;
         }
+        // /connect 转到 helper 的配置页（用实际的 upstream 端口，不能写死）。
+        if !up_host.is_empty() && (req.path == "/connect" || req.path == "/connect/") {
+            let mut html = String::from("<!doctype html><meta charset=\"utf-8\"><title>连接官方服务器</title>");
+            html.push_str("<meta http-equiv=\"refresh\" content=\"0;url=http://");
+            html.push_str(&up_host);
+            html.push(':');
+            html.push_str(&up_port.to_string());
+            html.push_str("/connect\">");
+            html.push_str("<p>正在打开连接配置页…… 如果没跳转，点 <a href=\"http://");
+            html.push_str(&up_host);
+            html.push(':');
+            html.push_str(&up_port.to_string());
+            html.push_str("/connect\">这里</a>。</p>");
+            let _ = http::write_response(&mut stream, &http::Response::html(&html));
+            continue;
+        }
+        // 官方后端模式下，OAuth 入口不转发：回调固定回 cubk.cn，本地拿不到会话。
+        // 直接把人带到 /connect，用自动捕获一次登录搞定。
+        if !up_host.is_empty() && req.path.starts_with("/api/auth/") {
+            let mut html = String::from("<!doctype html><meta charset=\"utf-8\"><title>登录 钓蟹大冒险</title>");
+            html.push_str("<meta http-equiv=\"refresh\" content=\"0;url=/connect\">");
+            html.push_str("<p>正在打开登录页…… 如果没跳转，点 <a href=\"/connect\">这里</a>。</p>");
+            let _ = http::write_response(&mut stream, &http::Response::html(&html));
+            continue;
+        }
         let res = if !up_host.is_empty() && req.path.starts_with("/api/") {
             match proxy::http_forward(&up_host, up_port, &req.method, &req.path, &req.body) {
-                Some((status, body)) => proxy::to_response(status, &body),
+                Some((status, headers, body)) => proxy::to_response(status, &headers, &body),
                 None => http::Response::json("{\"error\":\"upstream down\"}"),
             }
         } else {

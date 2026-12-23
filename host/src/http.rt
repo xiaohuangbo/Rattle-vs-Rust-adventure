@@ -19,6 +19,8 @@ pub struct Response {
     pub status: u16,
     pub content_type: String,
     pub body: Vec<u8>,
+    /// 额外响应头（Location / Set-Cookie 这些代理必须原样转发的）。
+    pub headers: Vec<(String, String)>,
 }
 
 impl Response {
@@ -27,6 +29,7 @@ impl Response {
             status,
             content_type: String::from("text/plain; charset=utf-8"),
             body: body.as_bytes().to_vec(),
+            headers: Vec::new(),
         }
     }
 
@@ -35,6 +38,7 @@ impl Response {
             status: 200,
             content_type: String::from("application/json; charset=utf-8"),
             body: body.as_bytes().to_vec(),
+            headers: Vec::new(),
         }
     }
 
@@ -43,7 +47,14 @@ impl Response {
             status: 200,
             content_type: String::from("text/html; charset=utf-8"),
             body: body.as_bytes().to_vec(),
+            headers: Vec::new(),
         }
+    }
+
+    /// 追加一个响应头。
+    pub fn with_header(mut self, name: &str, value: &str) -> Response {
+        self.headers.push((String::from(name), String::from(value)));
+        self
     }
 
     pub fn bytes(content_type: &str, body: Vec<u8>) -> Response {
@@ -51,6 +62,7 @@ impl Response {
             status: 200,
             content_type: String::from(content_type),
             body,
+            headers: Vec::new(),
         }
     }
 }
@@ -168,13 +180,22 @@ fn reason(status: u16) -> &'static str {
 
 /// 把响应写回连接。
 pub fn write_response(stream: &mut TcpStream, res: &Response) -> std::io::Result<()> {
-    let head = format!(
-        "HTTP/1.1 {} {}\r\nContent-Type: {}\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n",
+    let mut head = format!(
+        "HTTP/1.1 {} {}\r\nContent-Type: {}\r\nContent-Length: {}\r\n",
         res.status,
         reason(res.status),
         res.content_type,
         res.body.len()
     );
+    let mut i = 0;
+    while i < res.headers.len() {
+        head.push_str(&res.headers[i].0);
+        head.push_str(": ");
+        head.push_str(&res.headers[i].1);
+        head.push_str("\r\n");
+        i += 1;
+    }
+    head.push_str("Cache-Control: no-store\r\nConnection: close\r\n\r\n");
     stream.write_all(head.as_bytes())?;
     stream.write_all(&res.body)?;
     stream.flush()

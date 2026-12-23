@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" font-family="WenQuanYi Zen Hei, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 z" fill="#5a5d6b"/>
+    </marker>
+    <marker id="arR" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="900" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="640" y="52" text-anchor="middle" font-size="26" font-weight="bold" fill="#1b1f3b">钓蟹大冒险 · 官方后端接入</text>
+  <text x="640" y="80" text-anchor="middle" font-size="14" fill="#7a7d8b">账号 / 多人房间 / 在线聊天 走 cubk.cn，画面仍是本地原版前端</text>
+
+  <!-- ============ 第一部分：为什么需要代理 ============ -->
+  <text x="60" y="128" font-size="17" font-weight="bold" fill="#1b1f3b">一、为什么中间要有个 Python 代理</text>
+
+  <rect x="60" y="146" width="560" height="96" rx="8" fill="#fdf2f2" stroke="#e6b0aa"/>
+  <text x="80" y="176" font-size="14" fill="#922b21" font-weight="bold">官方只认一个来源</text>
+  <text x="80" y="200" font-size="13" fill="#4a4d5b">Origin: https://cubk.cn        →  200 / 101  ✓</text>
+  <text x="80" y="222" font-size="13" fill="#4a4d5b">Origin: http://127.0.0.1:8787  →  403 origin  ✗</text>
+
+  <rect x="660" y="146" width="560" height="96" rx="8" fill="#f0f4ff" stroke="#b9c8f0"/>
+  <text x="680" y="176" font-size="14" fill="#1f3f8f" font-weight="bold">Rattle 引擎干不了这活</text>
+  <text x="680" y="200" font-size="13" fill="#4a4d5b">std 里没有 TLS，std::process 只有 exit / id</text>
+  <text x="680" y="222" font-size="13" fill="#4a4d5b">起不了 curl，也做不了 HTTPS</text>
+
+  <!-- ============ 第二部分：架构 ============ -->
+  <text x="60" y="292" font-size="17" font-weight="bold" fill="#1b1f3b">二、实际链路</text>
+
+  <!-- 浏览器 -->
+  <rect x="60" y="312" width="220" height="104" rx="10" fill="#eef6ff" stroke="#7aa7e0" stroke-width="1.5"/>
+  <text x="170" y="344" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f3f8f">浏览器</text>
+  <text x="170" y="368" text-anchor="middle" font-size="13" fill="#4a4d5b">127.0.0.1:8787</text>
+  <text x="170" y="392" text-anchor="middle" font-size="12" fill="#7a7d8b">原版 Vue + three.js</text>
+
+  <!-- 引擎 -->
+  <rect x="340" y="312" width="240" height="104" rx="10" fill="#eefaf0" stroke="#7bbf8a" stroke-width="1.5"/>
+  <text x="460" y="344" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a6b32">Rattle 引擎</text>
+  <text x="460" y="368" text-anchor="middle" font-size="13" fill="#4a4d5b">静态文件 + 明文转发</text>
+  <text x="460" y="392" text-anchor="middle" font-size="12" fill="#7a7d8b">host/src/proxy.rt</text>
+
+  <!-- helper -->
+  <rect x="640" y="312" width="260" height="104" rx="10" fill="#fff8e6" stroke="#e0b34d" stroke-width="1.5"/>
+  <text x="770" y="344" text-anchor="middle" font-size="16" font-weight="bold" fill="#8a6100">upstream.py</text>
+  <text x="770" y="368" text-anchor="middle" font-size="13" fill="#4a4d5b">TLS + Origin 伪装</text>
+  <text x="770" y="392" text-anchor="middle" font-size="12" fill="#7a7d8b">:8788 · 纯标准库</text>
+
+  <!-- 官方 -->
+  <rect x="960" y="312" width="260" height="104" rx="10" fill="#f3eefc" stroke="#a98fd0" stroke-width="1.5"/>
+  <text x="1090" y="344" text-anchor="middle" font-size="16" font-weight="bold" fill="#5b3d8f">cubk.cn</text>
+  <text x="1090" y="368" text-anchor="middle" font-size="13" fill="#4a4d5b">官方后端</text>
+  <text x="1090" y="392" text-anchor="middle" font-size="12" fill="#7a7d8b">账号 / 房间 / 聊天</text>
+
+  <!-- 箭头 -->
+  <line x1="280" y1="364" x2="336" y2="364" stroke="#5a5d6b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="308" y="352" text-anchor="middle" font-size="11" fill="#5a5d6b">明文</text>
+
+  <line x1="580" y1="364" x2="636" y2="364" stroke="#5a5d6b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="608" y="352" text-anchor="middle" font-size="11" fill="#5a5d6b">明文</text>
+
+  <line x1="900" y1="364" x2="956" y2="364" stroke="#c0392b" stroke-width="1.8" marker-end="url(#arR)"/>
+  <text x="928" y="352" text-anchor="middle" font-size="11" fill="#c0392b" font-weight="bold">TLS</text>
+
+  <!-- 三条链路 -->
+  <rect x="60" y="444" width="1160" height="86" rx="8" fill="#fafbfc" stroke="#e3e6ec"/>
+  <text x="80" y="470" font-size="13" font-weight="bold" fill="#1b1f3b">三条链路</text>
+  <text x="80" y="494" font-size="12.5" fill="#4a4d5b">REST    /api/*            账号、存档、创建房间</text>
+  <text x="80" y="516" font-size="12.5" fill="#4a4d5b">大厅 WS /api/hall         在线列表 + 大厅聊天</text>
+  <text x="470" y="494" font-size="12.5" fill="#4a4d5b">房间 WS /api/ws/&lt;房间号&gt;  座位、准备、对局中继</text>
+  <text x="470" y="516" font-size="12.5" fill="#4a4d5b">静态    /                  原版前端 + 192 个加密 pak</text>
+
+  <!-- ============ 第三部分：登录流程 ============ -->
+  <text x="60" y="580" font-size="17" font-weight="bold" fill="#1b1f3b">三、登录：只登一次</text>
+
+  <!-- 为什么不能直接点 GitHub -->
+  <rect x="60" y="598" width="1160" height="58" rx="8" fill="#fdf2f2" stroke="#e6b0aa"/>
+  <text x="80" y="622" font-size="13" fill="#922b21" font-weight="bold">为什么不能直接点「用 GitHub 登录」？</text>
+  <text x="80" y="644" font-size="12.5" fill="#4a4d5b">OAuth 回调地址写死在官方：redirect_uri = https://cubk.cn/rust-adventure/api/auth/github。登录完 cookie 落在 cubk.cn 域上，本地 127.0.0.1 拿不到——这是同源策略，不是 bug。</text>
+
+  <!-- 五个步骤 -->
+  <g>
+    <circle cx="150" cy="700" r="20" fill="#3574f0"/>
+    <text x="150" y="706" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">1</text>
+    <text x="150" y="742" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b1f3b">打开 /connect</text>
+    <text x="150" y="762" text-anchor="middle" font-size="11.5" fill="#7a7d8b">127.0.0.1:8787/connect</text>
+  </g>
+  <line x1="176" y1="700" x2="248" y2="700" stroke="#5a5d6b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <g>
+    <circle cx="330" cy="700" r="20" fill="#3574f0"/>
+    <text x="330" y="706" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2</text>
+    <text x="330" y="742" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b1f3b">点「自动捕获」</text>
+    <text x="330" y="762" text-anchor="middle" font-size="11.5" fill="#7a7d8b">选 Firefox / Chrome / Edge</text>
+  </g>
+  <line x1="356" y1="700" x2="428" y2="700" stroke="#5a5d6b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <g>
+    <circle cx="510" cy="700" r="20" fill="#3574f0"/>
+    <text x="510" y="706" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">3</text>
+    <text x="510" y="742" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b1f3b">窗口里登录</text>
+    <text x="510" y="762" text-anchor="middle" font-size="11.5" fill="#7a7d8b">GitHub / Google 都行</text>
+  </g>
+  <line x1="536" y1="700" x2="608" y2="700" stroke="#5a5d6b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <g>
+    <circle cx="690" cy="700" r="20" fill="#3574f0"/>
+    <text x="690" y="706" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">4</text>
+    <text x="690" y="742" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b1f3b">Python 读 cookie</text>
+    <text x="690" y="762" text-anchor="middle" font-size="11.5" fill="#7a7d8b">BiDi / CDP，HttpOnly 也能读</text>
+  </g>
+  <line x1="716" y1="700" x2="788" y2="700" stroke="#5a5d6b" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <g>
+    <circle cx="870" cy="700" r="20" fill="#1a7f37"/>
+    <text x="870" y="706" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">5</text>
+    <text x="870" y="742" text-anchor="middle" font-size="13" font-weight="bold" fill="#1b1f3b">自动跳回游戏</text>
+    <text x="870" y="762" text-anchor="middle" font-size="11.5" fill="#7a7d8b">127.0.0.1:8787（不是 8788）</text>
+  </g>
+
+  <!-- 底部提示 -->
+  <rect x="60" y="800" width="1160" height="72" rx="8" fill="#f7f8fa" stroke="#e3e6ec"/>
+  <text x="80" y="826" font-size="12.5" fill="#4a4d5b" font-weight="bold">手动粘贴也行（万一浏览器都装不上）</text>
+  <text x="80" y="848" font-size="12" fill="#7a7d8b">F12 → Application → Cookies → https://cubk.cn → 复制会话 cookie（名字类似 crab_session）→ 粘到 /connect</text>
+  <text x="80" y="866" font-size="12" fill="#7a7d8b">注意：cookie 会过期。页面上的「当前状态」会打官方 /api/me 验一次，显示「未登录」就是 cookie 失效了，重新捕获一次。</text>
+</svg>

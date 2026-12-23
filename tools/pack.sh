@@ -29,6 +29,9 @@ assemble() {
     cp "$here/tools/upstream.py" "$dir/$NAME/upstream.py" 2>/dev/null || true
     # cookie 自动捕获：Firefox 走 BiDi，Chrome/Edge 走 CDP。
     cp "$here/tools/capture_cookie.py" "$dir/$NAME/capture_cookie.py" 2>/dev/null || true
+    # 说明图（/connect 页和 README 用）。
+    mkdir -p "$dir/$NAME/docs"
+    cp "$here/docs/architecture.png" "$dir/$NAME/docs/architecture.png" 2>/dev/null || true
 }
 
 # ---------------------------------------------------------------- Linux
@@ -49,7 +52,7 @@ UP_ARG=""
 # 官方后端代理：有 python3 就起，没有就退回本地模式（离线单人）。
 if command -v python3 >/dev/null 2>&1 && [ -f upstream.py ]; then
     echo "正在启动官方后端代理……"
-    python3 upstream.py --port "$UP_PORT" >/dev/null 2>&1 &
+    python3 upstream.py --port "$UP_PORT" --game-url "http://127.0.0.1:$PORT/" >/dev/null 2>&1 &
     UP_PID=$!
     sleep 0.8
     UP_ARG="--upstream 127.0.0.1:$UP_PORT"
@@ -97,7 +100,7 @@ rem 官方后端代理：有 python 就起，没有就退回本地模式。
 where python >nul 2>nul
 if %errorlevel%==0 if exist upstream.py (
     echo 正在启动官方后端代理……
-    start "" /b python upstream.py --port %UP_PORT%
+    start "" /b python upstream.py --port %UP_PORT% --game-url http://127.0.0.1:%PORT%/
     timeout /t 1 >nul
     set "UP_ARG=--upstream 127.0.0.1:%UP_PORT%"
     echo 账号 / 房间 / 聊天走官方服务器。

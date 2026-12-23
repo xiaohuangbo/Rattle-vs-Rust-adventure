@@ -12,8 +12,9 @@ use crate::http::{self, Response};
 use std::io::{Read, Write};
 use std::net::TcpStream;
 
-/// 转发一个 HTTP 请求到 helper。返回 (状态码, 响应体)。
-pub fn http_forward(host: &str, port: u16, method: &str, path: &str, body: &str) -> Option<(u16, String)> {
+/// 转发一个 HTTP 请求到 helper。返回 (状态码, 响应头, 响应体)。
+pub fn http_forward(host: &str, port: u16, method: &str, path: &str, body: &str)
+    -> Option<(u16, Vec<(String, String)>, String)> {
     let addr = format!("{}:{}", host, port);
     let mut s = match TcpStream::connect(addr.as_str()) {
         Ok(s) => s,
@@ -64,7 +65,33 @@ pub fn http_forward(host: &str, port: u16, method: &str, path: &str, body: &str)
     if let Some(code) = parts.next() {
         status = code.parse().unwrap_or(502);
     }
-    Some((status, String::from_utf8_lossy(body_bytes).to_string()))
+
+    // 响应头：Location / Set-Cookie 必须原样转给浏览器。
+    let mut headers: Vec<(String, String)> = Vec::new();
+    for line in head.split("\r\n") {
+        if line.is_empty() || line.starts_with("HTTP/") {
+            continue;
+        }
+        let mut at: Option<usize> = None;
+        let mut k = 0;
+        while k < line.len() {
+            if line.as_bytes()[k] == b':' {
+                at = Some(k);
+                break;
+            }
+            k += 1;
+        }
+        if let Some(colon) = at {
+            let name = line[..colon].trim().to_string();
+            let value = line[colon + 1..].trim().to_string();
+            let low = name.to_lowercase();
+            if low == "location" || low == "set-cookie" || low == "cache-control" {
+                headers.push((name, value));
+            }
+        }
+    }
+
+    Some((status, headers, String::from_utf8_lossy(body_bytes).to_string()))
 }
 
 fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
@@ -89,10 +116,15 @@ fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     None
 }
 
-/// 把引擎的响应包成 helper 的响应。
-pub fn to_response(status: u16, body: &str) -> Response {
+/// 把 helper 的响应包成引擎的响应（带上 Location / Set-Cookie）。
+pub fn to_response(status: u16, headers: &Vec<(String, String)>, body: &str) -> Response {
     let mut r = Response::json(body);
     r.status = status;
+    let mut i = 0;
+    while i < headers.len() {
+        r.headers.push((headers[i].0.clone(), headers[i].1.clone()));
+        i += 1;
+    }
     r
 }
 

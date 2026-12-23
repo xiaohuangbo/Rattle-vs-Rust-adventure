@@ -632,13 +632,6 @@ pub fn handle(game: &mut Game, method: &str, target: &str, body: &str, web: &str
     if path.starts_with("/auth/device/") {
         return device_claim(game, &path[13..]);
     }
-    // 官方后端模式下，/connect 转到 helper 的登录配置页。
-    if path == "/connect" || path == "/connect/" {
-        let mut html = String::from("<!doctype html><meta charset=\"utf-8\"><title>连接官方服务器</title>");
-        html.push_str("<meta http-equiv=\"refresh\" content=\"0;url=http://127.0.0.1:8788/connect\">");
-        html.push_str("<p>正在打开连接配置页…… 如果没跳转，点 <a href=\"http://127.0.0.1:8788/connect\">这里</a>。</p>");
-        return Response::html(&html);
-    }
     // 原版前端用 /cdn-cgi/trace 判断就近节点（Cloudflare 才有）。
     // 本地包没有 CDN，直接回 loc=CN，省掉一次 404 和 8 秒超时。
     if path == "/cdn-cgi/trace" {

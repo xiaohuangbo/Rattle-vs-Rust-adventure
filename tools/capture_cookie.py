@@ -42,8 +42,13 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-STATE_FILE = os.path.join(ROOT, 'build', 'upstream.json')
-PROFILE_DIR = os.path.join(ROOT, 'build', 'login-profile')
+# 仓库里脚本在 tools/ 下，状态放仓库根的 build/；
+# 打包后脚本在包根，状态就放包根的 build/。
+if os.path.basename(HERE) == 'tools':
+    STATE_FILE = os.path.join(ROOT, 'build', 'upstream.json')
+else:
+    STATE_FILE = os.path.join(HERE, 'build', 'upstream.json')
+PROFILE_DIR = os.path.join(os.path.dirname(STATE_FILE), 'login-profile')
 LOGIN_URL = 'https://cubk.cn/rust-adventure/'
 
 # OAuth 流程的中间态，不是会话本身。
