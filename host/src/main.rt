@@ -9,12 +9,44 @@
 mod content;
 mod http;
 mod json;
+mod proxy;
 mod state;
+mod ws;
 
 use std::env;
 use std::fs;
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
+use std::sync::{Arc, Mutex};
+
+// 可行性探针：线程 + 互斥锁 + 条件变量。多人模式要靠这套地基。
+fn probe_threads() {
+    use std::sync::{Arc, Condvar, Mutex};
+    use std::thread;
+    let lock = Arc::new((Mutex::new(Vec::<String>::new()), Condvar::new()));
+    let mut handles = Vec::new();
+    let id = |n: usize| -> String { String::from("t") + &(n as u64 + 1).to_string() };
+    let mut k = 0;
+    while k < 3 {
+        let shared = Arc::clone(&lock);
+        let name = id(k);
+        handles.push(thread::Builder::new().name(name.clone()).spawn(move || {
+            let (m, cv) = &*shared;
+            {
+                let mut g = m.lock().unwrap();
+                g.push(name);
+            }
+            cv.notify_one();
+        }).unwrap());
+        k += 1;
+    }
+    for h in handles {
+        let _ = h.join();
+    }
+    let g = lock.0.lock().unwrap();
+    println!("probe: {} 个线程写入了 {:?}", g.len(), &g[..]);
+    assert_eq!(g.len(), 3);
+}
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
@@ -22,6 +54,9 @@ fn main() {
     let mut web = String::from("web");
     let mut save = String::from("crab.save");
     let mut selftest = false;
+    let mut probe = false;
+    // 官方后端：--upstream 127.0.0.1:8788（tools/upstream.py）
+    let mut upstream = String::new();
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
@@ -44,9 +79,21 @@ fn main() {
                 }
             }
             "--selftest" => selftest = true,
+            "--probe" => probe = true,
+            "--upstream" => {
+                i += 1;
+                if i < args.len() {
+                    upstream = args[i].clone();
+                }
+            }
             _ => {}
         }
         i += 1;
+    }
+
+    if probe {
+        probe_threads();
+        return;
     }
 
     if selftest {
@@ -66,6 +113,22 @@ fn main() {
     println!("按 Ctrl-C 关掉。");
 
     let mut game = state::Game::new(save);
+    let world = Arc::new(Mutex::new(ws::World::new()));
+    let mut up_host = String::new();
+    let mut up_port: u16 = 0;
+    if !upstream.is_empty() {
+        match upstream.rfind(':') {
+            Some(at) => {
+                up_host = upstream[..at].to_string();
+                up_port = upstream[at + 1..].parse().unwrap_or(8788);
+            }
+            None => {
+                up_host = upstream.clone();
+                up_port = 8788;
+            }
+        }
+        println!("官方后端：{}:{}（账号 / 房间 / 聊天走这里）", up_host, up_port);
+    }
     for stream in listener.incoming() {
         let mut stream = match stream {
             Ok(s) => s,
@@ -75,7 +138,45 @@ fn main() {
             Some(r) => r,
             None => continue,
         };
-        let res = state::handle(&mut game, &req.method, &req.path, &req.body, &web);
+        // WebSocket：大厅聊天 + 房间同步。握手成功后这条连接就归 ws 模块。
+        if http::is_upgrade(&req) {
+            if !up_host.is_empty() {
+                // 官方后端：先跟浏览器握手，再把帧桥到 helper。
+                if ws::handshake(&mut stream, &req.head).is_some() {
+                    let h = up_host.clone();
+                    let p = req.path.clone();
+                    let _ = std::thread::Builder::new()
+                        .name(String::from("ws-up"))
+                        .spawn(move || {
+                            proxy::bridge(stream, &h, up_port, &p);
+                        });
+                    continue;
+                }
+                let _ = http::write_response(&mut stream, &http::Response::text(400, "bad upgrade"));
+                continue;
+            }
+            if ws::handshake(&mut stream, &req.head).is_some() {
+                let w = Arc::clone(&world);
+                let path = req.path.clone();
+                // 每条连接一个线程：大厅可以挂很多人，房间要对局事件实时中继。
+                let _ = std::thread::Builder::new()
+                    .name(String::from("ws"))
+                    .spawn(move || {
+                        ws::serve(stream, &path, w);
+                    });
+                continue;
+            }
+            let _ = http::write_response(&mut stream, &http::Response::text(400, "bad upgrade"));
+            continue;
+        }
+        let res = if !up_host.is_empty() && req.path.starts_with("/api/") {
+            match proxy::http_forward(&up_host, up_port, &req.method, &req.path, &req.body) {
+                Some((status, body)) => proxy::to_response(status, &body),
+                None => http::Response::json("{\"error\":\"upstream down\"}"),
+            }
+        } else {
+            state::handle(&mut game, &req.method, &req.path, &req.body, &web, &world)
+        };
         let _ = http::write_response(&mut stream, &res);
     }
 }

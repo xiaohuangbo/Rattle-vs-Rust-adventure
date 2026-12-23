@@ -1,0 +1,330 @@
+//! 上游转发：把 /api/* 和 WebSocket 明文转给本地的官方代理（tools/upstream.py）。
+//!
+//! 为什么要多这一层：
+//!   Rattle 引擎没有 TLS，std::process 也只有 exit/id，起不了 curl。
+//!   所以 TLS 和 Origin 伪装放在 Python helper 里，引擎只做明文转发。
+//!
+//!    浏览器 ──明文──> 引擎 ──明文──> helper ──TLS──> cubk.cn
+
+#![dialect(Rust)]
+
+use crate::http::{self, Response};
+use std::io::{Read, Write};
+use std::net::TcpStream;
+
+/// 转发一个 HTTP 请求到 helper。返回 (状态码, 响应体)。
+pub fn http_forward(host: &str, port: u16, method: &str, path: &str, body: &str) -> Option<(u16, String)> {
+    let addr = format!("{}:{}", host, port);
+    let mut s = match TcpStream::connect(addr.as_str()) {
+        Ok(s) => s,
+        Err(_) => return None,
+    };
+    let mut req = String::new();
+    req.push_str(method);
+    req.push(' ');
+    req.push_str(path);
+    req.push_str(" HTTP/1.1\r\nHost: ");
+    req.push_str(&addr);
+    req.push_str("\r\nContent-Type: application/json\r\nContent-Length: ");
+    req.push_str(&body.len().to_string());
+    req.push_str("\r\nConnection: close\r\n\r\n");
+    req.push_str(body);
+    if s.write_all(req.as_bytes()).is_err() {
+        return None;
+    }
+    let _ = s.flush();
+
+    let mut buf: Vec<u8> = Vec::new();
+    let mut tmp = [0u8; 16384];
+    loop {
+        match s.read(&mut tmp) {
+            Ok(0) => break,
+            Ok(n) => {
+                let mut i = 0;
+                while i < n {
+                    buf.push(tmp[i]);
+                    i += 1;
+                }
+            }
+            Err(_) => break,
+        }
+    }
+    if buf.len() < 16 {
+        return None;
+    }
+    let head_end = find(&buf, b"\r\n\r\n")?;
+    let head = String::from_utf8_lossy(&buf[..head_end]).to_string();
+    let body_bytes = &buf[head_end + 4..];
+
+    // 状态码：HTTP/1.1 200 OK
+    let mut status: u16 = 502;
+    let first = head.split("\r\n").next().unwrap_or("");
+    let mut parts = first.split(' ');
+    let _ = parts.next();
+    if let Some(code) = parts.next() {
+        status = code.parse().unwrap_or(502);
+    }
+    Some((status, String::from_utf8_lossy(body_bytes).to_string()))
+}
+
+fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    if needle.len() == 0 || haystack.len() < needle.len() {
+        return None;
+    }
+    let mut i = 0;
+    while i + needle.len() <= haystack.len() {
+        let mut ok = true;
+        let mut j = 0;
+        while j < needle.len() {
+            if haystack[i + j] != needle[j] {
+                ok = false;
+            }
+            j += 1;
+        }
+        if ok {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}
+
+/// 把引擎的响应包成 helper 的响应。
+pub fn to_response(status: u16, body: &str) -> Response {
+    let mut r = Response::json(body);
+    r.status = status;
+    r
+}
+
+// ---------------------------------------------------------------- WS 桥
+
+fn read_exact(stream: &mut TcpStream, n: usize) -> Option<Vec<u8>> {
+    let mut out: Vec<u8> = Vec::new();
+    let mut buf = [0u8; 8192];
+    while out.len() < n {
+        let want = n - out.len();
+        let cap = if want > 8192 { 8192 } else { want };
+        match stream.read(&mut buf[..cap]) {
+            Ok(0) => return None,
+            Ok(k) => {
+                let mut i = 0;
+                while i < k {
+                    out.push(buf[i]);
+                    i += 1;
+                }
+            }
+            Err(_) => return None,
+        }
+    }
+    Some(out)
+}
+
+fn b64(src: &[u8]) -> String {
+    let table: &[u8] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".as_bytes();
+    let mut out = String::new();
+    let mut i = 0;
+    while i < src.len() {
+        let rem = src.len() - i;
+        let b0 = src[i] as u32;
+        let b1 = if rem > 1 { src[i + 1] as u32 } else { 0 };
+        let b2 = if rem > 2 { src[i + 2] as u32 } else { 0 };
+        let n = (b0 << 16) | (b1 << 8) | b2;
+        out.push(table[((n >> 18) & 63) as usize] as char);
+        out.push(table[((n >> 12) & 63) as usize] as char);
+        if rem > 1 {
+            out.push(table[((n >> 6) & 63) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        if rem > 2 {
+            out.push(table[(n & 63) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        i += 3;
+    }
+    out
+}
+
+/// 跟 helper 做 WebSocket 握手。返回上游 socket。
+pub fn ws_connect(host: &str, port: u16, path: &str) -> Option<TcpStream> {
+    let addr = format!("{}:{}", host, port);
+    let mut s = match TcpStream::connect(addr.as_str()) {
+        Ok(s) => s,
+        Err(_) => return None,
+    };
+    // 固定的 16 字节 key 就够：helper 只做 SHA1 回算，不校验随机性。
+    let key = b64(b"crab-upstream-01");
+    let req = format!(
+        "GET {} HTTP/1.1\r\nHost: {}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {}\r\nSec-WebSocket-Version: 13\r\n\r\n",
+        path, addr, key
+    );
+    if s.write_all(req.as_bytes()).is_err() {
+        return None;
+    }
+    let _ = s.flush();
+    // 读响应头
+    let mut buf: Vec<u8> = Vec::new();
+    let mut tmp = [0u8; 4096];
+    loop {
+        if find(&buf, b"\r\n\r\n").is_some() {
+            break;
+        }
+        match s.read(&mut tmp) {
+            Ok(0) => return None,
+            Ok(n) => {
+                let mut i = 0;
+                while i < n {
+                    buf.push(tmp[i]);
+                    i += 1;
+                }
+            }
+            Err(_) => return None,
+        }
+    }
+    let head_end = match find(&buf, b"\r\n\r\n") {
+        Some(i) => i,
+        None => return None,
+    };
+    let head = String::from_utf8_lossy(&buf[..head_end]).to_string();
+    if !head.contains("101") {
+        return None;
+    }
+    // 头部之后可能已经带了第一帧数据，读出来补不回 socket，这里直接丢掉。
+    // helper 是转发，不会在握手响应后立刻发数据，所以安全。
+    Some(s)
+}
+
+/// 读一帧（客户端来的带掩码，服务端来的不带）。
+pub fn read_frame(stream: &mut TcpStream) -> Option<(u8, Vec<u8>)> {
+    let head = read_exact(stream, 2)?;
+    let opcode = head[0] & 0x0F;
+    let masked = (head[1] & 0x80) != 0;
+    let mut len = (head[1] & 0x7F) as usize;
+    if len == 126 {
+        let ext = read_exact(stream, 2)?;
+        len = ((ext[0] as usize) << 8) | (ext[1] as usize);
+    } else if len == 127 {
+        let ext = read_exact(stream, 8)?;
+        let mut v: usize = 0;
+        let mut i = 0;
+        while i < 8 {
+            v = (v << 8) | (ext[i] as usize);
+            i += 1;
+        }
+        len = v;
+    }
+    if len > 4_000_000 {
+        return None;
+    }
+    let mut mask = [0u8; 4];
+    if masked {
+        let m = read_exact(stream, 4)?;
+        mask[0] = m[0];
+        mask[1] = m[1];
+        mask[2] = m[2];
+        mask[3] = m[3];
+    }
+    let mut payload = read_exact(stream, len)?;
+    if masked {
+        let mut j = 0;
+        while j < payload.len() {
+            payload[j] = payload[j] ^ mask[j % 4];
+            j += 1;
+        }
+    }
+    Some((opcode, payload))
+}
+
+pub fn write_frame(stream: &mut TcpStream, opcode: u8, payload: &[u8]) -> std::io::Result<()> {
+    let mut head: Vec<u8> = Vec::new();
+    head.push(0x80 | opcode);
+    let n = payload.len();
+    if n < 126 {
+        head.push(n as u8);
+    } else if n < 65536 {
+        head.push(126);
+        head.push(((n >> 8) & 0xFF) as u8);
+        head.push((n & 0xFF) as u8);
+    } else {
+        head.push(127);
+        let mut i = 7;
+        while i >= 0 {
+            head.push(((n >> (i * 8)) & 0xFF) as u8);
+            if i == 0 {
+                break;
+            }
+            i -= 1;
+        }
+    }
+    stream.write_all(&head)?;
+    stream.write_all(payload)?;
+    stream.flush()
+}
+
+/// 帧级桥：浏览器 <-> helper。
+pub fn bridge(mut client: TcpStream, host: &str, port: u16, path: &str) {
+    let mut up = match ws_connect(host, port, path) {
+        Some(s) => s,
+        None => return,
+    };
+    let mut up_writer = match up.try_clone() {
+        Ok(s) => s,
+        Err(_) => return,
+    };
+    let client_writer = match client.try_clone() {
+        Ok(s) => s,
+        Err(_) => return,
+    };
+
+    // 上游 -> 浏览器
+    let t = std::thread::Builder::new()
+        .name(String::from("ws-up"))
+        .spawn(move || {
+            let mut up = up;
+            let mut cw = client_writer;
+            loop {
+                match read_frame(&mut up) {
+                    Some((op, payload)) => {
+                        if op == 0x8 {
+                            break;
+                        }
+                        if op == 0x9 {
+                            let _ = write_frame(&mut up, 0xA, &payload);
+                            continue;
+                        }
+                        if op == 0x1 || op == 0x2 {
+                            if write_frame(&mut cw, 0x1, &payload).is_err() {
+                                break;
+                            }
+                        }
+                    }
+                    None => break,
+                }
+            }
+            let _ = cw.shutdown(std::net::Shutdown::Both);
+        });
+
+    // 浏览器 -> 上游
+    loop {
+        match read_frame(&mut client) {
+            Some((op, payload)) => {
+                if op == 0x8 {
+                    break;
+                }
+                if op == 0x9 {
+                    let _ = write_frame(&mut client, 0xA, &payload);
+                    continue;
+                }
+                if op == 0x1 || op == 0x2 {
+                    if write_frame(&mut up_writer, 0x1, &payload).is_err() {
+                        break;
+                    }
+                }
+            }
+            None => break,
+        }
+    }
+    let _ = up_writer.shutdown(std::net::Shutdown::Both);
+    let _ = t;
+}

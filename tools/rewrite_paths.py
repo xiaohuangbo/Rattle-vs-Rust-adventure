@@ -22,7 +22,9 @@ NEW = '/'
 def main():
     changed = 0
     for name in sorted(os.listdir(JS)):
-        if not name.endswith('.js') or name.endswith('.orig.js'):
+        if name.endswith('.orig.js'):
+            continue
+        if not (name.endswith('.js') or name.endswith('.css')):
             continue
         path = os.path.join(JS, name)
         s = open(path, encoding='utf-8').read()

@@ -1,0 +1,310 @@
+[
+ {
+  "zh": "账本上每一笔都是利息。",
+  "en": "Every entry in the ledger is interest."
+ },
+ {
+  "zh": "货船重新开进了流动性港。",
+  "en": "The cargo ships are back in Liquidity Harbor."
+ },
+ {
+  "zh": "质押",
+  "en": "Stake"
+ },
+ {
+  "zh": "质押中",
+  "en": "Staking"
+ },
+ {
+  "zh": "赃款",
+  "en": "Dirty Money"
+ },
+ {
+  "zh": "赚到的钱只有卖掉才真是你的。",
+  "en": "Earnings only count as yours once you sell."
+ },
+ {
+  "zh": "走，去港口",
+  "en": "Come on, to the port"
+ },
+ {
+  "zh": "起标题",
+  "en": "Cook Up a Headline"
+ },
+ {
+  "zh": "超市已排队",
+  "en": "Queued at the Supermarket"
+ },
+ {
+  "zh": "跌出热搜",
+  "en": "Fell Off Trending"
+ },
+ {
+  "zh": "跌得再狠也不松手的人。",
+  "en": "Someone who never lets go, no matter how hard it dumps."
+ },
+ {
+  "zh": "跑全节点",
+  "en": "Run a Full Node"
+ },
+ {
+  "zh": "跑！",
+  "en": "Run!"
+ },
+ {
+  "zh": "跟 Alameda 打一场，至少押五注，全都押对",
+  "en": "Fight Alameda once, place at least five bets, and get every single one right"
+ },
+ {
+  "zh": "跟 Alameda 打的时候连杀五只小兵",
+  "en": "Kill five minions in a row while fighting Alameda"
+ },
+ {
+  "zh": "跟单",
+  "en": "Copy Trade"
+ },
+ {
+  "zh": "跟单蟹",
+  "en": "Copy-Trade Crab"
+ },
+ {
+  "zh": "身上有你的 {n} 金币。",
+  "en": "It's carrying {n} of your coins."
+ },
+ {
+  "zh": "车速",
+  "en": "Speed"
+ },
+ {
+  "zh": "转发 30 个群",
+  "en": "Forward to 30 Groups"
+ },
+ {
+  "zh": "转发这条死讯，今晚归零。",
+  "en": "Forward this death notice and go to zero tonight."
+ },
+ {
+  "zh": "转给你爱的人看！",
+  "en": "Forward it to the one you love!"
+ },
+ {
+  "zh": "转给全家",
+  "en": "Forward to the Whole Family"
+ },
+ {
+  "zh": "转账",
+  "en": "Transfer"
+ },
+ {
+  "zh": "辟谣公章",
+  "en": "Debunk Seal"
+ },
+ {
+  "zh": "辟谣手里、抽牌堆和弃牌堆里所有假新闻，得到的《事实核查》放进手里。",
+  "en": "Debunk all Fake News in your hand, draw pile, and discard pile. Put the resulting Fact Checks into your hand."
+ },
+ {
+  "zh": "辟谣手里所有假新闻，抽 {draw} 张牌。",
+  "en": "Debunk all Fake News in your hand. Draw {draw} cards."
+ },
+ {
+  "zh": "辟谣直播",
+  "en": "Debunk Livestream"
+ },
+ {
+  "zh": "达斯汀·莫斯科维茨",
+  "en": "Dustin Moskovitz"
+ },
+ {
+  "zh": "过来歇会儿。",
+  "en": "Come over and rest a while."
+ },
+ {
+  "zh": "过顶",
+  "en": "Overhead Pass"
+ },
+ {
+  "zh": "过顶。",
+  "en": "Passed overhead."
+ },
+ {
+  "zh": "还在新华尔街里面。",
+  "en": "It's still inside New Wall Street."
+ },
+ {
+  "zh": "还在跌！",
+  "en": "Still falling!"
+ },
+ {
+  "zh": "还有 {n} 页。撕完之前受到的伤害减半。",
+  "en": "{n} pages left. Damage taken is halved until every page is torn."
+ },
+ {
+  "zh": "还款",
+  "en": "Repay"
+ },
+ {
+  "zh": "还没有人说话",
+  "en": "No one's said anything yet"
+ },
+ {
+  "zh": "还给我啦，小偷！",
+  "en": "Give it back, thief!"
+ },
+ {
+  "zh": "这一切都是连起来的。",
+  "en": "It's all connected."
+ },
+ {
+  "zh": "这不是去港口的路",
+  "en": "This isn't the road to the port"
+ },
+ {
+  "zh": "这个港口的网页全是我写的。钱包按钮、兑换按钮、确认按钮。",
+  "en": "I wrote every page of this port's site. The wallet button, the swap button, the confirm button."
+ },
+ {
+  "zh": "这些稿子是谁写的？",
+  "en": "Who wrote these articles?"
+ },
+ {
+  "zh": "这单我记在小本本上咯♡",
+  "en": "I'll jot this one down in my little notebook ♡"
+ },
+ {
+  "zh": "这单没结账……",
+  "en": "This tab never got settled..."
+ },
+ {
+  "zh": "这只是正常回撤！才不是要输了！",
+  "en": "This is just a normal pullback! We're not losing!"
+ },
+ {
+  "zh": "这可是第{n}次了，我才没数错呢。",
+  "en": "This is the {n}th time — and I didn't miscount."
+ },
+ {
+  "zh": "这回合你的护盾减半",
+  "en": "Your Block is halved this turn"
+ },
+ {
+  "zh": "这回合你的攻击牌伤害减半",
+  "en": "Your Attack cards deal half damage this turn"
+ },
+ {
+  "zh": "这回合再受到 {n} 点伤害就会急刹。",
+  "en": "Take {n} more damage this turn and you'll brake hard."
+ },
+ {
+  "zh": "这回合受到的攻击伤害翻倍。",
+  "en": "Attack damage taken this turn is doubled."
+ },
+ {
+  "zh": "这回合恐慌抛售掉双倍的血",
+  "en": "Panic Sell off double your HP this turn"
+ },
+ {
+  "zh": "这回合打它，是给它回血。",
+  "en": "Hitting it this turn heals it."
+ },
+ {
+  "zh": "这回合按头条说的算。辟谣一次就撤稿。",
+  "en": "This turn follows the headline. Debunk it once and it pulls the story."
+ },
+ {
+  "zh": "这回合的杠杆用完了",
+  "en": "Out of leverage this turn"
+ },
+ {
+  "zh": "这回没反转……",
+  "en": "No reversal this time..."
+ },
+ {
+  "zh": "这局的回放，今晚我要配着爆米花看十遍~",
+  "en": "I'm watching tonight's replay of this run ten times over, with popcorn~"
+ },
+ {
+  "zh": "这座桥的项目方跑路了。",
+  "en": "The team behind this bridge pulled the rug."
+ },
+ {
+  "zh": "这张图花了我 100 个 ETH。",
+  "en": "This picture cost me 100 ETH."
+ },
+ {
+  "zh": "这是 2009 年的……",
+  "en": "This is from 2009..."
+ },
+ {
+  "zh": "这条不转，明天就看不到了！",
+  "en": "Don't forward this and you'll never see it tomorrow!"
+ },
+ {
+  "zh": "这次不一样",
+  "en": "This Time Is Different"
+ },
+ {
+  "zh": "这次够买很多披萨。",
+  "en": "This time it's enough for a lot of pizza."
+ },
+ {
+  "zh": "这段你上次听过吧？猜猜我下一招是什么呀~",
+  "en": "You've heard this one before, haven't you? Guess what my next move is~"
+ },
+ {
+  "zh": "这片矿场我们包了。机器拆掉，地留着停车",
+  "en": "We've bought out this whole mining farm. Ripped the machines out, kept the land for parking"
+ },
+ {
+  "zh": "这笔先记账上。",
+  "en": "Put this one on the tab."
+ },
+ {
+  "zh": "这谁啊？",
+  "en": "Who's this?"
+ },
+ {
+  "zh": "违反社区规定，仅自己可见。",
+  "en": "Violates community guidelines — visible only to you."
+ },
+ {
+  "zh": "连发三条",
+  "en": "Post Three in a Row"
+ },
+ {
+  "zh": "连夜加印",
+  "en": "Overnight Reprint"
+ },
+ {
+  "zh": "连杀",
+  "en": "Streak"
+ },
+ {
+  "zh": "连环平仓",
+  "en": "Chain Close-Out"
+ },
+ {
+  "zh": "连环爆仓",
+  "en": "Chain Liquidation"
+ },
+ {
+  "zh": "追加保证金",
+  "en": "Margin Call"
+ },
+ {
+  "zh": "追查信源",
+  "en": "Trace the Source"
+ },
+ {
+  "zh": "追缴保证金",
+  "en": "Margin Seizure"
+ },
+ {
+  "zh": "通关第三章",
+  "en": "Clear Chapter 3"
+ },
+ {
+  "zh": "通关第三章，跟 Alameda 开打之前一次杠杆都没加过",
+  "en": "Clear Chapter 3 without ever adding leverage before the Alameda fight"
+ }
+]

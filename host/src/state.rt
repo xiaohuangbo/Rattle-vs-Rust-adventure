@@ -5,6 +5,7 @@
 use crate::content;
 use crate::http::{self, Response};
 use crate::json;
+use crate::ws;
 use game::battle::Battle;
 use game::codex::Codex;
 use game::i18n::{lang_code, lang_from_code, pick, Lang};
@@ -65,6 +66,7 @@ pub struct Fight {
 pub struct Account {
     pub online: bool,
     pub name: String,
+    pub face: String,
     pub token: u64,
     pub error: String,
     pub room: String,
@@ -119,6 +121,7 @@ impl Game {
             account: Account {
                 online: false,
                 name: String::new(),
+                face: String::from("ferris"),
                 token: 0,
                 error: String::new(),
                 room: String::new(),
@@ -615,18 +618,31 @@ fn shuffle(items: &mut Vec<usize>, rng: &mut Rng) {
 // ---------------------------------------------------------------- 路由
 
 /// 处理一个请求。
-pub fn handle(game: &mut Game, method: &str, target: &str, body: &str, web: &str) -> Response {
+pub fn handle(game: &mut Game, method: &str, target: &str, body: &str, web: &str,
+              world: &std::sync::Arc<std::sync::Mutex<ws::World>>) -> Response {
     let path = match target.find('?') {
         Some(at) => &target[..at],
         None => target,
     };
     // 原版前端的 OAuth 入口是 GET /api/auth/<provider>/start。
     if path.starts_with("/api/auth/") {
-        return route(game, path, body);
+        return route(game, path, body, world);
     }
     // 设备码登录：浏览器另开的那一页走这里。
     if path.starts_with("/auth/device/") {
         return device_claim(game, &path[13..]);
+    }
+    // 官方后端模式下，/connect 转到 helper 的登录配置页。
+    if path == "/connect" || path == "/connect/" {
+        let mut html = String::from("<!doctype html><meta charset=\"utf-8\"><title>连接官方服务器</title>");
+        html.push_str("<meta http-equiv=\"refresh\" content=\"0;url=http://127.0.0.1:8788/connect\">");
+        html.push_str("<p>正在打开连接配置页…… 如果没跳转，点 <a href=\"http://127.0.0.1:8788/connect\">这里</a>。</p>");
+        return Response::html(&html);
+    }
+    // 原版前端用 /cdn-cgi/trace 判断就近节点（Cloudflare 才有）。
+    // 本地包没有 CDN，直接回 loc=CN，省掉一次 404 和 8 秒超时。
+    if path == "/cdn-cgi/trace" {
+        return Response::text(200, "fl=1\nh=127.0.0.1\nip=127.0.0.1\nts=1\nvisit_scheme=http\nuag=4\ncolo=LOCAL\nhttp=http/1.1\nloc=CN\ntls=off\n");
     }
     if path.starts_with("/api/") {
         // 原版前端用 GET 读 me/save，POST 写；其余一律 POST。
@@ -635,12 +651,13 @@ pub fn handle(game: &mut Game, method: &str, target: &str, body: &str, web: &str
         if method != "POST" && !get_ok {
             return Response::text(405, "method not allowed");
         }
-        return route(game, path, body);
+        return route(game, path, body, world);
     }
     serve_static(web, path)
 }
 
-fn route(game: &mut Game, path: &str, body: &str) -> Response {
+fn route(game: &mut Game, path: &str, body: &str,
+         world: &std::sync::Arc<std::sync::Mutex<ws::World>>) -> Response {
     let form = parse_form(body);
     let key = |name: &str| -> String {
         let mut i = 0;
@@ -741,6 +758,8 @@ fn route(game: &mut Game, path: &str, body: &str) -> Response {
                 out.push(',');
                 json::field(&mut out, "name", &game.account.name);
                 out.push(',');
+                json::field(&mut out, "face", &game.account.face);
+                out.push(',');
                 json::field_num(&mut out, "credit", (game.account.token % 1000) as i64);
                 out.push('}');
             } else {
@@ -759,6 +778,7 @@ fn route(game: &mut Game, path: &str, body: &str) -> Response {
             game.account.name = name.clone();
             game.account.token = 0xC0DE_0000_0000_0000u64 + name.len() as u64;
             game.account.error.clear();
+            sync_world_account(world, &name, &game.account.face);
             let mut out = String::from("{");
             json::field(&mut out, "name", &name);
             out.push('}');
@@ -808,6 +828,35 @@ fn route(game: &mut Game, path: &str, body: &str) -> Response {
             out.push('}');
             Response::json(&out)
         }
+        "/api/face" => {
+            let face = key("face");
+            if face.is_empty() {
+                return Response::json("{\"error\":\"signin\"}");
+            }
+            game.account.face = face.clone();
+            sync_world_account(world, &game.account.name.clone(), &face);
+            let mut out = String::from("{");
+            json::field(&mut out, "face", &face);
+            out.push('}');
+            Response::json(&out)
+        }
+        // 创建房间：返回房间号。真正的同步走 WS /api/ws/<code>。
+        "/api/room" => {
+            let mode = key("mode");
+            let mode = if mode.is_empty() { String::from("loop") } else { mode };
+            let code = {
+                let mut w = match world.lock() {
+                    Ok(g) => g,
+                    Err(e) => e.into_inner(),
+                };
+                let c = ws::alloc_room(&mut w, &mode);
+                c
+            };
+            let mut out = String::from("{");
+            json::field(&mut out, "code", &code);
+            out.push('}');
+            Response::json(&out)
+        }
         "/api/hall" => {
             Response::json("{\"total\":0,\"list\":[]}")
         }
@@ -826,6 +875,15 @@ fn route(game: &mut Game, path: &str, body: &str) -> Response {
             Response::text(404, "no such api")
         }
     }
+}
+
+/// 把 REST 侧的账号写进 WS 世界，让大厅列表和房间座位显示同一个名字。
+fn sync_world_account(world: &std::sync::Arc<std::sync::Mutex<ws::World>>, name: &str, face: &str) {
+    let mut w = match world.lock() {
+        Ok(g) => g,
+        Err(e) => e.into_inner(),
+    };
+    ws::set_account(&mut w, name, face);
 }
 
 /// 生成设备码，返回「等待领取」页面。

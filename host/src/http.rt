@@ -10,6 +10,8 @@ pub struct Request {
     pub method: String,
     pub path: String,
     pub body: String,
+    /// 整个请求头原文（WebSocket 握手要用它算 Sec-WebSocket-Accept）。
+    pub head: String,
 }
 
 /// 一个响应。
@@ -141,7 +143,16 @@ pub fn read_request(stream: &mut TcpStream) -> Option<Request> {
         method,
         path: target,
         body,
+        head,
     })
+}
+
+/// 这个请求是不是 WebSocket 升级请求。
+pub fn is_upgrade(req: &Request) -> bool {
+    match header_value(&req.head, "upgrade") {
+        Some(v) => v.to_lowercase() == "websocket",
+        None => false,
+    }
 }
 
 fn reason(status: u16) -> &'static str {

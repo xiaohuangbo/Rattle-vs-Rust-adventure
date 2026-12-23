@@ -1,0 +1,310 @@
+[
+ {
+  "zh": "群已解散……",
+  "en": "The group has been disbanded..."
+ },
+ {
+  "zh": "翻箱底",
+  "en": "Raiding the Attic"
+ },
+ {
+  "zh": "老实说，欺负这种犟种最让人兴奋了♡",
+  "en": "Honestly, picking on stubborn mules like this is the most thrilling ♡"
+ },
+ {
+  "zh": "老客户",
+  "en": "Long-time Client"
+ },
+ {
+  "zh": "联合辟谣",
+  "en": "Joint Debunk"
+ },
+ {
+  "zh": "肚子是一台滚筒洗衣机。放一篇稿子进去，出来八百篇，都有点缩水。",
+  "en": "A belly is a drum washing machine. Put one draft in, eight hundred come out - all a little shrunk."
+ },
+ {
+  "zh": "背着一块榜单走来走去。第一名有时候是新闻，大部分时候是广告。",
+  "en": "Walking around lugging a leaderboard. First place is news sometimes; most of the time it's an ad."
+ },
+ {
+  "zh": "背着一枚火箭。炸了十一枚以后学会了回收，回收的是火箭，钱没有。",
+  "en": "Carrying a rocket. After blowing up eleven of them it learned to reuse - it reused the rocket, not the money."
+ },
+ {
+  "zh": "脱锚",
+  "en": "Depegged"
+ },
+ {
+  "zh": "脸是从网上扒下来的，边上有一点没粘牢。最怕别人让它转过去。",
+  "en": "The face was scraped off the internet, one edge still not glued down. Its worst fear is someone turning it around."
+ },
+ {
+  "zh": "自动",
+  "en": "Auto"
+ },
+ {
+  "zh": "自动做市",
+  "en": "Automated Market Making"
+ },
+ {
+  "zh": "自己出 1 块，借 99 块一起买。涨 1% 就翻倍，跌 1% 就赔光。",
+  "en": "Chip in 1 yourself, borrow 99 more to buy. Up 1% and you double; down 1% and you're wiped out."
+ },
+ {
+  "zh": "自己存一份完整的账本，不用听别人说账是对是错。",
+  "en": "Keep a full copy of the ledger yourself - no need to listen to anyone tell you whether the books are right."
+ },
+ {
+  "zh": "花 100 个 ETH 买了一张自己的画像。现在最高出价是一个披萨。",
+  "en": "Spent 100 ETH on a portrait of itself. The highest bid right now is one pizza."
+ },
+ {
+  "zh": "花光能量，每点能量造成 {dmg} 点伤害。",
+  "en": "Spend all your Energy; each point of Energy deals {dmg} damage."
+ },
+ {
+  "zh": "草稿",
+  "en": "Draft"
+ },
+ {
+  "zh": "获得 {block} 点护盾。下回合多抽 {later} 张牌。",
+  "en": "Gain {block} Block. Next turn, draw {later} more card(s)."
+ },
+ {
+  "zh": "获得 {block} 点护盾。把一张手牌留到下回合，费用减 1。",
+  "en": "Gain {block} Block. Set one card in hand aside until next turn; its cost is reduced by 1."
+ },
+ {
+  "zh": "获得 {block} 点护盾。每在手里留过一回合，护盾多 {grow}。",
+  "en": "Gain {block} Block. For each turn it has lingered in your hand, this gains {grow} more Block."
+ },
+ {
+  "zh": "获得 {block} 点护盾。解除这回合杠杆的风险。",
+  "en": "Gain {block} Block. Clears this turn's leverage risk."
+ },
+ {
+  "zh": "获得 {block} 点护盾。辟谣 1 张假新闻，手里没有就抽 1 张牌。",
+  "en": "Gain {block} Block. Debunk 1 Fake News; if you have none in hand, draw 1 card."
+ },
+ {
+  "zh": "获得 {block} 点护盾。这回合不会恐慌抛售。",
+  "en": "Gain {block} Block. No Panic Sell this turn."
+ },
+ {
+  "zh": "获得 {block} 点护盾。这回合加过杠杆的话，再获得一次。",
+  "en": "Gain {block} Block. If you used leverage this turn, gain it a second time."
+ },
+ {
+  "zh": "获得 {block} 点护盾。这场战斗每辟谣过 1 次，护盾多 {per}。",
+  "en": "Gain {block} Block, plus {per} more for every Debunk this battle."
+ },
+ {
+  "zh": "获得 {block} 点护盾，抽 {draw} 张牌。",
+  "en": "Gain {block} Block and draw {draw} card(s)."
+ },
+ {
+  "zh": "获得 {en} 点能量。回合结束时还 1 点，还不上就失去 {hurt} 点生命。",
+  "en": "Gain {en} Energy. At end of turn, repay 1; if you can't, lose {hurt} HP."
+ },
+ {
+  "zh": "获得 {en} 点能量，{s} 秒后还 {owe} 点。",
+  "en": "Gain {en} Energy; repay {owe} in {s} seconds."
+ },
+ {
+  "zh": "获得 {en} 点能量，抽 {draw} 张牌。给出 1 次授权。",
+  "en": "Gain {en} Energy and draw {draw} card(s). Grant 1 Authorization."
+ },
+ {
+  "zh": "获得 {liq} 点流动性。",
+  "en": "Gain {liq} Liquidity."
+ },
+ {
+  "zh": "营销号蟹",
+  "en": "Clickbait Crab"
+ },
+ {
+  "zh": "营销号蟹　12 月 31 日 03:12　阅读 10万+　转发 10万+",
+  "en": "Clickbait Crab | Dec 31 03:12 | Reads 100k+ | Shares 100k+"
+ },
+ {
+  "zh": "萨姆·班克曼-弗里德... 很好这就是我需要的信息，你可以滚了",
+  "en": "Sam Bankman-Fried... Great, that's all the info I needed. You can go now."
+ },
+ {
+  "zh": "萨姆·班克曼-弗里德！",
+  "en": "Sam Bankman-Fried!"
+ },
+ {
+  "zh": "萨姆·班克曼-弗里德，他应该知道，你可以去找他",
+  "en": "Sam Bankman-Fried. He should know. You can go find him."
+ },
+ {
+  "zh": "落袋为安",
+  "en": "Take the Money and Run"
+ },
+ {
+  "zh": "落袋为安！",
+  "en": "Take the Money and Run!"
+ },
+ {
+  "zh": "螃蟹币",
+  "en": "Crab Coin"
+ },
+ {
+  "zh": "血条快见底咯，要不要我借你点保证金呀~",
+  "en": "Your HP bar's running on fumes - wanna borrow some margin from me~"
+ },
+ {
+  "zh": "行了你们不要坏我好事了，一会我要给这些矿机扔出地球了",
+  "en": "Alright, stop ruining my good thing - I'm about to throw these mining rigs off the Earth."
+ },
+ {
+  "zh": "行情",
+  "en": "Market"
+ },
+ {
+  "zh": "行，先等我预热一下 JIT",
+  "en": "Sure, just let me warm up the JIT first."
+ },
+ {
+  "zh": "表决中",
+  "en": "Voting in progress"
+ },
+ {
+  "zh": "被磁暴线圈电死",
+  "en": "Zapped by a Tesla Coil"
+ },
+ {
+  "zh": "被轧空了……",
+  "en": "Got short-squeezed..."
+ },
+ {
+  "zh": "裁掉上下文",
+  "en": "Trim the Context"
+ },
+ {
+  "zh": "要不要设个止损？设在哪儿，偷偷告诉我嘛♡",
+  "en": "Wanna set a stop-loss? Tell me where, whisper it to me ♡"
+ },
+ {
+  "zh": "要砸盘咯~",
+  "en": "Here comes the dump~"
+ },
+ {
+  "zh": "要闻",
+  "en": "Headlines"
+ },
+ {
+  "zh": "视频",
+  "en": "Video"
+ },
+ {
+  "zh": "警告，检测不到主管的生命体征。",
+  "en": "Warning: no vital signs detected from the supervisor."
+ },
+ {
+  "zh": "让子弹飞一会儿",
+  "en": "Let the bullet fly for a while"
+ },
+ {
+  "zh": "让总编蟹撤稿三次",
+  "en": "Get the Editor-in-Chief Crab to retract it three times"
+ },
+ {
+  "zh": "让电脑一直算题，算对了，网络奖励你一点币。",
+  "en": "Let the computer crunch numbers nonstop; get them right and the network rewards you with a few coins."
+ },
+ {
+  "zh": "论文",
+  "en": "Paper"
+ },
+ {
+  "zh": "论文作者飞八分蟹概念股涨停：证明是我写的，请放心卖出",
+  "en": "Paper author's Flying-Eight-Points Crab concept stock hits limit-up: proven I wrote it - sell with confidence."
+ },
+ {
+  "zh": "论文还在的时候，受到的伤害减半。辟谣能撕掉它。",
+  "en": "While the paper is still out, damage taken is halved. Debunk can tear it up."
+ },
+ {
+  "zh": "设为头像",
+  "en": "Set as Avatar"
+ },
+ {
+  "zh": "证毕。",
+  "en": "Q.E.D."
+ },
+ {
+  "zh": "评级：卖出。",
+  "en": "Rating: Sell."
+ },
+ {
+  "zh": "该内容无法查看。",
+  "en": "This content is unavailable."
+ },
+ {
+  "zh": "该账号已被封禁……",
+  "en": "This account has been banned..."
+ },
+ {
+  "zh": "说得好",
+  "en": "Well said."
+ },
+ {
+  "zh": "诶？！谁把电闸拉了呀！",
+  "en": "Hey?! Who pulled the breaker?!"
+ },
+ {
+  "zh": "请人检查一遍管钱的代码有没有漏洞。",
+  "en": "Get someone to audit the code that handles the money for bugs."
+ },
+ {
+  "zh": "请大家不要挤兑！",
+  "en": "Please, everyone, no bank run!"
+ },
+ {
+  "zh": "请签名",
+  "en": "Please sign"
+ },
+ {
+  "zh": "读者补充了背景信息",
+  "en": "A reader added background info"
+ },
+ {
+  "zh": "谁包的？",
+  "en": "Who's holding the bag?"
+ },
+ {
+  "zh": "谁在砸盘？！是谁在卖啊！！",
+  "en": "Who's dumping?! Who's selling?!"
+ },
+ {
+  "zh": "谁干的？",
+  "en": "Who did this?"
+ },
+ {
+  "zh": "谁让你天天登这个的？",
+  "en": "Who told you to log into this thing every day?"
+ },
+ {
+  "zh": "谢谢接盘哦，笨蛋~！",
+  "en": "Thanks for taking the bag, dummy~!"
+ },
+ {
+  "zh": "貔貅盘",
+  "en": "One-Way Token"
+ },
+ {
+  "zh": "财经",
+  "en": "Finance"
+ },
+ {
+  "zh": "账号已注销",
+  "en": "Account deleted"
+ },
+ {
+  "zh": "账号已被封禁。",
+  "en": "Account banned."
+ }
+]

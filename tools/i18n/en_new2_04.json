@@ -1,0 +1,310 @@
+[
+ {
+  "zh": "法币估值按发信时的汇率计算，在您读完这封邮件之前就会过期。披萨估值长期有效。",
+  "en": "The fiat valuation uses the exchange rate at the time of sending and will go stale before you finish this email. The pizza valuation is good long-term."
+ },
+ {
+  "zh": "洗稿",
+  "en": "Content Spin"
+ },
+ {
+  "zh": "洗稿厂",
+  "en": "Spin Mill"
+ },
+ {
+  "zh": "洗稿厂天天来找我借原文。借走一篇，还回来八百篇。",
+  "en": "The spin mills borrow my originals every single day. They take one article and return eight hundred."
+ },
+ {
+  "zh": "洗稿蟹",
+  "en": "Spin Crab"
+ },
+ {
+  "zh": "流动性",
+  "en": "Liquidity"
+ },
+ {
+  "zh": "流动性挖矿",
+  "en": "Liquidity Mining"
+ },
+ {
+  "zh": "流动性港",
+  "en": "Liquidity Harbor"
+ },
+ {
+  "zh": "流动性港今日到船 12 艘",
+  "en": "12 ships docked at Liquidity Harbor today"
+ },
+ {
+  "zh": "流动性港，持币者排队转账。",
+  "en": "Liquidity Harbor — token holders are queuing up to transfer."
+ },
+ {
+  "zh": "流动性被抽走了",
+  "en": "The liquidity got pulled"
+ },
+ {
+  "zh": "浣犱粬濡堢湡鐨勯潪甯告棤鑱婂眳鐒朵細鍘绘兂鍔炴硶缈昏瘧杩欎釜鏂囧瓧锛屾垜瀹炲湪鎯充笉鍒拌皝浼氳繖涔堜粬濡堟棤鑱�",
+  "en": "You must be unbelievably bored to actually figure out a way to translate this text — I genuinely can't imagine who would be that damn bored."
+ },
+ {
+  "zh": "海外",
+  "en": "Overseas"
+ },
+ {
+  "zh": "消耗一张手牌，获得 {liq} 点流动性，抽 {draw} 张牌。",
+  "en": "Consume a card in hand: gain {liq} Liquidity and draw {draw} cards."
+ },
+ {
+  "zh": "涨了，涨回来了！",
+  "en": "It's up! It's back up!"
+ },
+ {
+  "zh": "涨和跌两边都押一点。哪边输了，另一边能补回来。",
+  "en": "Bet a little on both up and down. Whichever side loses, the other side makes it back."
+ },
+ {
+  "zh": "涨跌幅",
+  "en": "Price Change"
+ },
+ {
+  "zh": "深夜链闻",
+  "en": "Late-Night Chain News"
+ },
+ {
+  "zh": "添加流动性",
+  "en": "Add Liquidity"
+ },
+ {
+  "zh": "清掉目标的护盾和傲慢，造成 {dmg} 点伤害。",
+  "en": "Remove the target's Block and Arrogance, and deal {dmg} damage."
+ },
+ {
+  "zh": "清空所有敌人的傲慢，每清掉 1 点得到 1 点流动性，最多 {max} 点。",
+  "en": "Clear all enemies' Arrogance. For each point cleared, gain 1 Liquidity, up to {max}."
+ },
+ {
+  "zh": "清算线",
+  "en": "Liquidation Line"
+ },
+ {
+  "zh": "清算罚金",
+  "en": "Liquidation Penalty"
+ },
+ {
+  "zh": "清算蟹",
+  "en": "Liquidation Crab"
+ },
+ {
+  "zh": "清退跟单",
+  "en": "Copy Trader Purge"
+ },
+ {
+  "zh": "港口的船又来了",
+  "en": "More ships are coming into the harbor"
+ },
+ {
+  "zh": "渲染失败。",
+  "en": "Render failed."
+ },
+ {
+  "zh": "滑点",
+  "en": "Slippage"
+ },
+ {
+  "zh": "满仓现货",
+  "en": "All-In Spot"
+ },
+ {
+  "zh": "满仓跟",
+  "en": "All-In Copy"
+ },
+ {
+  "zh": "漂洗三遍",
+  "en": "Triple Rinse"
+ },
+ {
+  "zh": "火箭蟹",
+  "en": "Rocket Crab"
+ },
+ {
+  "zh": "火箭蟹：别买币了，买我，我能上天",
+  "en": "Rocket Crab: stop buying coins, buy me — I go to the moon."
+ },
+ {
+  "zh": "灼伤",
+  "en": "Scorch"
+ },
+ {
+  "zh": "灼伤 3 回合",
+  "en": "Scorch for 3 turns"
+ },
+ {
+  "zh": "点一下就能领！",
+  "en": "Claim it with one click!"
+ },
+ {
+  "zh": "点击登录",
+  "en": "Click to log in"
+ },
+ {
+  "zh": "点击起昵称",
+  "en": "Click to pick a nickname"
+ },
+ {
+  "zh": "点头承认",
+  "en": "Guilty Nod"
+ },
+ {
+  "zh": "点火！",
+  "en": "Fire it up!"
+ },
+ {
+  "zh": "热度已过。",
+  "en": "The hype has passed."
+ },
+ {
+  "zh": "热度正在上升。",
+  "en": "The hype is rising."
+ },
+ {
+  "zh": "热搜",
+  "en": "Trending"
+ },
+ {
+  "zh": "热搜上没有大事。",
+  "en": "Nothing big on the trending list."
+ },
+ {
+  "zh": "热搜广场",
+  "en": "Trending Plaza"
+ },
+ {
+  "zh": "热搜蟹",
+  "en": "Trending Crab"
+ },
+ {
+  "zh": "熔断",
+  "en": "Circuit Breaker"
+ },
+ {
+  "zh": "爆仓了。你们的杠杆比你们先走一步。",
+  "en": "Liquidated. Your leverage left one step ahead of all of you."
+ },
+ {
+  "zh": "爆仓了。你的杠杆比你先走一步。",
+  "en": "Liquidated. Your leverage left one step ahead of you."
+ },
+ {
+  "zh": "爆仓风险",
+  "en": "Liquidation Risk"
+ },
+ {
+  "zh": "爆！",
+  "en": "Boom!"
+ },
+ {
+  "zh": "牌的伤害和护盾减 {n} 点。",
+  "en": "Cards deal {n} less damage and Block."
+ },
+ {
+  "zh": "牌的伤害和护盾加 {n} 点。",
+  "en": "Cards deal {n} more damage and Block."
+ },
+ {
+  "zh": "牌还没出完人就没了，笑死我了！",
+  "en": "They died with cards still in hand — I'm dying laughing!"
+ },
+ {
+  "zh": "独家内幕",
+  "en": "Exclusive Scoop"
+ },
+ {
+  "zh": "猜你喜欢",
+  "en": "Recommended for You"
+ },
+ {
+  "zh": "猴子蟹",
+  "en": "Monkey Crab"
+ },
+ {
+  "zh": "现在跌回去了。",
+  "en": "Now it's fallen back down."
+ },
+ {
+  "zh": "现实里叫做多。",
+  "en": "In real life, this is called going long."
+ },
+ {
+  "zh": "现实里叫做空。",
+  "en": "In real life, this is called going short."
+ },
+ {
+  "zh": "理由：不实信息",
+  "en": "Reason: misinformation"
+ },
+ {
+  "zh": "瓜没熟……",
+  "en": "The melon isn't ripe yet..."
+ },
+ {
+  "zh": "申请撤稿",
+  "en": "Request a Retraction"
+ },
+ {
+  "zh": "电话催收",
+  "en": "Collection Calls"
+ },
+ {
+  "zh": "画手",
+  "en": "Illustrator"
+ },
+ {
+  "zh": "留哪一张？",
+  "en": "Which one will you keep?"
+ },
+ {
+  "zh": "疑似橙色螃蟹深夜打人",
+  "en": "Orange Crab Allegedly Beating People Late at Night"
+ },
+ {
+  "zh": "登录",
+  "en": "Log In"
+ },
+ {
+  "zh": "百倍土狗，上车！",
+  "en": "100x shitcoin, hop in!"
+ },
+ {
+  "zh": "百倍杠杆",
+  "en": "100x Leverage"
+ },
+ {
+  "zh": "百倍，上车！",
+  "en": "100x, get in!"
+ },
+ {
+  "zh": "盘口空荡荡的，听见了吗？",
+  "en": "The order book is empty. Hear that?"
+ },
+ {
+  "zh": "目标价，零。",
+  "en": "Price target: zero."
+ },
+ {
+  "zh": "目标失去一半的当前生命，最多 {max} 点。",
+  "en": "The target loses half its current HP, up to {max}."
+ },
+ {
+  "zh": "目标这回合什么也做不了。",
+  "en": "The target can't do anything this turn."
+ },
+ {
+  "zh": "相亲相爱一家人",
+  "en": "One Big Happy Family"
+ },
+ {
+  "zh": "看涨。先买进来，涨了再卖，赚中间的差价。",
+  "en": "Bullish. Buy in first, sell once it goes up, pocket the difference."
+ }
+]

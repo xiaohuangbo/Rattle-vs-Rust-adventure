@@ -1,0 +1,310 @@
+[
+ {
+  "zh": "助推器回收成功",
+  "en": "Booster recovered successfully"
+ },
+ {
+  "zh": "助推器还能用！",
+  "en": "The booster still works!"
+ },
+ {
+  "zh": "助记词钢板",
+  "en": "Seed Phrase Steel Plate"
+ },
+ {
+  "zh": "区块浏览器",
+  "en": "Block Explorer"
+ },
+ {
+  "zh": "匿名",
+  "en": "Anonymous"
+ },
+ {
+  "zh": "午饭吃什么",
+  "en": "What's for Lunch"
+ },
+ {
+  "zh": "华尔街要美股涨，我要 FTT 涨，刚好都得拿 BTC 祭天呢♪",
+  "en": "Wall Street wants US stocks up, I want FTT up — either way, we need to sacrifice BTC to the heavens ♪"
+ },
+ {
+  "zh": "单子蟹把家底翻了出来",
+  "en": "Monad crab dug up its entire life savings"
+ },
+ {
+  "zh": "单子蟹攒下来的卡包",
+  "en": "The card pack Monad crab has been saving up"
+ },
+ {
+  "zh": "单子蟹每场战斗第一回合递给你一张 0 费的《查原始论文》。",
+  "en": "In every battle, Monad crab hands you a 0-cost \"Check the Original Paper\" on the first turn."
+ },
+ {
+  "zh": "单子蟹？你怎么进来的？",
+  "en": "Monad crab? How did you get in here?"
+ },
+ {
+  "zh": "卖掉手里最贵的一张牌，这场战斗不再回来，同时失去生命。",
+  "en": "Sell the most expensive card in your hand — it won't return this battle — and lose HP."
+ },
+ {
+  "zh": "卖飞了……",
+  "en": "Sold way too early..."
+ },
+ {
+  "zh": "压哨",
+  "en": "Buzzer Beater"
+ },
+ {
+  "zh": "原作者来了……",
+  "en": "The original author is here..."
+ },
+ {
+  "zh": "原图还在……",
+  "en": "The original image is still up..."
+ },
+ {
+  "zh": "原地愣一回合",
+  "en": "Stands dazed in place for one turn"
+ },
+ {
+  "zh": "原来钱都跑到它们那儿去了。",
+  "en": "So all the money actually flowed to them."
+ },
+ {
+  "zh": "去吧，咬死它~",
+  "en": "Go on, bite it to death~"
+ },
+ {
+  "zh": "去头条大厦",
+  "en": "Go to Headline Tower"
+ },
+ {
+  "zh": "去头条大厦的桥通了。售货机补货了",
+  "en": "The bridge to Headline Tower is open. The vending machine has been restocked."
+ },
+ {
+  "zh": "去新华尔街",
+  "en": "Go to New Wall Street"
+ },
+ {
+  "zh": "去新华尔街的桥通了。售货机补货了",
+  "en": "The bridge to New Wall Street is open. The vending machine has been restocked."
+ },
+ {
+  "zh": "去洗稿厂",
+  "en": "Go to the Spin Mill"
+ },
+ {
+  "zh": "去洗稿厂的桥通了。售货机补货了",
+  "en": "The bridge to the Spin Mill is open. The vending machine has been restocked."
+ },
+ {
+  "zh": "去流动性港的桥通了。售货机补货了",
+  "en": "The bridge to Liquidity Harbor is open. The vending machine has been restocked."
+ },
+ {
+  "zh": "去港口的桥堵死了。大家都在抢着转账",
+  "en": "The bridge to the harbor is gridlocked. Everyone's rushing to make transfers."
+ },
+ {
+  "zh": "去热搜广场",
+  "en": "Go to Trending Plaza"
+ },
+ {
+  "zh": "去热搜广场的桥通了。售货机补货了",
+  "en": "The bridge to Trending Plaza is open. The vending machine has been restocked."
+ },
+ {
+  "zh": "去重以后还剩四条。",
+  "en": "After deduping, only four are left."
+ },
+ {
+  "zh": "又写了 {n} 页",
+  "en": "Wrote {n} more pages"
+ },
+ {
+  "zh": "又开单啦？陪你玩玩嘛~",
+  "en": "New order again? Just playing with you~"
+ },
+ {
+  "zh": "又成交了一笔！",
+  "en": "Another fill!"
+ },
+ {
+  "zh": "又是你。你不是死了吗？",
+  "en": "You again. Weren't you dead?"
+ },
+ {
+  "zh": "又来两条！",
+  "en": "Two more just came in!"
+ },
+ {
+  "zh": "又检查了一遍，还是 nil。",
+  "en": "Checked it again. Still nil."
+ },
+ {
+  "zh": "又被转发了一次",
+  "en": "Got reposted one more time"
+ },
+ {
+  "zh": "又还回来八百篇，我一篇都没收。",
+  "en": "Another eight hundred came back — I didn't accept a single one."
+ },
+ {
+  "zh": "双数回合打它，是给它回血。",
+  "en": "Hitting it on even turns just heals it."
+ },
+ {
+  "zh": "反向搜图",
+  "en": "Reverse Image Search"
+ },
+ {
+  "zh": "反手做空",
+  "en": "Flip Short"
+ },
+ {
+  "zh": "反转",
+  "en": "Reversal"
+ },
+ {
+  "zh": "反转了！",
+  "en": "Reversed!"
+ },
+ {
+  "zh": "反转蟹",
+  "en": "Reversal Crab"
+ },
+ {
+  "zh": "发一条",
+  "en": "Post One"
+ },
+ {
+  "zh": "发射",
+  "en": "Launch"
+ },
+ {
+  "zh": "发射倒计时",
+  "en": "Launch Countdown"
+ },
+ {
+  "zh": "发工资了",
+  "en": "Payday"
+ },
+ {
+  "zh": "发推",
+  "en": "Tweet"
+ },
+ {
+  "zh": "发送至 我",
+  "en": "Send to Me"
+ },
+ {
+  "zh": "受到的伤害减半。",
+  "en": "Damage taken is halved."
+ },
+ {
+  "zh": "变道不打灯",
+  "en": "No-Signal Lane Change"
+ },
+ {
+  "zh": "只能带一件，它还要留着付电费。",
+  "en": "You can only bring one — it's keeping the rest for the power bill."
+ },
+ {
+  "zh": "可大家发工资、买早饭用的都是 BTC。",
+  "en": "But everyone gets paid — and buys breakfast — in BTC."
+ },
+ {
+  "zh": "可是股票真的涨了。",
+  "en": "But the stock really did go up."
+ },
+ {
+  "zh": "可算停了，它们撞进来的时候，我正在出块。",
+  "en": "Glad it finally stopped. When they came crashing in, I was in the middle of producing a block."
+ },
+ {
+  "zh": "右键，另存为……",
+  "en": "Right-click, Save As..."
+ },
+ {
+  "zh": "号外",
+  "en": "News Flash"
+ },
+ {
+  "zh": "吃瓜蟹",
+  "en": "Melon-Eating Crab"
+ },
+ {
+  "zh": "合同上没写名字，只有一个收报纸的地址，在新华尔街。",
+  "en": "No name on the contract — just a newspaper delivery address, over on New Wall Street."
+ },
+ {
+  "zh": "合约审计",
+  "en": "Contract Audit"
+ },
+ {
+  "zh": "合约早就没锁了……",
+  "en": "The contract hasn't been locked in ages..."
+ },
+ {
+  "zh": "同一条新闻，早上改成涨，中午改成跌，晚上改成“早有预兆”。",
+  "en": "The same news story: rewritten in the morning as \"up\", at noon as \"down\", and by evening as \"we saw it coming\"."
+ },
+ {
+  "zh": "同一样东西，在便宜的地方买，到贵的地方卖。",
+  "en": "Buy the same thing where it's cheap, sell it where it's expensive."
+ },
+ {
+  "zh": "同一首歌，同一个手忙脚乱的你♡",
+  "en": "Same song, same flustered you ♡"
+ },
+ {
+  "zh": "同伴的傲慢都加 1，护盾加 6",
+  "en": "All allies gain +1 Arrogance and +6 Block"
+ },
+ {
+  "zh": "同伴都回 8 点血，一张假新闻进抽牌堆",
+  "en": "All allies heal 8 HP, and one Fake News card goes into the draw pile"
+ },
+ {
+  "zh": "名次每回合往上爬。辟谣，或者一回合打掉它 30 点血，都能压下去。",
+  "en": "Its ranking climbs every turn. Debunk it, or deal 30 damage to it in a single turn, to knock it back down."
+ },
+ {
+  "zh": "吐瓜子",
+  "en": "Spit Melon Seeds"
+ },
+ {
+  "zh": "呃，呃... 埃里克·施密特",
+  "en": "Uh, uh... Eric Schmidt"
+ },
+ {
+  "zh": "呜……Sam 说过这个模型绝对不会亏的……",
+  "en": "Waah... Sam said this model would never lose money..."
+ },
+ {
+  "zh": "命令提示符 - cargoiL0 build --release",
+  "en": "Command Prompt - cargoiL0 build --release"
+ },
+ {
+  "zh": "哇，有大单！快跟上♪",
+  "en": "Wow, a huge order! Quick, follow it ♪"
+ },
+ {
+  "zh": "哈哈，你居然真的把这句废话读完了！",
+  "en": "Haha, you really read all the way through this nonsense!"
+ },
+ {
+  "zh": "哈啊……等、等一下啦……",
+  "en": "Haa... w-wait a second..."
+ },
+ {
+  "zh": "哈喽~ 我是 Alameda，FTX 和 Anthropic 家的天才量化模型哦♪",
+  "en": "Hi~ I'm Alameda, FTX and Anthropic's genius quant model ♪"
+ },
+ {
+  "zh": "哈希函数发明人深夜发声：不是我",
+  "en": "Hash Function Inventor Speaks Out Late at Night: It Wasn't Me"
+ }
+]

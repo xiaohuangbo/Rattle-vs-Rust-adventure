@@ -1,0 +1,180 @@
+{
+  "brushes": {
+    "cpc": {
+      "occurrences": [
+        {
+          "context": "r:`新建文件夹`,places:[`快速访问`,`桌面`,`下载`,`文档`,`图片`,`此电脑`],name:`文件名(N):`,blank:`新建位图图像`,flags:{prc:`五星红旗`,cpc:`党旗`,roc:`中华民国国旗`,dpp:`民进党党旗`}},me=`确定`,he={title:`Git`,log:`日志`,head:`HEAD (当前分支)`,local:`本地`,t",
+          "offset": 57280
+        },
+        {
+          "context": ",a,3*r,-.363);for(let[t,n]of[[2,10],[4,12],[7,12],[9,10]])_A(e,t*r,n*r,r,Math.atan2(i-t*r,n*r-a))}},cpc:{paint(e,t,n){e.fillStyle=mA,e.fillRect(0,0,t,n),e.fillStyle=hA;let r=t*.42/33;e.translate(t*.69",
+          "offset": 904646
+        },
+        {
+          "context": "t(0xf4f1ea,0,.8),n*7.9*lA,0,0,r).rotation.z=Math.PI/2;let i=Object.fromEntries((n<0?[`prc`,`roc`]:[`cpc`,`dpp`]).map(t=>{let n=e.paint(700,1120,(e,n,r)=>{let i=r-n*1.5;e.fillStyle=`#f7f4ee`,e.fillRect",
+          "offset": 906289
+        },
+        {
+          "context": "le=t%2?`#ffffff0a`:`#0000000a`,e.fillRect(0,t,n,1)});return n.anisotropy=16,[t,n]})),a=i[n<0?`prc`:`cpc`],o=1120/1050*fA,u=e.mesh(new t.PlaneGeometry(dA*lA,o*lA,18,26),new t.MeshStandardMaterial({map:",
+          "offset": 906588
+        },
+        {
+          "context": "e];r.cloth.material.map=r.skins[t],r.from=void 0,r.gust=+!!n},reset(){this.put(0,`prc`),this.put(1,`cpc`)}},s}var xA=2048,SA=1528,CA=80,wA=25,TA=55,EA=wA/.6,ej=40,tj=26,nj=24,rj=26,ij=`#dddddd`,aj=`#0",
+          "offset": 907455
+        }
+      ],
+      "paintObject": "yA",
+      "paintOffset": 904444,
+      "paintSource": "paint(e,t,n){e.fillStyle=mA,e.fillRect(0,0,t,n),e.fillStyle=hA;let r=t*.42/33;e.translate(t*.69,t*.36),e.rotate(uA),e.scale(r,r),e.translate(-17.5,-17),e.fill(new Path2D(gA)),e.beginPath(),e.arc(3.5,30.5,2.5,0,7),e.fill()}"
+    },
+    "dpp": {
+      "occurrences": [
+        {
+          "context": "问`,`桌面`,`下载`,`文档`,`图片`,`此电脑`],name:`文件名(N):`,blank:`新建位图图像`,flags:{prc:`五星红旗`,cpc:`党旗`,roc:`中华民国国旗`,dpp:`民进党党旗`}},me=`确定`,he={title:`Git`,log:`日志`,head:`HEAD (当前分支)`,local:`本地`,today:`今天`,list:{one:{b",
+          "offset": 57302
+        },
+        {
+          "context": ".lineTo(-4,0),e.fill();e.beginPath(),e.arc(0,0,8,0,7),e.fill(),e.strokeStyle=`#000094`,e.stroke()}},dpp:{paint(e,t,n){e.fillStyle=`#fff`,e.fillRect(0,0,t,n),e.fillStyle=`#009900`;let r=t*.305,i=n*.321",
+          "offset": 905231
+        },
+        {
+          "context": "f1ea,0,.8),n*7.9*lA,0,0,r).rotation.z=Math.PI/2;let i=Object.fromEntries((n<0?[`prc`,`roc`]:[`cpc`,`dpp`]).map(t=>{let n=e.paint(700,1120,(e,n,r)=>{let i=r-n*1.5;e.fillStyle=`#f7f4ee`,e.fillRect(0,0,n",
+          "offset": 906295
+        },
+        {
+          "context": "`px`}),w.classList.remove(`drag`),V(`click`),await n(R(200))}async function E(r,i){let o=i===`roc`?`dpp`:`roc`;await n(a.click(p)),m.hidden=!1,p.classList.add(`sel`),await n(a.click(h,1,.3)),m.hidden=",
+          "offset": 1155291
+        },
+        {
+          "context": "),S(0),await n(R(260)),await E(0,`roc`),await n(a.click(_[3],1,.3)),S(1),await n(R(120)),await E(1,`dpp`),w.hidden=!0,await n(a.click(d.x)),await n(d.el.animate([{opacity:1,scale:1},{opacity:0,scale:.",
+          "offset": 1157235
+        },
+        {
+          "context": ":p[8],pan:p[9]}),t?.(s,p[7])},z.line)}var _U=e=>{let t=rL(e).flags.userData;t.put(0,`roc`),t.put(1,`dpp`)},vU={parse(e,t){let n=N.parse,r=L(`pre`),{el:i}=eU({title:n.title,icon:`assets/win/cmd.png`,cl",
+          "offset": 1158284
+        }
+      ],
+      "paintObject": "yA",
+      "paintOffset": 904444,
+      "paintSource": "paint(e,t,n){e.fillStyle=`#fff`,e.fillRect(0,0,t,n),e.fillStyle=`#009900`;let r=t*.305,i=n*.3217;for(let a of[0,t-r])for(let t of[0,n-i])e.fillRect(a,t,r,i);let a=t/206;e.translate(t/2,n/2),e.scale(a,a),e.translate(-154,-101),e.fill(new Path2D(vA))}"
+    },
+    "prc": {
+      "occurrences": [
+        {
+          "context": "▾`,newFolder:`新建文件夹`,places:[`快速访问`,`桌面`,`下载`,`文档`,`图片`,`此电脑`],name:`文件名(N):`,blank:`新建位图图像`,flags:{prc:`五星红旗`,cpc:`党旗`,roc:`中华民国国旗`,dpp:`民进党党旗`}},me=`确定`,he={title:`Git`,log:`日志`,head:`HEAD (当前分支)`,l",
+          "offset": 57269
+        },
+        {
+          "context": "4.99,-4.11 6.69,-6.69 3.83,-5.80 4.39,-12.10 7.21,-17.50 6.64,-4.85 16.05,-6.94 20.08,-14.42 z`,yA={prc:{paint(e,t,n){e.fillStyle=mA,e.fillRect(0,0,t,n),e.fillStyle=hA;let r=t/20,[i,a]=[5*r,5*r];_A(e,",
+          "offset": 904445
+        },
+        {
+          "context": "*lA,dA*lA,e.mat(0xf4f1ea,0,.8),n*7.9*lA,0,0,r).rotation.z=Math.PI/2;let i=Object.fromEntries((n<0?[`prc`,`roc`]:[`cpc`,`dpp`]).map(t=>{let n=e.paint(700,1120,(e,n,r)=>{let i=r-n*1.5;e.fillStyle=`#f7f4",
+          "offset": 906275
+        },
+        {
+          "context": "illStyle=t%2?`#ffffff0a`:`#0000000a`,e.fillRect(0,t,n,1)});return n.anisotropy=16,[t,n]})),a=i[n<0?`prc`:`cpc`],o=1120/1050*fA,u=e.mesh(new t.PlaneGeometry(dA*lA,o*lA,18,26),new t.MeshStandardMaterial",
+          "offset": 906582
+        },
+        {
+          "context": "ut(e,t,n){let r=l[e];r.cloth.material.map=r.skins[t],r.from=void 0,r.gust=+!!n},reset(){this.put(0,`prc`),this.put(1,`cpc`)}},s}var xA=2048,SA=1528,CA=80,wA=25,TA=55,EA=wA/.6,ej=40,tj=26,nj=24,rj=26,i",
+          "offset": 907437
+        }
+      ],
+      "paintObject": "yA",
+      "paintOffset": 904444,
+      "paintSource": "paint(e,t,n){e.fillStyle=mA,e.fillRect(0,0,t,n),e.fillStyle=hA;let r=t/20,[i,a]=[5*r,5*r];_A(e,i,a,3*r,-.363);for(let[t,n]of[[2,10],[4,12],[7,12],[9,10]])_A(e,t*r,n*r,r,Math.atan2(i-t*r,n*r-a))}"
+    },
+    "roc": {
+      "occurrences": [
+        {
+          "context": ",places:[`快速访问`,`桌面`,`下载`,`文档`,`图片`,`此电脑`],name:`文件名(N):`,blank:`新建位图图像`,flags:{prc:`五星红旗`,cpc:`党旗`,roc:`中华民国国旗`,dpp:`民进党党旗`}},me=`确定`,he={title:`Git`,log:`日志`,head:`HEAD (当前分支)`,local:`本地`,today:`今天`",
+          "offset": 57289
+        },
+        {
+          "context": "r,r),e.translate(-17.5,-17),e.fill(new Path2D(gA)),e.beginPath(),e.arc(3.5,30.5,2.5,0,7),e.fill()}},roc:{paint(e,t,n){e.fillStyle=`#fe0000`,e.fillRect(0,0,t,n),e.fillStyle=`#000094`,e.fillRect(0,0,t/2",
+          "offset": 904875
+        },
+        {
+          "context": "*lA,e.mat(0xf4f1ea,0,.8),n*7.9*lA,0,0,r).rotation.z=Math.PI/2;let i=Object.fromEntries((n<0?[`prc`,`roc`]:[`cpc`,`dpp`]).map(t=>{let n=e.paint(700,1120,(e,n,r)=>{let i=r-n*1.5;e.fillStyle=`#f7f4ee`,e.",
+          "offset": 906281
+        },
+        {
+          "context": "-r[1]+`px`}),w.classList.remove(`drag`),V(`click`),await n(R(200))}async function E(r,i){let o=i===`roc`?`dpp`:`roc`;await n(a.click(p)),m.hidden=!1,p.classList.add(`sel`),await n(a.click(h,1,.3)),m.h",
+          "offset": 1155285
+        },
+        {
+          "context": ",w.classList.remove(`drag`),V(`click`),await n(R(200))}async function E(r,i){let o=i===`roc`?`dpp`:`roc`;await n(a.click(p)),m.hidden=!1,p.classList.add(`sel`),await n(a.click(h,1,.3)),m.hidden=!0,p.c",
+          "offset": 1155297
+        },
+        {
+          "context": "await n(a.click(v));let x=[[`blank`,pe.blank],[i,pe.flags[i]],[o,pe.flags[o]]].sort((e,t)=>(e[0]===`roc`)-(t[0]===`roc`)),C=x.map(([e,t])=>L(`div.file`,e===`blank`?L(`div.none`):u(e===`roc`?0:1,e,40),",
+          "offset": 1156001
+        },
+        {
+          "context": "(v));let x=[[`blank`,pe.blank],[i,pe.flags[i]],[o,pe.flags[o]]].sort((e,t)=>(e[0]===`roc`)-(t[0]===`roc`)),C=x.map(([e,t])=>L(`div.file`,e===`blank`?L(`div.none`):u(e===`roc`?0:1,e,40),L(`span`,t+`.bm",
+          "offset": 1156016
+        },
+        {
+          "context": "e,t)=>(e[0]===`roc`)-(t[0]===`roc`)),C=x.map(([e,t])=>L(`div.file`,e===`blank`?L(`div.none`):u(e===`roc`?0:1,e,40),L(`span`,t+`.bmp`))),w=C[x.findIndex(e=>e[0]===i)],T=L(`div.ed`),E=L(`div.bt.def`,pe.",
+          "offset": 1156086
+        },
+        {
+          "context": ".rect(e.foes[0]);a.show(t.x-t.w*.45,t.y-t.h*.5,s*1.25),await n(T()),S(0),await n(R(260)),await E(0,`roc`),await n(a.click(_[3],1,.3)),S(1),await n(R(120)),await E(1,`dpp`),w.hidden=!0,await n(a.click(",
+          "offset": 1157169
+        },
+        {
+          "context": ",roll:p[7],lift:p[8],pan:p[9]}),t?.(s,p[7])},z.line)}var _U=e=>{let t=rL(e).flags.userData;t.put(0,`roc`),t.put(1,`dpp`)},vU={parse(e,t){let n=N.parse,r=L(`pre`),{el:i}=eU({title:n.title,icon:`assets/",
+          "offset": 1158269
+        }
+      ],
+      "paintObject": "yA",
+      "paintOffset": 904444,
+      "paintSource": "paint(e,t,n){e.fillStyle=`#fe0000`,e.fillRect(0,0,t,n),e.fillStyle=`#000094`,e.fillRect(0,0,t/2,n/2);let r=t/80;e.translate(t/4,n/4),e.scale(r,r),e.fillStyle=`#fff`;for(let t=0;t<12;t++)e.rotate(Math.PI/6),e.beginPath(),e.moveTo(0,-15),e.lineTo(4,0),e.lineTo(-4,0),e.fill();e.beginPath(),e.arc(0,0,8,0,7),e.fill(),e.strokeStyle=`#000094`,e.stroke()}"
+    }
+  },
+  "labels": {
+    "cpc": "党旗",
+    "dpp": "民进党党旗",
+    "prc": "五星红旗",
+    "roc": "中华民国国旗"
+  },
+  "labelsSource": {
+    "file": "ra_game.js",
+    "length": 52,
+    "object": "pe.flags",
+    "offset": 57262
+  },
+  "usage": [
+    {
+      "context": "n*15.6*lA,0,0,r),e.cyl(.46*lA,dA*lA,e.mat(0xf4f1ea,0,.8),n*7.9*lA,0,0,r).rotation.z=Math.PI/2;let i=Object.fromEntries((n<0?[`prc`,`roc`]:[`cpc`,`dpp`]).map(t=>{let n=e.paint(700,1120,(e,n,r)=>{let i=",
+      "marker": "Object.fromEntries((n<0?[`prc`,`roc`]:[`cpc`,`dpp`])",
+      "offset": 906249
+    },
+    {
+      "context": "a={sides:l,put(e,t,n){let r=l[e];r.cloth.material.map=r.skins[t],r.from=void 0,r.gust=+!!n},reset(){this.put(0,`prc`),this.put(1,`cpc`)}},s}var xA=2048,SA=1528,CA=80,wA=25,TA=55,EA=wA/.6,ej=40,tj=26,n",
+      "marker": "this.put(0,`prc`),this.put(1,`cpc`)",
+      "offset": 907425
+    },
+    {
+      "context": "height:i[1]-r[1]+`px`}),w.classList.remove(`drag`),V(`click`),await n(R(200))}async function E(r,i){let o=i===`roc`?`dpp`:`roc`;await n(a.click(p)),m.hidden=!1,p.classList.add(`sel`),await n(a.click(h",
+      "marker": "let o=i===`roc`?`dpp`:`roc`",
+      "offset": 1155274
+    },
+    {
+      "context": "0));let t=G.rect(e.foes[0]);a.show(t.x-t.w*.45,t.y-t.h*.5,s*1.25),await n(T()),S(0),await n(R(260)),await E(0,`roc`),await n(a.click(_[3],1,.3)),S(1),await n(R(120)),await E(1,`dpp`),w.hidden=!0,await",
+      "marker": "await E(0,`roc`)",
+      "offset": 1157158
+    },
+    {
+      "context": "await n(T()),S(0),await n(R(260)),await E(0,`roc`),await n(a.click(_[3],1,.3)),S(1),await n(R(120)),await E(1,`dpp`),w.hidden=!0,await n(a.click(d.x)),await n(d.el.animate([{opacity:1,scale:1},{opacit",
+      "marker": "await E(1,`dpp`)",
+      "offset": 1157224
+    },
+    {
+      "context": ",fov:p[6],roll:p[7],lift:p[8],pan:p[9]}),t?.(s,p[7])},z.line)}var _U=e=>{let t=rL(e).flags.userData;t.put(0,`roc`),t.put(1,`dpp`)},vU={parse(e,t){let n=N.parse,r=L(`pre`),{el:i}=eU({title:n.title,icon",
+      "marker": "t.put(0,`roc`),t.put(1,`dpp`)",
+      "offset": 1158260
+    }
+  ]
+}

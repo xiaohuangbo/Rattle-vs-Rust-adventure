@@ -1,0 +1,1442 @@
+//! WebSocket：大厅（房间列表 + 聊天室）和房间（座位、准备、对局消息中继）。
+//!
+//! 原版前端有两条 WS 链路：
+//!   /api/hall      大厅：list / open / say，收 list / chats / chat / unsay
+//!   /api/ws/<房间号> 房间：ready / start / cls / mode / chat / kick / leave /
+//!                          doing / board / said / vote / ballot / answer /
+//!                          card / dig / forge / lag / ping
+//!                          收 room / board / score / vote / chats / chat /
+//!                          unsay / kicked，以及整包数组形式的对局事件。
+//!
+//! 这里把协议实现成一个「本地权威服务器」：座位、准备、开始、踢人、聊天
+//! 都由服务端说了算，对局事件在座位之间原样中继（权威在客户端各自算，
+//! 跟原版一致）。
+
+#![dialect(Rust)]
+
+use crate::json;
+use std::io::{Read, Write};
+use std::net::TcpStream;
+use std::sync::{Arc, Mutex};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+// ---------------------------------------------------------------- SHA1 / Base64
+//
+// Rattle 的 std 里没有这两个，握手又绕不开，只能手写。
+// SHA1 只做「握手用的那一次」：输入很短，性能无所谓。
+
+fn rol(x: u32, n: u32) -> u32 {
+    (x << n) | (x >> (32 - n))
+}
+
+pub fn sha1(data: &[u8]) -> Vec<u8> {
+    let mut h0: u32 = 0x67452301;
+    let mut h1: u32 = 0xEFCDAB89;
+    let mut h2: u32 = 0x98BADCFE;
+    let mut h3: u32 = 0x10325476;
+    let mut h4: u32 = 0xC3D2E1F0;
+
+    let mut msg: Vec<u8> = Vec::new();
+    let mut i = 0;
+    while i < data.len() {
+        msg.push(data[i]);
+        i += 1;
+    }
+    let bit_len: u64 = (data.len() as u64) * 8;
+    msg.push(0x80);
+    while msg.len() % 64 != 56 {
+        msg.push(0);
+    }
+    let mut k = 0;
+    while k < 8 {
+        msg.push(((bit_len >> (56 - k * 8)) & 0xFF) as u8);
+        k += 1;
+    }
+
+    let mut off = 0;
+    while off < msg.len() {
+        let mut w: Vec<u32> = Vec::new();
+        let mut t = 0;
+        while t < 80 {
+            w.push(0);
+            t += 1;
+        }
+        t = 0;
+        while t < 16 {
+            let b = off + t * 4;
+            w[t] = ((msg[b] as u32) << 24)
+                | ((msg[b + 1] as u32) << 16)
+                | ((msg[b + 2] as u32) << 8)
+                | (msg[b + 3] as u32);
+            t += 1;
+        }
+        t = 16;
+        while t < 80 {
+            w[t] = rol(w[t - 3] ^ w[t - 8] ^ w[t - 14] ^ w[t - 16], 1);
+            t += 1;
+        }
+
+        let mut a = h0;
+        let mut b = h1;
+        let mut c = h2;
+        let mut d = h3;
+        let mut e = h4;
+        let mut j = 0;
+        while j < 80 {
+            let mut f: u32 = 0;
+            let mut kk: u32 = 0x5A827999;
+            if j < 20 {
+                f = (b & c) | ((!b) & d);
+                kk = 0x5A827999;
+            } else if j < 40 {
+                f = b ^ c ^ d;
+                kk = 0x6ED9EBA1;
+            } else if j < 60 {
+                f = (b & c) | (b & d) | (c & d);
+                kk = 0x8F1BBCDC;
+            } else {
+                f = b ^ c ^ d;
+                kk = 0xCA62C1D6;
+            }
+            let tmp = rol(a, 5).wrapping_add(f).wrapping_add(e).wrapping_add(kk).wrapping_add(w[j]);
+            e = d;
+            d = c;
+            c = rol(b, 30);
+            b = a;
+            a = tmp;
+            j += 1;
+        }
+        h0 = h0.wrapping_add(a);
+        h1 = h1.wrapping_add(b);
+        h2 = h2.wrapping_add(c);
+        h3 = h3.wrapping_add(d);
+        h4 = h4.wrapping_add(e);
+        off += 64;
+    }
+
+    let mut out: Vec<u8> = Vec::new();
+    let mut v = 0;
+    while v < 5 {
+        let word = if v == 0 { h0 } else if v == 1 { h1 } else if v == 2 { h2 } else if v == 3 { h3 } else { h4 };
+        out.push(((word >> 24) & 0xFF) as u8);
+        out.push(((word >> 16) & 0xFF) as u8);
+        out.push(((word >> 8) & 0xFF) as u8);
+        out.push((word & 0xFF) as u8);
+        v += 1;
+    }
+    out
+}
+
+pub fn base64(src: &[u8]) -> String {
+    let table: &[u8] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".as_bytes();
+    let mut out = String::new();
+    let mut i = 0;
+    while i < src.len() {
+        let rem = src.len() - i;
+        let b0 = src[i] as u32;
+        let b1 = if rem > 1 { src[i + 1] as u32 } else { 0 };
+        let b2 = if rem > 2 { src[i + 2] as u32 } else { 0 };
+        let n = (b0 << 16) | (b1 << 8) | b2;
+        out.push(table[((n >> 18) & 63) as usize] as char);
+        out.push(table[((n >> 12) & 63) as usize] as char);
+        if rem > 1 {
+            out.push(table[((n >> 6) & 63) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        if rem > 2 {
+            out.push(table[(n & 63) as usize] as char);
+        } else {
+            out.push('=');
+        }
+        i += 3;
+    }
+    out
+}
+
+/// Sec-WebSocket-Accept = base64(sha1(key + GUID))
+pub fn accept_key(key: &str) -> String {
+    let mut joined = String::from(key);
+    joined.push_str("258EAFA5-E914-47DA-95CA-C5AB0DC85B11");
+    base64(&sha1(joined.as_bytes()))
+}
+
+// ---------------------------------------------------------------- 帧
+
+pub const OP_TEXT: u8 = 0x1;
+pub const OP_BIN: u8 = 0x2;
+pub const OP_CLOSE: u8 = 0x8;
+pub const OP_PING: u8 = 0x9;
+pub const OP_PONG: u8 = 0xA;
+
+pub struct Frame {
+    pub opcode: u8,
+    pub payload: Vec<u8>,
+}
+
+fn read_exact(stream: &mut TcpStream, n: usize) -> Option<Vec<u8>> {
+    let mut out: Vec<u8> = Vec::new();
+    let mut buf = [0u8; 8192];
+    while out.len() < n {
+        let want = n - out.len();
+        let cap = if want > 8192 { 8192 } else { want };
+        match stream.read(&mut buf[..cap]) {
+            Ok(0) => return None,
+            Ok(k) => {
+                let mut i = 0;
+                while i < k {
+                    out.push(buf[i]);
+                    i += 1;
+                }
+            }
+            Err(_) => return None,
+        }
+    }
+    Some(out)
+}
+
+fn u16be(b: &[u8], at: usize) -> usize {
+    ((b[at] as usize) << 8) | (b[at + 1] as usize)
+}
+
+fn u64be(b: &[u8], at: usize) -> usize {
+    let mut v: usize = 0;
+    let mut i = 0;
+    while i < 8 {
+        v = (v << 8) | (b[at + i] as usize);
+        i += 1;
+    }
+    v
+}
+
+/// 读一帧。客户端发来的帧一定带掩码，这里解掉。
+pub fn read_frame(stream: &mut TcpStream) -> Option<Frame> {
+    let head = read_exact(stream, 2)?;
+    let opcode = head[0] & 0x0F;
+    let masked = (head[1] & 0x80) != 0;
+    let mut len = (head[1] & 0x7F) as usize;
+    if len == 126 {
+        let ext = read_exact(stream, 2)?;
+        len = u16be(&ext, 0);
+    } else if len == 127 {
+        let ext = read_exact(stream, 8)?;
+        len = u64be(&ext, 0);
+    }
+    if len > 4_000_000 {
+        return None;
+    }
+    let mut mask = [0u8; 4];
+    if masked {
+        let m = read_exact(stream, 4)?;
+        mask[0] = m[0];
+        mask[1] = m[1];
+        mask[2] = m[2];
+        mask[3] = m[3];
+    }
+    let mut payload = read_exact(stream, len)?;
+    if masked {
+        // 客户端发来的帧一定带掩码，解掉才是原文。
+        let mut j = 0;
+        while j < payload.len() {
+            let v = payload[j] ^ mask[j % 4];
+            payload[j] = v;
+            j += 1;
+        }
+    }
+    Some(Frame { opcode, payload })
+}
+
+fn write_frame(stream: &mut TcpStream, opcode: u8, payload: &[u8]) -> std::io::Result<()> {
+    let mut head: Vec<u8> = Vec::new();
+    head.push(0x80 | opcode);
+    let n = payload.len();
+    if n < 126 {
+        head.push(n as u8);
+    } else if n < 65536 {
+        head.push(126);
+        head.push(((n >> 8) & 0xFF) as u8);
+        head.push((n & 0xFF) as u8);
+    } else {
+        head.push(127);
+        let mut i = 7;
+        while i >= 0 {
+            head.push(((n >> (i * 8)) & 0xFF) as u8);
+            if i == 0 {
+                break;
+            }
+            i -= 1;
+        }
+    }
+    stream.write_all(&head)?;
+    stream.write_all(payload)?;
+    stream.flush()
+}
+
+pub fn send_text(stream: &Arc<Mutex<TcpStream>>, text: &str) {
+    let mut s = match stream.lock() {
+        Ok(g) => g,
+        Err(e) => e.into_inner(),
+    };
+    let _ = write_frame(&mut s, OP_TEXT, text.as_bytes());
+}
+
+// ---------------------------------------------------------------- 世界状态
+
+pub struct Client {
+    pub id: u64,
+    pub out: Arc<Mutex<TcpStream>>,
+    pub name: String,
+    pub face: String,
+    pub room: String,
+    pub hall: bool,
+    pub here: bool,
+    pub gone: bool,
+    pub ready: bool,
+    pub mode: String,
+    pub cls: String,
+    pub depth: u32,
+    pub coop: bool,
+    pub doing: String,
+    pub ping: u32,
+    pub hp: u32,
+    pub max_hp: u32,
+    pub off: bool,
+    pub down: bool,
+}
+
+pub struct Room {
+    pub code: String,
+    pub host: u64,
+    pub mode: String,
+    pub playing: bool,
+    pub chat: Vec<String>,
+}
+
+pub struct World {
+    pub clients: Vec<Client>,
+    pub rooms: Vec<Room>,
+    pub hall_chat: Vec<String>,
+    pub next_id: u64,
+    /// 本机账号（REST /api/name、/api/face 写的），WS 连接默认用它。
+    pub account_name: String,
+    pub account_face: String,
+}
+
+impl World {
+    pub fn new() -> World {
+        World {
+            clients: Vec::new(),
+            rooms: Vec::new(),
+            hall_chat: Vec::new(),
+            next_id: 1,
+            account_name: String::new(),
+            account_face: String::from("ferris"),
+        }
+    }
+
+    fn find_room(&self, code: &str) -> Option<usize> {
+        let mut i = 0;
+        while i < self.rooms.len() {
+            if self.rooms[i].code == code {
+                return Some(i);
+            }
+            i += 1;
+        }
+        None
+    }
+
+    fn ensure_room(&mut self, code: &str) -> usize {
+        match self.find_room(code) {
+            Some(i) => i,
+            None => {
+                self.rooms.push(Room {
+                    code: String::from(code),
+                    host: 0,
+                    mode: String::from("loop"),
+                    playing: false,
+                    chat: Vec::new(),
+                });
+                self.rooms.len() - 1
+            }
+        }
+    }
+
+    /// 大厅列表：所有有名字的客户端（在房间里的算「在打」）。
+    fn hall_list(&self) -> Vec<usize> {
+        let mut out: Vec<usize> = Vec::new();
+        let mut i = 0;
+        while i < self.clients.len() {
+            let c = &self.clients[i];
+            if !c.name.is_empty() && (c.hall || !c.room.is_empty()) {
+                out.push(i);
+            }
+            i += 1;
+        }
+        out
+    }
+
+    fn room_seats(&self, code: &str) -> Vec<usize> {
+        let mut out: Vec<usize> = Vec::new();
+        let mut i = 0;
+        while i < self.clients.len() {
+            if self.clients[i].room == code {
+                out.push(i);
+            }
+            i += 1;
+        }
+        out
+    }
+}
+
+fn now_millis() -> u64 {
+    match SystemTime::now().duration_since(UNIX_EPOCH) {
+        Ok(d) => d.as_millis() as u64,
+        Err(_) => 0,
+    }
+}
+
+/// 生成房间号：6 位大写字母数字，撞了再生成。
+/// 建一个房间（REST /api/room 用），返回房间号。
+pub fn alloc_room(w: &mut World, mode: &str) -> String {
+    let code = new_code(w);
+    w.ensure_room(&code);
+    if let Some(ri) = w.find_room(&code) {
+        w.rooms[ri].mode = String::from(mode);
+    }
+    code
+}
+
+/// REST 登录/改名后同步到 WS：所有还没自己改过名字的连接都用新账号。
+pub fn set_account(w: &mut World, name: &str, face: &str) {
+    w.account_name = String::from(name);
+    if !face.is_empty() {
+        w.account_face = String::from(face);
+    }
+    let mut i = 0;
+    while i < w.clients.len() {
+        w.clients[i].name = String::from(name);
+        w.clients[i].face = String::from(face);
+        i += 1;
+    }
+}
+
+fn new_code(world: &World) -> String {
+    let alphabet: &[u8] = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789".as_bytes();
+    let mut seed = now_millis() ^ ((world.next_id as u64) << 17);
+    loop {
+        let mut code = String::new();
+        let mut i = 0;
+        while i < 6 {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            let at = ((seed >> 33) % (alphabet.len() as u64)) as usize;
+            code.push(alphabet[at] as char);
+            i += 1;
+        }
+        if world.find_room(&code).is_none() {
+            return code;
+        }
+    }
+}
+
+// ---------------------------------------------------------------- JSON 小工具
+
+fn is_space(b: u8) -> bool {
+    b == b' ' || b == b'\t' || b == b'\n' || b == b'\r'
+}
+
+/// 取 JSON 里某个键的原始值（字符串带引号、对象/数组带括号）。
+fn raw(body: &str, name: &str) -> Option<String> {
+    let bytes = body.as_bytes();
+    let needle = format!("\"{}\"", name);
+    let nb = needle.as_bytes();
+    let mut i = 0;
+    while i + nb.len() <= bytes.len() {
+        if &bytes[i..i + nb.len()] == nb {
+            let mut j = i + nb.len();
+            while j < bytes.len() && is_space(bytes[j]) {
+                j += 1;
+            }
+            if j < bytes.len() && bytes[j] == b':' {
+                j += 1;
+                while j < bytes.len() && is_space(bytes[j]) {
+                    j += 1;
+                }
+                if j >= bytes.len() {
+                    return None;
+                }
+                let start = j;
+                let c = bytes[j];
+                if c == b'"' {
+                    j += 1;
+                    while j < bytes.len() {
+                        if bytes[j] == b'\\' {
+                            j += 2;
+                            continue;
+                        }
+                        if bytes[j] == b'"' {
+                            j += 1;
+                            break;
+                        }
+                        j += 1;
+                    }
+                    return Some(String::from(&body[start..j]));
+                }
+                if c == b'{' || c == b'[' {
+                    let close = if c == b'{' { b'}' } else { b']' };
+                    let mut depth = 0;
+                    while j < bytes.len() {
+                        let b = bytes[j];
+                        if b == b'"' {
+                            j += 1;
+                            while j < bytes.len() {
+                                if bytes[j] == b'\\' {
+                                    j += 2;
+                                    continue;
+                                }
+                                if bytes[j] == b'"' {
+                                    break;
+                                }
+                                j += 1;
+                            }
+                        } else if b == c {
+                            depth += 1;
+                        } else if b == close {
+                            depth -= 1;
+                            if depth == 0 {
+                                j += 1;
+                                break;
+                            }
+                        }
+                        j += 1;
+                    }
+                    return Some(String::from(&body[start..j]));
+                }
+                while j < bytes.len() && bytes[j] != b',' && bytes[j] != b'}' && bytes[j] != b']' {
+                    j += 1;
+                }
+                return Some(String::from(&body[start..j]));
+            }
+        }
+        i += 1;
+    }
+    None
+}
+
+fn unquote(s: &str) -> String {
+    if s.len() < 2 {
+        return String::new();
+    }
+    let inner = &s[1..s.len() - 1];
+    let mut out = String::new();
+    let mut it = inner.chars();
+    loop {
+        match it.next() {
+            None => break,
+            Some('\\') => match it.next() {
+                None => break,
+                Some('n') => out.push('\n'),
+                Some('t') => out.push('\t'),
+                Some('r') => out.push('\r'),
+                Some('u') => {
+                    // \uXXXX 只处理 BMP 内的常见情况
+                    let mut v: u32 = 0;
+                    let mut k = 0;
+                    loop {
+                        if k >= 4 {
+                            break;
+                        }
+                        match it.next() {
+                            None => break,
+                            Some(c) => {
+                                let d = match c {
+                                    '0'..='9' => c as u32 - '0' as u32,
+                                    'a'..='f' => c as u32 - 'a' as u32 + 10,
+                                    'A'..='F' => c as u32 - 'A' as u32 + 10,
+                                    _ => 0,
+                                };
+                                v = v * 16 + d;
+                                k += 1;
+                            }
+                        }
+                    }
+                    match char::from_u32(v) {
+                        Some(c) => out.push(c),
+                        None => {}
+                    }
+                }
+                Some(c) => out.push(c),
+            },
+            Some(c) => out.push(c),
+        }
+    }
+    out
+}
+
+fn jstr(body: &str, name: &str) -> Option<String> {
+    match raw(body, name) {
+        Some(v) => {
+            if v.starts_with('"') {
+                Some(unquote(&v))
+            } else {
+                Some(v)
+            }
+        }
+        None => None,
+    }
+}
+
+fn jnum(body: &str, name: &str) -> Option<i64> {
+    match raw(body, name) {
+        Some(v) => v.trim().parse().ok(),
+        None => None,
+    }
+}
+
+fn jbool(body: &str, name: &str) -> Option<bool> {
+    match raw(body, name) {
+        Some(v) => {
+            let t = v.trim();
+            if t == "true" {
+                Some(true)
+            } else if t == "false" {
+                Some(false)
+            } else {
+                None
+            }
+        }
+        None => None,
+    }
+}
+
+fn field_str(out: &mut String, name: &str, value: &str) {
+    out.push('"');
+    out.push_str(name);
+    out.push_str("\":");
+    out.push_str(&json::str(value));
+}
+
+fn field_num(out: &mut String, name: &str, value: i64) {
+    out.push('"');
+    out.push_str(name);
+    out.push_str("\":");
+    out.push_str(&value.to_string());
+}
+
+fn field_bool(out: &mut String, name: &str, value: bool) {
+    out.push('"');
+    out.push_str(name);
+    out.push_str("\":");
+    out.push_str(if value { "true" } else { "false" });
+}
+
+// ---------------------------------------------------------------- 快照序列化
+
+fn seat_json(w: &World, at: usize) -> String {
+    let c = &w.clients[at];
+    let mut o = String::from("{");
+    field_str(&mut o, "name", &c.name);
+    o.push(',');
+    field_str(&mut o, "face", &c.face);
+    o.push(',');
+    field_str(&mut o, "cls", &c.cls);
+    o.push(',');
+    field_bool(&mut o, "here", c.here);
+    o.push(',');
+    field_bool(&mut o, "gone", c.gone);
+    o.push(',');
+    field_bool(&mut o, "ready", c.ready);
+    o.push(',');
+    field_num(&mut o, "hp", c.hp as i64);
+    o.push(',');
+    field_num(&mut o, "maxHp", c.max_hp as i64);
+    o.push(',');
+    field_str(&mut o, "doing", &c.doing);
+    o.push(',');
+    field_bool(&mut o, "off", c.off);
+    o.push(',');
+    field_bool(&mut o, "down", c.down);
+    o.push(',');
+    field_num(&mut o, "ping", c.ping as i64);
+    o.push('}');
+    o
+}
+
+fn room_json(w: &World, code: &str) -> String {
+    let seats = w.room_seats(code);
+    let mut o = String::from("{");
+    field_str(&mut o, "code", code);
+    o.push(',');
+    // 房主：座位序号。找不到就退到 0。
+    let mut host_seat = 0;
+    if let Some(ri) = w.find_room(code) {
+        let host_id = w.rooms[ri].host;
+        let mut k = 0;
+        while k < seats.len() {
+            if w.clients[seats[k]].id == host_id {
+                host_seat = k;
+            }
+            k += 1;
+        }
+    }
+    field_num(&mut o, "host", host_seat as i64);
+    o.push(',');
+    if let Some(ri) = w.find_room(code) {
+        field_str(&mut o, "mode", &w.rooms[ri].mode.clone());
+        o.push(',');
+        field_bool(&mut o, "playing", w.rooms[ri].playing);
+    } else {
+        field_str(&mut o, "mode", "loop");
+        o.push(',');
+        field_bool(&mut o, "playing", false);
+    }
+    o.push(',');
+    o.push_str("\"seats\":[");
+    let mut i = 0;
+    while i < seats.len() {
+        if i > 0 {
+            o.push(',');
+        }
+        o.push_str(&seat_json(w, seats[i]));
+        i += 1;
+    }
+    o.push_str("]}");
+    o
+}
+
+fn board_json(w: &World, code: &str) -> String {
+    let seats = w.room_seats(code);
+    let mut o = String::from("[");
+    let mut i = 0;
+    while i < seats.len() {
+        if i > 0 {
+            o.push(',');
+        }
+        o.push_str(&seat_json(w, seats[i]));
+        i += 1;
+    }
+    o.push(']');
+    o
+}
+
+fn chat_line(name: &str, face: &str, text: &str, id: &str, at: u64) -> String {
+    let mut o = String::from("{");
+    field_str(&mut o, "name", name);
+    o.push(',');
+    field_str(&mut o, "face", face);
+    o.push(',');
+    field_str(&mut o, "text", text);
+    o.push(',');
+    field_num(&mut o, "at", at as i64);
+    o.push(',');
+    field_str(&mut o, "id", id);
+    o.push('}');
+    o
+}
+
+fn uuid_like(seed: u64) -> String {
+    // 8-4-4-4-12 的形状；不追求随机性，只要唯一。
+    let mut s = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+    let hex: &[u8] = "0123456789abcdef".as_bytes();
+    let mut out = String::new();
+    let mut i = 0;
+    while i < 32 {
+        if i == 8 || i == 12 || i == 16 || i == 20 {
+            out.push('-');
+        }
+        s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        out.push(hex[((s >> 33) & 15) as usize] as char);
+        i += 1;
+    }
+    out
+}
+
+// ---------------------------------------------------------------- 广播
+
+fn broadcast_room(w: &World, code: &str, payload: &str, except: u64) {
+    let mut targets: Vec<Arc<Mutex<TcpStream>>> = Vec::new();
+    let mut i = 0;
+    while i < w.clients.len() {
+        let c = &w.clients[i];
+        if c.room == code && c.id != except && c.here {
+            targets.push(Arc::clone(&c.out));
+        }
+        i += 1;
+    }
+    let mut k = 0;
+    while k < targets.len() {
+        send_text(&targets[k], payload);
+        k += 1;
+    }
+}
+
+fn broadcast_hall(w: &World, payload: &str, except: u64) {
+    let mut targets: Vec<Arc<Mutex<TcpStream>>> = Vec::new();
+    let mut i = 0;
+    while i < w.clients.len() {
+        let c = &w.clients[i];
+        if c.hall && c.id != except && c.here {
+            targets.push(Arc::clone(&c.out));
+        }
+        i += 1;
+    }
+    let mut k = 0;
+    while k < targets.len() {
+        send_text(&targets[k], payload);
+        k += 1;
+    }
+}
+
+/// 把房间快照发给房间里所有人。
+fn push_room(w: &World, code: &str) {
+    let seats = w.room_seats(code);
+    let mut k = 0;
+    while k < seats.len() {
+        let at = seats[k];
+        let me = w.clients[at].id;
+        let mut o = String::from("{\"t\":\"room\",\"me\":");
+        // me 是座位序号
+        let mut seat_index = 0;
+        let mut q = 0;
+        while q < seats.len() {
+            if seats[q] == at {
+                seat_index = q;
+            }
+            q += 1;
+        }
+        o.push_str(&seat_index.to_string());
+        o.push(',');
+        o.push_str("\"room\":");
+        o.push_str(&room_json(w, code));
+        o.push('}');
+        send_text(&w.clients[at].out, &o);
+        let _ = me;
+        k += 1;
+    }
+}
+
+fn push_board(w: &World, code: &str) {
+    let mut o = String::from("{\"t\":\"board\",\"list\":");
+    o.push_str(&board_json(w, code));
+    o.push('}');
+    broadcast_room(w, code, &o, 0);
+}
+
+fn push_score(w: &World, code: &str, total: i64) {
+    let mut o = String::from("{\"t\":\"score\",\"total\":");
+    o.push_str(&total.to_string());
+    o.push('}');
+    broadcast_room(w, code, &o, 0);
+}
+
+// ---------------------------------------------------------------- 消息分发
+
+fn handle_hall(w: &mut World, me: u64, body: &str) {
+    let t = match jstr(body, "t") {
+        Some(v) => v,
+        None => return,
+    };
+    if t == "ping" {
+        let mut idx = 0;
+        while idx < w.clients.len() {
+            if w.clients[idx].id == me {
+                send_text(&w.clients[idx].out, "pong");
+            }
+            idx += 1;
+        }
+        return;
+    }
+    if t == "list" {
+        let list = w.hall_list();
+        let mut o = String::from("{\"t\":\"list\",\"total\":");
+        o.push_str(&list.len().to_string());
+        o.push(',');
+        o.push_str("\"list\":[");
+        let mut i = 0;
+        while i < list.len() {
+            if i > 0 {
+                o.push(',');
+            }
+            let c = &w.clients[list[i]];
+            o.push('{');
+            field_str(&mut o, "name", &c.name);
+            o.push(',');
+            field_str(&mut o, "mode", &c.mode);
+            o.push(',');
+            field_str(&mut o, "face", &c.face);
+            o.push(',');
+            field_num(&mut o, "depth", c.depth as i64);
+            o.push(',');
+            field_bool(&mut o, "coop", c.coop);
+            o.push('}');
+            i += 1;
+        }
+        o.push_str("]}");
+        let mut idx = 0;
+        while idx < w.clients.len() {
+            if w.clients[idx].id == me {
+                send_text(&w.clients[idx].out, &o);
+            }
+            idx += 1;
+        }
+        return;
+    }
+    if t == "open" {
+        let on = jbool(body, "on").unwrap_or(true);
+        let mut idx = 0;
+        while idx < w.clients.len() {
+            if w.clients[idx].id == me {
+                w.clients[idx].hall = on;
+                let mut o = String::from("{\"t\":\"chats\",\"list\":[");
+                let mut i = 0;
+                while i < w.hall_chat.len() {
+                    if i > 0 {
+                        o.push(',');
+                    }
+                    o.push_str(&w.hall_chat[i]);
+                    i += 1;
+                }
+                o.push_str("]}");
+                let out = Arc::clone(&w.clients[idx].out);
+                send_text(&out, &o);
+            }
+            idx += 1;
+        }
+        return;
+    }
+    if t == "say" {
+        let text = match jstr(body, "text") {
+            Some(v) => v,
+            None => return,
+        };
+        if text.is_empty() {
+            return;
+        }
+        let mut name = String::from("匿名");
+        let mut face = String::from("ferris");
+        let mut idx = 0;
+        while idx < w.clients.len() {
+            if w.clients[idx].id == me {
+                if !w.clients[idx].name.is_empty() {
+                    name = w.clients[idx].name.clone();
+                }
+                face = w.clients[idx].face.clone();
+            }
+            idx += 1;
+        }
+        let id = uuid_like(now_millis() ^ (w.next_id as u64));
+        let line = chat_line(&name, &face, &text, &id, now_millis());
+        w.hall_chat.push(line.clone());
+        if w.hall_chat.len() > 60 {
+            w.hall_chat.remove(0);
+        }
+        let mut o = String::from("{\"t\":\"chat\",\"line\":");
+        o.push_str(&line);
+        o.push('}');
+        broadcast_hall(w, &o, 0);
+        return;
+    }
+}
+
+fn handle_room(w: &mut World, me: u64, body: &str) {
+    // 对局事件：整包数组，原样中继给同房间的其他人。
+    let trimmed = body.trim_start();
+    if trimmed.starts_with('[') {
+        let mut code = String::new();
+        let mut idx = 0;
+        while idx < w.clients.len() {
+            if w.clients[idx].id == me {
+                code = w.clients[idx].room.clone();
+            }
+            idx += 1;
+        }
+        if code.is_empty() {
+            return;
+        }
+        broadcast_room(w, &code, body, me);
+        return;
+    }
+
+    let t = match jstr(body, "t") {
+        Some(v) => v,
+        None => return,
+    };
+
+    if t == "ping" {
+        let mut idx = 0;
+        while idx < w.clients.len() {
+            if w.clients[idx].id == me {
+                send_text(&w.clients[idx].out, "pong");
+            }
+            idx += 1;
+        }
+        return;
+    }
+
+    if t == "leave" {
+        let mut idx = 0;
+        let mut code = String::new();
+        while idx < w.clients.len() {
+            if w.clients[idx].id == me {
+                code = w.clients[idx].room.clone();
+                w.clients[idx].room = String::new();
+                w.clients[idx].ready = false;
+            }
+            idx += 1;
+        }
+        if !code.is_empty() {
+            push_room(w, &code);
+            push_board(w, &code);
+        }
+        return;
+    }
+
+    // 下面的消息都需要在房间里。
+    let mut code = String::new();
+    let mut seat = 0;
+    let mut idx = 0;
+    while idx < w.clients.len() {
+        if w.clients[idx].id == me {
+            code = w.clients[idx].room.clone();
+            let seats = w.room_seats(&code);
+            let mut k = 0;
+            while k < seats.len() {
+                if seats[k] == idx {
+                    seat = k;
+                }
+                k += 1;
+            }
+        }
+        idx += 1;
+    }
+    if code.is_empty() {
+        return;
+    }
+
+    if t == "ready" {
+        let on = jbool(body, "on").unwrap_or(true);
+        let mut idx2 = 0;
+        while idx2 < w.clients.len() {
+            if w.clients[idx2].id == me {
+                w.clients[idx2].ready = on;
+            }
+            idx2 += 1;
+        }
+        push_room(w, &code);
+        return;
+    }
+
+    if t == "cls" {
+        if let Some(cls) = jstr(body, "cls") {
+            let mut idx2 = 0;
+            while idx2 < w.clients.len() {
+                if w.clients[idx2].id == me {
+                    w.clients[idx2].cls = cls.clone();
+                }
+                idx2 += 1;
+            }
+            push_room(w, &code);
+        }
+        return;
+    }
+
+    if t == "mode" {
+        if let Some(m) = jstr(body, "mode") {
+            if let Some(ri) = w.find_room(&code) {
+                w.rooms[ri].mode = m;
+            }
+            push_room(w, &code);
+        }
+        return;
+    }
+
+    if t == "start" {
+        // 只有房主能开局。
+        let mut is_host = false;
+        if let Some(ri) = w.find_room(&code) {
+            let host_id = w.rooms[ri].host;
+            let mut idx2 = 0;
+            while idx2 < w.clients.len() {
+                if w.clients[idx2].id == me && w.clients[idx2].id == host_id {
+                    is_host = true;
+                }
+                idx2 += 1;
+            }
+            if is_host {
+                w.rooms[ri].playing = true;
+            }
+        }
+        push_room(w, &code);
+        if is_host {
+            broadcast_room(w, &code, "{\"t\":\"start\"}", me);
+        }
+        return;
+    }
+
+    if t == "kick" {
+        let target = jnum(body, "i").unwrap_or(-1);
+        let mut is_host = false;
+        if let Some(ri) = w.find_room(&code) {
+            let host_id = w.rooms[ri].host;
+            let mut idx2 = 0;
+            while idx2 < w.clients.len() {
+                if w.clients[idx2].id == me && w.clients[idx2].id == host_id {
+                    is_host = true;
+                }
+                idx2 += 1;
+            }
+        }
+        if is_host && target >= 0 {
+            let seats = w.room_seats(&code);
+            let ti = target as usize;
+            if ti < seats.len() {
+                let victim = w.clients[seats[ti]].id;
+                let mut idx2 = 0;
+                while idx2 < w.clients.len() {
+                    if w.clients[idx2].id == victim {
+                        w.clients[idx2].room = String::new();
+                        w.clients[idx2].ready = false;
+                        let mut o = String::from("{\"t\":\"kicked\",\"i\":");
+                        o.push_str(&ti.to_string());
+                        o.push('}');
+                        let out = Arc::clone(&w.clients[idx2].out);
+                        send_text(&out, &o);
+                    }
+                    idx2 += 1;
+                }
+            }
+            push_room(w, &code);
+        }
+        return;
+    }
+
+    if t == "chat" {
+        let text = match jstr(body, "text") {
+            Some(v) => v,
+            None => return,
+        };
+        if text.is_empty() {
+            return;
+        }
+        let mut name = String::from("匿名");
+        let mut face = String::from("ferris");
+        let mut idx2 = 0;
+        while idx2 < w.clients.len() {
+            if w.clients[idx2].id == me {
+                if !w.clients[idx2].name.is_empty() {
+                    name = w.clients[idx2].name.clone();
+                }
+                face = w.clients[idx2].face.clone();
+            }
+            idx2 += 1;
+        }
+        let id = uuid_like(now_millis() ^ (w.next_id as u64) ^ (seat as u64) << 8);
+        let line = chat_line(&name, &face, &text, &id, now_millis());
+        if let Some(ri) = w.find_room(&code) {
+            w.rooms[ri].chat.push(line.clone());
+            if w.rooms[ri].chat.len() > 60 {
+                w.rooms[ri].chat.remove(0);
+            }
+        }
+        let mut o = String::from("{\"t\":\"chat\",\"line\":");
+        o.push_str(&line);
+        o.push('}');
+        broadcast_room(w, &code, &o, 0);
+        return;
+    }
+
+    if t == "board" {
+        let mut o = String::from("{\"t\":\"board\",\"list\":");
+        o.push_str(&board_json(w, &code));
+        o.push('}');
+        let mut idx2 = 0;
+        while idx2 < w.clients.len() {
+            if w.clients[idx2].id == me {
+                send_text(&w.clients[idx2].out, &o);
+            }
+            idx2 += 1;
+        }
+        return;
+    }
+
+    if t == "doing" {
+        let k = jstr(body, "k").unwrap_or_default();
+        let who = jstr(body, "who").unwrap_or_default();
+        let mut idx2 = 0;
+        while idx2 < w.clients.len() {
+            if w.clients[idx2].id == me {
+                if who.is_empty() {
+                    w.clients[idx2].doing = k.clone();
+                } else {
+                    w.clients[idx2].doing = format!("{} {}", k, who.clone());
+                }
+            }
+            idx2 += 1;
+        }
+        push_board(w, &code);
+        return;
+    }
+
+    // 其余（vote / ballot / said / answer / card / dig / forge / lag / set / skip）
+    // 都是对局内消息：原样转发给同房间的其他人。
+    broadcast_room(w, &code, body, me);
+}
+
+// ---------------------------------------------------------------- 入口
+
+/// 握手：读到的请求头已经在 `head` 里。返回 false 表示不是合法升级。
+pub fn handshake(stream: &mut TcpStream, head: &str) -> Option<String> {
+    let key = match header_of(head, "sec-websocket-key") {
+        Some(v) => v,
+        None => return None,
+    };
+    let accept = accept_key(&key);
+    let resp = format!(
+        "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: {}\r\n\r\n",
+        accept
+    );
+    match stream.write_all(resp.as_bytes()) {
+        Ok(_) => {}
+        Err(_) => return None,
+    }
+    let _ = stream.flush();
+    Some(accept)
+}
+
+fn header_of(head: &str, name: &str) -> Option<String> {
+    for line in head.split("\r\n") {
+        let lower = line.to_lowercase();
+        if lower.starts_with(name) {
+            let rest = &line[name.len()..];
+            let rest = rest.trim_start();
+            let rest = match rest.strip_prefix(':') {
+                Some(r) => r,
+                None => rest,
+            };
+            return Some(rest.trim().to_string());
+        }
+    }
+    None
+}
+
+/// 一条连接的主循环。`path` 决定进大厅还是进房间。
+pub fn serve(stream: TcpStream, path: &str, world: Arc<Mutex<World>>) {
+    let out = match stream.try_clone() {
+        Ok(s) => Arc::new(Mutex::new(s)),
+        Err(_) => return,
+    };
+    let mut reader = stream;
+
+    let is_hall = path == "/api/hall" || path == "/api/hall/";
+    let mut room_code = String::new();
+    if !is_hall {
+        let prefix = "/api/ws/";
+        if path.starts_with(prefix) {
+            room_code = String::from(&path[prefix.len()..]);
+        } else {
+            return;
+        }
+        if !room_code.is_empty() {
+            room_code = room_code.to_uppercase();
+        }
+    }
+
+    // 注册连接。
+    let mut me: u64 = 0;
+    {
+        let mut w = match world.lock() {
+            Ok(g) => g,
+            Err(e) => e.into_inner(),
+        };
+        let id = w.next_id;
+        w.next_id += 1;
+        me = id;
+        let default_name = if w.account_name.is_empty() {
+            format!("crab-{}", id)
+        } else {
+            w.account_name.clone()
+        };
+        let default_face = w.account_face.clone();
+        if is_hall {
+            w.clients.push(Client {
+                id,
+                out: Arc::clone(&out),
+                name: default_name.clone(),
+                face: default_face.clone(),
+                room: String::new(),
+                hall: false,
+                here: true,
+                gone: false,
+                ready: false,
+                mode: String::new(),
+                cls: String::from("ferris"),
+                depth: 0,
+                coop: false,
+                doing: String::new(),
+                ping: 0,
+                hp: 80,
+                max_hp: 80,
+                off: false,
+                down: false,
+            });
+        } else {
+            let ri = w.ensure_room(&room_code);
+            let room_mode = w.rooms[ri].mode.clone();
+            w.clients.push(Client {
+                id,
+                out: Arc::clone(&out),
+                name: default_name.clone(),
+                face: default_face.clone(),
+                room: room_code.clone(),
+                hall: false,
+                here: true,
+                gone: false,
+                ready: false,
+                mode: room_mode,
+                cls: String::from("ferris"),
+                depth: 0,
+                coop: false,
+                doing: String::new(),
+                ping: 0,
+                hp: 80,
+                max_hp: 80,
+                off: false,
+                down: false,
+            });
+            // 房主是房间里的第一个人。
+            if w.rooms[ri].host == 0 {
+                w.rooms[ri].host = id;
+            }
+        }
+    }
+
+    // 入房立刻推一次房间快照：前端收到 `room` 才把 link 置 on、切到房间界面。
+    if !is_hall {
+        let mut chat_hist: Vec<String> = Vec::new();
+        {
+            let w = match world.lock() {
+                Ok(g) => g,
+                Err(e) => e.into_inner(),
+            };
+            if let Some(ri) = w.find_room(&room_code) {
+                let mut i = 0;
+                while i < w.rooms[ri].chat.len() {
+                    chat_hist.push(w.rooms[ri].chat[i].clone());
+                    i += 1;
+                }
+            }
+            push_room(&w, &room_code);
+        }
+        if !chat_hist.is_empty() {
+            let mut o = String::from("{\"t\":\"chats\",\"list\":[");
+            let mut i = 0;
+            while i < chat_hist.len() {
+                if i > 0 {
+                    o.push(',');
+                }
+                o.push_str(&chat_hist[i]);
+                i += 1;
+            }
+            o.push_str("]}");
+            send_text(&out, &o);
+        }
+    }
+
+    // 读循环。
+    loop {
+        let frame = match read_frame(&mut reader) {
+            Some(f) => f,
+            None => break,
+        };
+        if frame.opcode == OP_CLOSE {
+            break;
+        }
+        if frame.opcode == OP_PING {
+            let _ = write_frame(&mut reader, OP_PONG, &frame.payload);
+            continue;
+        }
+        if frame.opcode != OP_TEXT && frame.opcode != OP_BIN {
+            continue;
+        }
+        let text = String::from_utf8_lossy(&frame.payload).to_string();
+        if text == "ping" {
+            let _ = write_frame(&mut reader, OP_PONG, b"pong");
+            continue;
+        }
+        {
+            let mut w = match world.lock() {
+                Ok(g) => g,
+                Err(e) => e.into_inner(),
+            };
+            // 从消息里补名字 / 头像（前端不单独发，登录后由 REST 写）。
+            if let Some(n) = jstr(&text, "name") {
+                if !n.is_empty() {
+                    let mut idx = 0;
+                    while idx < w.clients.len() {
+                        if w.clients[idx].id == me {
+                            w.clients[idx].name = n.clone();
+                        }
+                        idx += 1;
+                    }
+                }
+            }
+            if is_hall {
+                handle_hall(&mut w, me, &text);
+            } else {
+                handle_room(&mut w, me, &text);
+            }
+        }
+    }
+
+    // 断开：从大厅/房间里摘掉。
+    {
+        let mut w = match world.lock() {
+            Ok(g) => g,
+            Err(e) => e.into_inner(),
+        };
+        let mut code = String::new();
+        let mut idx = 0;
+        while idx < w.clients.len() {
+            if w.clients[idx].id == me {
+                code = w.clients[idx].room.clone();
+                w.clients[idx].here = false;
+                w.clients[idx].gone = true;
+            }
+            idx += 1;
+        }
+        // 真正移除，避免列表里堆僵尸。
+        let mut keep: Vec<Client> = Vec::new();
+        let mut i = 0;
+        while i < w.clients.len() {
+            if w.clients[i].id != me {
+                keep.push(Client {
+                    id: w.clients[i].id,
+                    out: Arc::clone(&w.clients[i].out),
+                    name: w.clients[i].name.clone(),
+                    face: w.clients[i].face.clone(),
+                    room: w.clients[i].room.clone(),
+                    hall: w.clients[i].hall,
+                    here: w.clients[i].here,
+                    gone: w.clients[i].gone,
+                    ready: w.clients[i].ready,
+                    mode: w.clients[i].mode.clone(),
+                    cls: w.clients[i].cls.clone(),
+                    depth: w.clients[i].depth,
+                    coop: w.clients[i].coop,
+                    doing: w.clients[i].doing.clone(),
+                    ping: w.clients[i].ping,
+                    hp: w.clients[i].hp,
+                    max_hp: w.clients[i].max_hp,
+                    off: w.clients[i].off,
+                    down: w.clients[i].down,
+                });
+            }
+            i += 1;
+        }
+        w.clients = keep;
+        if !code.is_empty() {
+            push_room(&w, &code);
+            push_board(&w, &code);
+        }
+    }
+    let _ = me;
+}

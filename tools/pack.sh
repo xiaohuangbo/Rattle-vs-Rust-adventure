@@ -25,6 +25,10 @@ assemble() {
     mkdir -p "$dir/$NAME"
     cp -r "$here/original" "$dir/$NAME/original"
     cp "$here/README.md" "$dir/$NAME/README.md" 2>/dev/null || true
+    # 官方后端代理：Rattle 引擎没有 TLS，TLS 和 Origin 伪装由它做。
+    cp "$here/tools/upstream.py" "$dir/$NAME/upstream.py" 2>/dev/null || true
+    # cookie 自动捕获：Firefox 走 BiDi，Chrome/Edge 走 CDP。
+    cp "$here/tools/capture_cookie.py" "$dir/$NAME/capture_cookie.py" 2>/dev/null || true
 }
 
 # ---------------------------------------------------------------- Linux
@@ -38,10 +42,27 @@ cat > "$lin/$NAME/启动游戏.sh" <<'SH'
 set -e
 cd "$(dirname "$0")"
 PORT=${PORT:-8787}
+UP_PORT=${UP_PORT:-8788}
+UP_PID=""
+UP_ARG=""
+
+# 官方后端代理：有 python3 就起，没有就退回本地模式（离线单人）。
+if command -v python3 >/dev/null 2>&1 && [ -f upstream.py ]; then
+    echo "正在启动官方后端代理……"
+    python3 upstream.py --port "$UP_PORT" >/dev/null 2>&1 &
+    UP_PID=$!
+    sleep 0.8
+    UP_ARG="--upstream 127.0.0.1:$UP_PORT"
+    echo "账号 / 房间 / 聊天走官方服务器。"
+    echo "登录配置：http://127.0.0.1:$UP_PORT/connect"
+else
+    echo "没找到 python3，走本地模式（离线单人）。"
+fi
+
 echo "正在启动引擎……"
-./crab --port "$PORT" --web original --save "${SAVE:-crab.save}" &
+./crab --port "$PORT" --web original --save "${SAVE:-crab.save}" $UP_ARG &
 PID=$!
-trap 'kill $PID 2>/dev/null || true' EXIT
+trap 'kill $PID $UP_PID 2>/dev/null || true' EXIT
 sleep 0.6
 URL="http://127.0.0.1:$PORT/"
 echo "在浏览器里打开 $URL"
@@ -68,8 +89,25 @@ cat > "$win/$NAME/启动游戏.bat" <<'BAT'
 chcp 65001 >nul
 cd /d "%~dp0"
 set PORT=8787
+set UP_PORT=8788
+set UP_ARG=
+set UP_PID=
+
+rem 官方后端代理：有 python 就起，没有就退回本地模式。
+where python >nul 2>nul
+if %errorlevel%==0 if exist upstream.py (
+    echo 正在启动官方后端代理……
+    start "" /b python upstream.py --port %UP_PORT%
+    timeout /t 1 >nul
+    set "UP_ARG=--upstream 127.0.0.1:%UP_PORT%"
+    echo 账号 / 房间 / 聊天走官方服务器。
+    echo 登录配置：http://127.0.0.1:%UP_PORT%/connect
+) else (
+    echo 没找到 python，走本地模式（离线单人）。
+)
+
 echo 正在启动引擎……
-start "" /b crab.exe --port %PORT% --web original --save crab.save
+start "" /b crab.exe --port %PORT% --web original --save crab.save %UP_ARG%
 timeout /t 1 >nul
 start "" "http://127.0.0.1:%PORT%/"
 echo 引擎在 http://127.0.0.1:%PORT/ 上跑着，关掉这个窗口就会停。

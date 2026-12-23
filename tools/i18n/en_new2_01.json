@@ -1,0 +1,310 @@
+[
+ {
+  "zh": "哪边打起来就搬着小板凳去哪边。瓜从来不挑，生的也吃。",
+  "en": "Wherever the fight breaks out, I haul my little stool over. Never picky about melons — I'll eat them raw too."
+ },
+ {
+  "zh": "哼哼，我知道你们为什么来这里啦~",
+  "en": "Hehe, I know exactly why you're all here~"
+ },
+ {
+  "zh": "哼哼，果然跟我想的一样蠢~",
+  "en": "Hehe, just as dumb as I thought~"
+ },
+ {
+  "zh": "哼！上次只是大意才剩 {pool}，才不会有下次呢！",
+  "en": "Hmph! Last time I just got careless, that's why only {pool} was left. There won't be a next time!"
+ },
+ {
+  "zh": "哼，补上保证金了，有本事再来呀~",
+  "en": "Hmph, margin topped back up — come at me again if you dare~"
+ },
+ {
+  "zh": "唱空",
+  "en": "Short Talk"
+ },
+ {
+  "zh": "喂喂，你在看我，还是在看价格呀？",
+  "en": "Hey hey, are you looking at me, or at the price?"
+ },
+ {
+  "zh": "喂！那可是我的人！",
+  "en": "Hey! That's MY guy!"
+ },
+ {
+  "zh": "喂，你是买门票进来看盘的吗？",
+  "en": "Hey, did you buy a ticket just to stand here watching the chart?"
+ },
+ {
+  "zh": "喂，后面有人。",
+  "en": "Psst. Someone's behind you."
+ },
+ {
+  "zh": "喊单",
+  "en": "Signal Shill"
+ },
+ {
+  "zh": "噗，上次是你自己手贱押错的哦~",
+  "en": "Pfft, last time your itchy hands bet wrong all on their own~"
+ },
+ {
+  "zh": "噗，怎么又送上门了呀？",
+  "en": "Pfft, delivering yourself to my door again?"
+ },
+ {
+  "zh": "噗，杂鱼又来送钱啦？",
+  "en": "Pfft, small fry coming to hand over more cash?"
+ },
+ {
+  "zh": "噗，那看来是不打算走了咯？",
+  "en": "Pfft, so no plans of leaving, huh?"
+ },
+ {
+  "zh": "回合开始时失去 4 点生命，还剩 {n} 回合。",
+  "en": "Lose 4 HP at the start of the turn. {n} turns left."
+ },
+ {
+  "zh": "回合结束时不丢手牌。",
+  "en": "Do not discard your hand at end of turn."
+ },
+ {
+  "zh": "回合结束时不再丢掉手牌。",
+  "en": "No longer discards your hand at end of turn."
+ },
+ {
+  "zh": "回合结束时获得 {n} 点护盾。",
+  "en": "Gain {n} Block at the end of the turn."
+ },
+ {
+  "zh": "回合结束时还 {n} 点能量，还不上就掉血。",
+  "en": "Pay back {n} energy at the end of the turn — short on the debt and you bleed HP."
+ },
+ {
+  "zh": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命。",
+  "en": "If it's still in your hand at end of turn, you Panic Sell, losing {hurt} HP."
+ },
+ {
+  "zh": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命和 {gold} 金币。",
+  "en": "If it's still in your hand at end of turn, you Panic Sell, losing {hurt} HP and {gold} coins."
+ },
+ {
+  "zh": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命，再往抽牌堆里复制一张。",
+  "en": "If it's still in your hand at end of turn, you Panic Sell, losing {hurt} HP — and a copy is added to your draw pile."
+ },
+ {
+  "zh": "回合结束时，获得 {v} 点护盾。",
+  "en": "At the end of the turn, gain {v} Block."
+ },
+ {
+  "zh": "回测过的一拳",
+  "en": "A Backtested Punch"
+ },
+ {
+  "zh": "回满生命。",
+  "en": "Restore HP to full."
+ },
+ {
+  "zh": "因为大部分加密货币相关的 Utility 都被你用 Rust 重写了啊！",
+  "en": "Because you ported most crypto-related utilities to Rust, that's why!"
+ },
+ {
+  "zh": "囤币",
+  "en": "HODL"
+ },
+ {
+  "zh": "图上的紫线。价格碰到它，Alameda 就赔掉一大笔保证金。Alameda 押涨，线在下面，押跌，线在上面。打倒小兵，线会离价格更近。",
+  "en": "The purple line on the chart. If the price touches it, Alameda loses a fortune in margin. Bet long and the line sits below; bet short and it sits above. Knock down minions to pull the line closer to the price."
+ },
+ {
+  "zh": "土狗蟹",
+  "en": "Dogecoin Crab"
+ },
+ {
+  "zh": "在 Alameda 面前倒下八次",
+  "en": "Fall eight times in front of Alameda"
+ },
+ {
+  "zh": "在一块区域里关掉所有假新闻屏",
+  "en": "Switch off every Fake News screen in an area"
+ },
+ {
+  "zh": "在不联网的机器上确认转账，黑客碰不到你的密码。",
+  "en": "Confirm transfers on an offline machine, so hackers can't touch your keys."
+ },
+ {
+  "zh": "把你牌堆里的假新闻再抄一份。",
+  "en": "Make another copy of the Fake News in your draw pile."
+ },
+ {
+  "zh": "把假新闻变成一张 0 费的《事实核查》。",
+  "en": "Turn the Fake News into a 0-cost \"Fact Check\"."
+ },
+ {
+  "zh": "把家搬到了交易所机房隔壁，为了少跑两米网线。",
+  "en": "Moved house right next to the exchange's server room — to shave two meters off the ethernet run."
+ },
+ {
+  "zh": "把币转进一个谁也打不开的地址，永远拿不出来。",
+  "en": "Send your coins to an address nobody can open, locked out of reach forever."
+ },
+ {
+  "zh": "把币锁起来帮网络记账，换一点利息。锁着的时候不能卖。",
+  "en": "Lock up coins to help the network keep the books, for a little interest. Can't sell while locked."
+ },
+ {
+  "zh": "把所有钱一次全押上。",
+  "en": "Put every last coin on the table at once."
+ },
+ {
+  "zh": "把自己的钱放进交易所的池子给别人买卖用，收一点手续费。",
+  "en": "Put your money into the exchange's liquidity pool for others to trade against, collecting a little in fees."
+ },
+ {
+  "zh": "把钱放进池子，除了手续费，项目方再送你一些币。",
+  "en": "Put money into the pool; on top of fees, the project team tosses you some extra coins."
+ },
+ {
+  "zh": "抓~到你了♡",
+  "en": "Go~tcha♡"
+ },
+ {
+  "zh": "投票率不足 2%……",
+  "en": "Turnout below 2%..."
+ },
+ {
+  "zh": "投稿",
+  "en": "Submission"
+ },
+ {
+  "zh": "折合披萨",
+  "en": "in Pizzas"
+ },
+ {
+  "zh": "折合法币（TRUST）",
+  "en": "in Fiat (TRUST)"
+ },
+ {
+  "zh": "抢到金币就想溜，打倒它能拿回来。",
+  "en": "Grabs your coins and tries to skedaddle. Knock it down to get them back."
+ },
+ {
+  "zh": "抢跑",
+  "en": "Front-Run"
+ },
+ {
+  "zh": "护盾加 12，傲慢加 1",
+  "en": "Block +12, Arrogance +1"
+ },
+ {
+  "zh": "护盾加 14，傲慢加 1",
+  "en": "Block +14, Arrogance +1"
+ },
+ {
+  "zh": "护盾加 16",
+  "en": "Block +16"
+ },
+ {
+  "zh": "护盾加 9，傲慢加 1",
+  "en": "Block +9, Arrogance +1"
+ },
+ {
+  "zh": "护盾致癌",
+  "en": "Block Causes Cancer"
+ },
+ {
+  "zh": "披萨店延长营业到晚上十点",
+  "en": "The pizza shop stays open until 10 PM"
+ },
+ {
+  "zh": "押对的马上结算，多赚 {pct}%。",
+  "en": "Winning bets settle instantly for {pct}% more profit."
+ },
+ {
+  "zh": "押币价涨跌的合约，没有到期日，可以一直拿着。",
+  "en": "A contract betting on coin price up or down, with no expiry — hold it forever."
+ },
+ {
+  "zh": "押涨",
+  "en": "Go Long"
+ },
+ {
+  "zh": "押跌",
+  "en": "Go Short"
+ },
+ {
+  "zh": "抽 {draw} 张牌，往手里放一张假新闻。",
+  "en": "Draw {draw} cards, and add a Fake News to your hand."
+ },
+ {
+  "zh": "抽干池子",
+  "en": "Drain the Pool"
+ },
+ {
+  "zh": "抽水",
+  "en": "Rug Fee"
+ },
+ {
+  "zh": "抽走你 1 点流动性",
+  "en": "Drains 1 of your liquidity"
+ },
+ {
+  "zh": "抽走你 1 点流动性，塞一张假新闻",
+  "en": "Drains 1 of your liquidity and shoves in a Fake News"
+ },
+ {
+  "zh": "抽走你 2 点流动性",
+  "en": "Drains 2 of your liquidity"
+ },
+ {
+  "zh": "拉盘",
+  "en": "Pump"
+ },
+ {
+  "zh": "拉盘越久，跑路越疼。",
+  "en": "The longer the pump, the harder the rug."
+ },
+ {
+  "zh": "拉红线",
+  "en": "Pull the Red Line"
+ },
+ {
+  "zh": "拉股价",
+  "en": "Pump the Stock"
+ },
+ {
+  "zh": "拍水",
+  "en": "Splash Smack"
+ },
+ {
+  "zh": "拔掉了电源。屏幕后面藏着 {n} 金币",
+  "en": "You yanked the plug. {n} coins hide behind the screen"
+ },
+ {
+  "zh": "拜拜咯，我先跑啦♪",
+  "en": "Bye bye, I'm off first♪"
+ },
+ {
+  "zh": "拿着不卖，跌多少都不卖。来自 2013 年一个把 hold 打错的帖子。",
+  "en": "Hold and never sell, no matter how far it drops. From a 2013 post that misspelled \"hold\"."
+ },
+ {
+  "zh": "拿走你的金币",
+  "en": "Take Your Coins"
+ },
+ {
+  "zh": "挂一个很大的假单子吓人，别人跟着动了就撤掉。现实里犯法。",
+  "en": "Place a huge fake order to scare people, yank it once they follow. Illegal in real life."
+ },
+ {
+  "zh": "按时扣款。",
+  "en": "Debited right on schedule."
+ },
+ {
+  "zh": "挖矿",
+  "en": "Mining"
+ },
+ {
+  "zh": "挤兑",
+  "en": "Bank Run"
+ }
+]

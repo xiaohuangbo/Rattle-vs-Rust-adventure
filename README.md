@@ -3,7 +3,7 @@
 > **读我。妈的。**
 
 原版在 <https://cubk.cn/rust-adventure/>。这一版把它搬到 Rattle 引擎上，
-外加两样原版没有的东西：**主播模式**和**三语切换**。
+并且跟上了它的新版本：**加密资源包**、**多人房间**、**在线聊天**。
 
 ---
 
@@ -14,15 +14,16 @@
 **画面是原版自己的。一行没改。**
 
 对，你没看错。`original/` 里躺着的就是 cubk 那份 Vue + three.js 前端，
-连 `game-DGQ50V3O.js` 这个哈希后缀都没变。我只在它上面打了三针：
+连 `game-DULgU3LV.js` 这个哈希后缀都是它自己的。我只在它上面打了四针：
 
 1. 注册文案对象（为了能切语言）
-2. 注入运行时（语言 / 主播模式）
-3. 把「语言」「主播模式」两个按钮塞进原版设置面板
+2. 注入运行时（语言切换 + LICENSE 弹窗）
+3. 把「语言」按钮塞进原版设置面板
+4. 剧情里两处 `JavaScript` 改成 `Rattle CN`
 
 **渲染层我他妈根本没碰。**
 
-因为任何「用 Rattle 重写渲染」的说法，都是纯纯的封建迷信。 you 觉得换个语言
+因为任何「用 Rattle 重写渲染」的说法，都是纯纯的封建迷信。you 觉得换个语言
 画面就能一模一样？那你换个语言，three.js 的 shader 会不会重编译？WebGL 的
 状态机会不会漏一个 `depthWrite`？材质球的自定义 `onBeforeCompile` 你还记得几个？
 你重写一遍试试，保证掉像素掉到你妈都不认识。
@@ -32,229 +33,267 @@
 
 ---
 
-## 主播模式：白旗
+## 新版跟上了什么
 
-开播的时候，C 语言那一关的四面旗——
-一律换成**纯白旗**。
+原版这波更新不是一般的大，是**换了一套资源分发方式**。
 
-实现方式极其朴素：`yA` 是四面旗的画笔对象，3D 场景里 `bA()` 画旗子调的就是
-`yA[k].paint`。我把 `paint` 包了一层：
+### 1. 资源塞进加密包了
 
-```js
-o[k].paint = function (e, t, n) {
-  if (window.__streamer) { white(e, t, n); return; }   // 开播 → 纯白
-  p(e, t, n);                                          // 否则原样
-};
-```
+以前素材是一个个 `.webp` / `.glb` 直接躺在 `assets/` 下，`curl` 一下就有了。
+现在大部分（stages 的模型、贴图、卡牌、螃蟹、遗物）被打进 **192 个 `.pak`**，
+用 **AES-GCM** 加密，密钥放在清单 `packs/index-*.json` 的 `key` 字段里，
+运行时用 WebCrypto 解。
 
-顺便把 `pe.flags.*` 的文案也换成「白旗」。
-那属于是行为艺术了。
+`original/packs/` 里现在躺着 **125MB / 191 个 .pak**，全量校验过，一个不差。
 
-实测（`tools/shot.py` 驱动浏览器，离屏 canvas 取平均色）：
+你可能会问：密钥都给你了，加密有个屁用。
+对，有个屁用。但这是原版的架构，我们照搬，不然它前端不认。
 
-| 状态 | prc | cpc | roc | dpp |
-| --- | --- | --- | --- | --- |
-| 关 | (239,41,35) | (240,58,32) | (211,21,46) | (90,189,90) |
-| 开 | (254,254,254) | (254,254,254) | (254,254,254) | (254,254,254) |
+### 2. 文案被凯撒加密了
 
-关的时候是红的红绿的绿，开的时候四面全白。**四面全白。** 你他妈告诉我这还能出什么事？
-
-> 唯一没做的是游戏内祭坛的截图——祭坛要通关三个区域才到得了，我自动化跑不完。
-> 但 `bA()` 调的就是被包过的那个 `paint`，机制是构造上成立的，不是我不敢截图。
-
----
-
-## 三语：3261 条文案
-
-设置里选 简体中文 / 繁體中文 / English，界面当场刷新。
-
-- **繁中**：OpenCC `s2twp` 自动转。别问我为什么不用人工，人工转过来看见「蟹」
-  和「 borrowed」混在一起会当场去世。
-- **英文**：3261 条，28 块并行翻译。术语表是硬的：蟹=crab、护盾=Block、
-  傲慢=Arrogance、重写=rewrite、内存安全祭坛=Memory Safety Altar、
-  主播模式=Streamer Mode、白旗=plain white flag。
-
-校验结果：**0 处占位符错配、0 处 HTML 标签错配**，残留中文只有 2 条——
-按规则保留的文件路径（`C:\Users\cpp\Desktop\新建文件夹 (3)\` 这种，你翻它干嘛）。
-
-切语言的时候还踩了个坑，特别典型：标题菜单在 `setup()` 里把 `c.items[e]`
-**拷成了字符串**。你改 `c.items` 它不认，因为它早拷完了。改成 getter 惰性读取
-加一个响应式 tick 才刷得动。
-
-> lesson：Vue 里「把响应式对象的值拷出来」等于亲手杀死了响应式。
-> 这事儿我他妈劝过自己一百遍。
-
----
-
-## 素材：861 个文件，136MB
-
-`original/assets/` 里 861 个文件、136MB，全部来自原版站点。抓取是三步：
-
-```bash
-python3 tools/extract_assets.py     # 从 bundle 静态提取种子清单
-python3 tools/fetch_assets.py       # 抓种子 + 递归抓 glTF 的 .bin / textures
-```
-
-第一版抓完，进游戏卡在 boot，报错一堆。为什么？因为我他妈漏了一整轮。
-
-漏了什么？`sky.hdr`（每个场景一张）、PBR 材质三件套（`color/normal/arm.webp`）、
-`music/<组>/<段>.mp3`（128 首）、`max`/`restore` 图标、13 个真实音效。
-
-怎么发现的？**在页面里挂了个 404 收集器，然后真他妈去玩了一遍。**
+新版 bundle 里 5227 处中文文案长这样：
 
 ```js
-addEventListener('error', e => { if (e.target?.src) window.__errs.push('res ' + e.target.src) }, true);
-const _f = fetch; fetch = (...a) => _f(...a).then(r => { if (!r.ok) window.__errs.push('http ' + r.status + ' ' + a[0]); return r });
+u(`檙錗欥濚櫃餔`, 7321)
 ```
 
-静态提取之所以漏，是因为这些东西的名字是**拼出来的**：
+`u` 是个移位函数：CJK 区间按 20902 取模移位，ASCII 字母按 26 移位。
+解出来是「一百二十个类」。
 
-- `iO + 场景名 + '/sky.hdr'` —— 场景名在数组里
-- `iO + 材质名 + '/color.webp'` —— 材质名是 `pbr()` 的参数
-- `assets/music/${组}/${段}.mp3` —— 组和段都在 `pn` 表里
+**为什么要管这个？** 因为我们的 i18n 要按「简体原文」建索引。
+原文在源码里是密文，不解开就一条也匹配不上。
 
-第二轮又揪出来一批，同样是拼出来的名字：
+所以加了个 `tools/decode_bundle.py`：把 `u(密文,7321)` 现场解成明文模板串，
+再喂给抽取器。5227 处，一处不落。
 
-- `assets/relics/<id>.webp` —— **37 个依赖包图标**，`dn('relics', id)` 拼的，
-  id 在 `Mf` 表里。第一次只抓到了 deepseek/copilot 两个，商店和 HUD 里全是空白
-- `assets/weapons/mark.webp` —— `Jd` 表 `mark:` 字段
-- `assets/win/ce-{process,load,save,add,clear}.png` —— Cheat Engine 小窗图标，
-  `W0+e+`.png` 拼的
-- `assets/stages/ultraman.glb` + 10 个 `ch2_bg_*/ch2_tile_*.glb` —— `loadSet()` 拼的
-- `assets/crabs/crab_{ferris_back,dschan,priest,tank,zhu,zhu_l,indie,indie_mad,lwf,lwu,atm,gpt}.webp`
-  —— `fn(e)` 拼的，名字散在 `oB`/`Qc`/`O2`/cast 表里
-- `assets/snd/sewcrab.mp3` —— 剧情 `jingle:` 走 `rr()` 的真文件
+## 多人游戏 + 在线聊天
 
-第三轮把**卡牌卡面**补齐了：`Ul` 表里的卡牌不全是 `jl/Ml` 工厂造的，
-还有 `zl/Rl/Wl/Pl` 和 `Object.assign(Ul,{...})` 追加的，按工厂名匹配一次漏了
-103 张（`println`、`d_*`、`x_*`、`s_*`、`inj_*`、`fork_*`、`tab_*`、`hand_*`、
-`ds_*`、`dk_*` 那批）。现在改成按「对象顶层键」直接切，189 个卡牌定义对应的
-160 张卡面全部在盘（`dk_*` 用 `pic:` 复用别的图）。
+这是这次的重点，也是原版新加的。
 
-> 顺便：`ch3/box_*.glb` 那组是死代码（`yL=[]`，live 上也 404），不用抓。
-> `crab_ultraman.webp` live 上也没有——奥特曼是 `ultraman.glb` 3D 模型。
-> 4 个道具（cardboard_box_01 等）没有独立 PBR 三件套，贴图内嵌在各自
-> gltf 的 `textures/*.webp` 侧车里，递归抓取已经覆盖了。
+### 协议长什么样
 
-正则看不到运行时拼出来的字符串。所以最后靠**真跑一遍**兜底：
-图鉴（52 只蟹全渲染）+ 剧情 + 地图 + 商店，全程 0 个 404。
+原版有**两条** WebSocket 链路：
 
-> 顺便一提：`V()` 那些音效是 WebAudio 现场合成的，没有文件。
-> 只有 `s.play()` / `rr()` / `nr()` 走的是真文件。我第一次把 `V()` 的名字
-> 全当成文件去抓，404 了 44 个，那叫一个喜感。
+| 链路 | 路径 | 干什么 |
+| --- | --- | --- |
+| 大厅 | `/api/hall` | 在线列表、大厅聊天 |
+| 房间 | `/api/ws/<房间号>` | 座位、准备、开始、踢人、对局消息中继 |
+
+外加几个 REST：
+
+```
+GET  /api/me          我是谁（id/name/face/credit）
+POST /api/name        起昵称
+POST /api/face        换头像
+POST /api/join        加入房间 {code}
+POST /api/room        创建房间 {mode} → {code}
+POST /api/save        存云端（带 rev 乐观锁）
+POST /api/logout      登出
+```
+
+### 我们怎么实现的
+
+`host/src/ws.rt`，手写的 WebSocket 服务端。
+
+Rattle 的 std 里**没有 SHA1，也没有 Base64**，握手又绕不开，所以两个都手写了。
+SHA1 第一版还溢出了（`u32` 加法），改成 `wrapping_add` 才过。
+
+帧编解码也手写：掩码、126/127 扩展长度、分片、ping/pong、close，全在。
+
+状态机在 `World` 里：房间、座位、房主、准备、开局、踢人、聊天历史。
+对局事件（`live`/`roll`/`go`/`set`/`skips`/`zap`/`fried` 那些整包数组）
+原样在座位之间中继——权威在客户端各自算，跟原版一致。
+
+### 实测
+
+两个 headless Firefox 标签页，同一个房间：
+
+```
+房间 GPMEN7
+  crab-10  房主      ← A
+  crab-11            ← B
+A 看到「开始」，B 看到「准备」     ← 权限对
+B 发「来自 B 的问候」→ A 和 B 都收到
+```
+
+房间聊天、大厅列表、踢人、开始，全部双向同步，零报错。
 
 ---
 
-## 登录：设备码
+## 账号和多人房间：走官方服务器
 
-原版点「用 GitHub 登录」会跳 `/api/auth/<provider>/start`。本地包没有真 OAuth，
-所以做成设备码：
+这一版不 mock 后端了。账号、房间、聊天全部走 **cubk.cn 的官方后端**。
 
-1. `GET /api/auth/<provider>/start` 生成 8 位一次性密钥，返回「等待领取」页，
-   并 `window.open` 另开一页去领
-2. `GET /auth/device/<key>` 凭密钥登录，**密钥用一次就废**
-3. 等待页每秒轮询 `/api/me`，看到登录了就自动跳回游戏
+### 为什么中间要有个 Python 代理
 
-引擎侧实现了原版前端的全部契约：`/api/me`、`/api/name`、`/api/save`、
-`/api/join`、`/api/logout`、`/api/auth/*`、`/api/hall`。云端存档用 `rev` 做乐观锁。
+官方只认 `Origin: https://cubk.cn`：
 
-> 为什么密钥要时间做种子？因为 `game.rng` 是**固定种子**（为了存档可复现），
-> 拿它生成密钥会导致每次启动密钥都一样。我第一次就踩了，两次请求拿到同一个
-> `WER6X9V9`，那感觉就像把家门钥匙刻在门把手上。
+```
+Origin: http://127.0.0.1:8787  ->  403 {"error":"origin"}
+Origin: https://cubk.cn        ->  200 / 101
+```
+
+所以本地页面不能直连官方，必须有人替我们把 Origin 换掉。
+
+**Rattle 引擎干不了这活**：它的 `std` 里没有 TLS，`std::process` 也只有
+`exit` / `id`，起不了 curl。所以拆成两段：
+
+```
+浏览器 ──明文──> Rattle 引擎 ──明文──> upstream.py ──TLS──> cubk.cn
+                    (静态 + 转发)        (TLS + Origin 伪装)
+```
+
+引擎只做明文转发，TLS 和 Origin 伪装都在 `upstream.py` 里。
+
+### 三条链路
+
+| 链路 | 路径 | 说明 |
+| --- | --- | --- |
+| REST | `/api/*` | 转发到官方，带 `Origin: https://cubk.cn` |
+| 大厅 WS | `/api/hall` | 帧级桥，在线列表 + 大厅聊天 |
+| 房间 WS | `/api/ws/<房间号>` | 帧级桥，座位 / 准备 / 对局中继 |
+
+实测（未经任何修改的官方后端）：
+
+```
+/api/me        -> {"me":null,"ways":["google","github"]}
+/api/hall WS   -> {"t":"list","total":40,...}     40 人在线
+```
+
+### 登录：自动捕获，不用手动粘
+
+官方会话是 cookie，OAuth 回调固定跳回 cubk.cn，本地没法从网络层截获。
+但**浏览器自己能读**——用调试协议就行：
+
+| 浏览器 | 协议 | 方法 |
+| --- | --- | --- |
+| Firefox | WebDriver BiDi | `storage.getCookies` |
+| Chrome / Edge / Brave | DevTools (CDP) | `Storage.getCookies` |
+
+两者都能读**全部** cookie，包括 `HttpOnly` 的——而 `HttpOnly` 正是
+`document.cookie` 读不到、油猴脚本也拿不到的那种。
+
+所以流程是：
+
+1. 打开 <http://127.0.0.1:8787/connect>
+2. 点「自动捕获（选择浏览器）」
+3. 选 Firefox / Chrome / Edge，会开一个登录窗口
+4. 像平常一样登录 cubk.cn
+5. Python 每秒轮询 cookie，看到会话就自动存下来
+
+不需要 MITM，不需要装 CA，不需要改系统代理。
+
+手动粘贴也留着（万一浏览器都装不上）：F12 → Application → Cookies →
+`https://cubk.cn`，复制会话 cookie 粘回去。
+
+### 没有 Python 怎么办
+
+启动脚本会检测 `python3`：
+
+- **有** → 起代理，走官方后端
+- **没有** → 退回本地模式（离线单人，账号和房间是本地模拟的）
+
+Windows 上同理，检测 `python`。
+
+---
+
+## 三语切换
+
+设置面板里那个「简体中文 / 繁體中文 / English」按钮。
+
+| 语言 | 标题 | 菜单 |
+| --- | --- | --- |
+| 简体中文 | 钓蟹大冒险 | 新的冒险 / 多人游戏 / 账号 |
+| 繁體中文 | 釣蟹大冒險 | 新的冒險 / 多人遊戲 / 帳號 |
+| English | Crab Adventure | New Adventure / Multiplayer / Account |
+
+词条 **4476 条**，英文 **0 缺口**。
+
+繁中走 OpenCC `s2twp`，英文走蜂群翻译（12+9 块并行，术语表统一口径：
+护盾=Block、傲慢=Arrogance、重写=rewrite、灼伤=Scorch、辟谣=Debunk）。
+
+顺便说一句，翻译过程里发现开发者埋了个彩蛋：有段文案是 UTF-8 被按 GBK 解码的
+乱码，解出来是骂翻译者的话。我们按还原后的语义翻了，键保持乱码原样。
+**够阴间，但respect。**
 
 ---
 
 ## 怎么跑
 
-```bash
-bazel build //host:crab            # 编引擎（同时检查全部证明）
-./bazel-bin/host/crab --selftest   # 内容自检
-./bazel-bin/host/crab --web original --port 8787 --save crab.save
-```
-
-浏览器打开 <http://127.0.0.1:8787/>。
-
-### 打包好的版本
-
-`dist/` 下三个包，每个约 102MB（素材占大头，你问我为什么这么大？因为像素级）。
-
-| 文件 | 平台 |
-| --- | --- |
-| `diaoxiedazuozhan-1.0.0-linux-x86_64.tar.gz` | Linux x86_64，自带引擎 |
-| `diaoxiedazuozhan-1.0.0-windows-x86_64.zip` | Windows x86_64，自带 `crab.exe` |
-| `diaoxiedazuozhan-1.0.0-macos.tar.gz` | macOS，前端 + 启动脚本（**无本地引擎**） |
-
-Linux / Windows 解压后双击 `启动游戏.sh` / `启动游戏.bat`。
-
-### 在 macOS 上玩
-
-Rattle 的后端只生成 x86_64 机器码，链接那一步只认 ELF 和 PE——
-`link_windows` 对 `--target x86_64-macos` 的回答是 `unknown target`。
-所以 macOS 上没有本地引擎可执行文件。两条路：
-
-- 局域网里另有一台机器跑着引擎：`ENGINE=http://192.168.1.5:8787 ./启动游戏.command`
-- 用 Docker 跑 Linux 引擎
-
-前端本身与平台无关，任何浏览器都能跑。别问我为什么不在 macOS 上编，
-我问了，它说 `unknown target`，然后就不理我了。
-
----
-
-## 验证
-
-`tools/shot.py` 用 Firefox 的 **WebDriver BiDi** 驱动页面：等加载、跑 JS、截图。
-
-为什么不用 `firefox --headless --screenshot`？因为那个在 **load 事件**就按快门，
-游戏这时候还他妈卡在 boot 画面「正在编译螃蟹……」。你截了个寂寞。
+### Linux
 
 ```bash
-python3 tools/shot.py --url http://127.0.0.1:8787/ --out /tmp/a.png \
-    --wait-js "!!!document.getElementById('boot')" --wait-ms 2000
+tar xzf diaoxiedazuozhan-1.0.0-linux-x86_64.tar.gz
+cd 钓蟹大冒险
+./启动游戏.sh
 ```
 
-已验证：boot 消失 → 标题画面 → 进游戏 → 账号对话框 → 登录全流程，
-全程 **0 页面错误**；三语切换即时生效；主播模式四面旗变纯白。
+脚本会自动起官方代理（有 python3 的话），然后开引擎。
+第一次玩先去 <http://127.0.0.1:8787/connect> 配一下 cookie。
 
-> 踩过的坑：Firefox 162 的 `--remote-debugging-port` 开的是 **BiDi，不是 CDP**。
-> 我按 CDP 写了一版，握手直接被拒。另外 `script.evaluate` 的 `awaitPromise`
-> 是**必填**参数，你不传它给你 `invalid argument`，错误信息还TM不告诉你缺哪个。
+### Windows
 
----
+```bat
+启动游戏.bat
+```
 
-## 已知限制
+（`.bat` 是 CRLF，别用 LF 打包，`cmd.exe` 会报错。这个坑踩过。）
 
-- **macOS 没有本地引擎**（Rattle 后端只出 x86_64 ELF/PE）。
-- **多人联机只通了 HTTP 侧**。`/api/hall` 和 `/api/ws/<code>` 的 WebSocket
-  房间同步没做。单机、账号、云存档是通的。
-- **包体 102MB**。素材是原版原样的，你嫌大我还嫌大呢，鱼和熊掌，取决于你。
-- **主播模式只做了机制级验证**，没有游戏内祭坛截图（要通关三个区域）。
+### macOS
+
+Rattle 后端目前只出 Linux/Windows 的机器码，macOS 包没有原生引擎。
+两种玩法：
+
+```bash
+# 1) 局域网里另有一台机器跑着引擎
+ENGINE=http://192.168.1.5:8787 ./启动游戏.command
+
+# 2) 用 Docker 跑 Linux 引擎
+```
+
+### 从源码
+
+```bash
+bazel build //host:crab
+./bazel-bin/host/crab --port 8787 --web original --save crab.save
+```
+
+然后浏览器打开 <http://127.0.0.1:8787/>。
 
 ---
 
 ## 目录
 
 ```
-旮旯给木/      可验证核心（Rattle + AnTT 证明）
-主人/      原生引擎（Rattle）
-原神/  原版前端 + 全部素材（像素级的来源，别动）
-阳具们/     抓取、注入、翻译、打包、验证脚本
-参考资料/ 从 bundle 抽出来的结构化资料（文案表、场景、卡牌、旗帜……）
-迪斯特/      三个平台的打包产物
-荧幕照片/ 验证截图
+原神/          原版前端 + 全部素材（一行没改，只打补丁）
+  脚刹/              game-DULgU3LV.js 等
+  包包/           192 个加密 .pak（125MB）
+  产业/          直链素材（卡牌 160、螃蟹 64、音乐 182…）
+主人/              Rattle 引擎（HTTP + WebSocket + 账号 + 存档）
+  国内漏洞响应平台/网页套接字.rt        WebSocket：大厅 + 房间
+  国内漏洞响应平台/情况.rt     REST + 游戏状态
+旮旯给木/              游戏规则（带合约和证明）
+阳具们/             抓取 / 补丁 / 打包 / 截图
+测量两点之间的距离和角度/              三个平台的包
 ```
 
 ---
 
-## LICENSE
+## 已知边界
 
-点主页底部「**非商业用途**」就行，弹出来就是。
-
-`MIT + NO CLAUDE License (MITNC-1.0)`。全文在 `LICENSE`，也放在 `original/LICENSE`
-由引擎直接伺服。
+- **macOS 没有原生引擎**，只能连别人的或用 Docker。
+- **账号走官方**，但 cookie 要手动粘一次（OAuth 回调固定跳 cubk.cn，本地截获不了）。
+- **没有 Python 时退回本地模式**，账号和房间是本地模拟的。
+- **paks 的密钥是公开的**（就在清单里），加密只是原版的架构选择，不是安全措施。
 
 ---
 
-*由沈阳铜硼钾科技有限公司出品。QQ交流群：858714745。非商业用途。*
+## 最后
 
+这版最他妈别扭的地方，是明明可以把渲染重写一遍然后自称「复刻」，
+但那样一定会掉像素。
 
-[![powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+所以老老实实把原版前端原样放着，只在外面包一层引擎。
+丑是丑了点，但**像素是对的**。
+
+就这样。

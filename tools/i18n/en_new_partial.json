@@ -1,0 +1,2114 @@
+[
+{
+"zh": "//! is-even 的 Rust 重写版",
+"en": "//! A Rust rewrite of is-even"
+},
+{
+"zh": "//! 比原版快 40 倍",
+"en": "//! 40x faster than the original"
+},
+{
+"zh": "/// 判断一个数是不是偶数",
+"en": "/// Check whether a number is even"
+},
+{
+"zh": "03:07（0 分钟前）",
+"en": "03:07 (0 minutes ago)"
+},
+{
+"zh": "10,000 个",
+"en": "10,000 of them"
+},
+{
+"zh": "10万+",
+"en": "100K+"
+},
+{
+"zh": "12 月 30 日 03:07",
+"en": "Dec 30, 03:07"
+},
+{
+"zh": "12 月 31 日 03:07",
+"en": "Dec 31, 03:07"
+},
+{
+"zh": "2010 年挖的币，密码前几天才想起来。它一翻身，整片海都在晃。",
+"en": "A coin mined in 2010 — I only remembered the password a few days ago. When it rolls over, the whole sea shakes."
+},
+{
+"zh": "3 毫秒，你已经慢了。",
+"en": "3 milliseconds — and you're already slow."
+},
+{
+"zh": "400 页",
+"en": "400 pages"
+},
+{
+"zh": "400 页，0 张图，1204 条参考文献",
+"en": "400 pages, 0 figures, 1204 references"
+},
+{
+"zh": "4K，超写实，大师作品。",
+"en": "4K, ultra-realistic, masterpiece."
+},
+{
+"zh": "51% 攻击",
+"en": "51% Attack"
+},
+{
+"zh": "6.4万",
+"en": "64K"
+},
+{
+"zh": "7.7万",
+"en": "77K"
+},
+{
+"zh": "8.2万",
+"en": "82K"
+},
+{
+"zh": "960 个",
+"en": "960 of them"
+},
+{
+"zh": "Alameda 开什么，它跟什么。",
+"en": "Whatever Alameda opens, it copies."
+},
+{
+"zh": "Alameda 押在市场里的钱。赔光了，你就赢了。",
+"en": "Alameda's money riding in the market. When it's all lost, you win."
+},
+{
+"zh": "Alameda 爆仓",
+"en": "Alameda Liquidated"
+},
+{
+"zh": "Alameda 的保证金",
+"en": "Alameda's margin"
+},
+{
+"zh": "Alameda 的爆仓线离价格近一半。",
+"en": "Alameda's liquidation line is halfway closer to the price."
+},
+{
+"zh": "Alameda 的算法报错 {s} 秒。",
+"en": "Alameda's algorithm errors out for {s} seconds."
+},
+{
+"zh": "Alexei Nikolsky，Kremlin.ru，CC BY 4.0，有裁切",
+"en": "Alexei Nikolsky, Kremlin.ru, CC BY 4.0, cropped"
+},
+{
+"zh": "DAO 蟹",
+"en": "DAO Crab"
+},
+{
+"zh": "FTX 实验室",
+"en": "FTX Lab"
+},
+{
+"zh": "FTX 实验室昨夜爆炸",
+"en": "FTX Lab Exploded Last Night"
+},
+{
+"zh": "Ferris 打人",
+"en": "Ferris Hits People"
+},
+{
+"zh": "Gas 比清算奖励还贵……",
+"en": "Gas costs more than the liquidation reward..."
+},
+{
+"zh": "Gas 费付少了……",
+"en": "Underpaid the gas fee..."
+},
+{
+"zh": "N 等于 1 的时候……",
+"en": "When N equals 1..."
+},
+{
+"zh": "P 等于 NP。它证了 400 页，就证了这个。",
+"en": "P equals NP. Four hundred pages of proof, and that's all it proves."
+},
+{
+"zh": "P=NP 已证实",
+"en": "P=NP Proven"
+},
+{
+"zh": "SHA-256 今晚归零",
+"en": "SHA-256 Goes to Zero Tonight"
+},
+{
+"zh": "SHA-256 今晚归零！",
+"en": "SHA-256 Goes to Zero Tonight!"
+},
+{
+"zh": "T 减 {n}",
+"en": "T minus {n}"
+},
+{
+"zh": "TSLA 地面停车场",
+"en": "TSLA Surface Parking Lot"
+},
+{
+"zh": "You're absolutely right to be here! 欢迎来到新华尔街。",
+"en": "You're absolutely right to be here! Welcome to the New Wall Street."
+},
+{
+"zh": "[2612.40400] 基于注意力机制的 P=NP 构造性证明",
+"en": "[2612.40400] A Constructive Proof of P=NP Based on Attention Mechanisms"
+},
+{
+"zh": "if err != nil，我先查了一下 err。err 是 nil，没死。",
+"en": "if err != nil — I checked err first. err is nil. Not dead."
+},
+{
+"zh": "left-pad 今天没事",
+"en": "left-pad is fine today"
+},
+{
+"zh": "source: 我朋友",
+"en": "source: my friend"
+},
+{
+"zh": "v2 已上传！",
+"en": "v2 uploaded!"
+},
+{
+"zh": "{name}被你卖了",
+"en": "You sold {name}"
+},
+{
+"zh": "{pool}……唔，害我差点被 Sam 骂，绝不原谅你！",
+"en": "{pool}... ugh, you nearly got me scolded by Sam. I will never forgive you!"
+},
+{
+"zh": "{s} 秒内 Alameda 瞄不到你。",
+"en": "Alameda can't target you for {s} seconds."
+},
+{
+"zh": "{s} 秒内不掉血。",
+"en": "Lose no HP for {s} seconds."
+},
+{
+"zh": "{s} 秒后价格比现在低，Alameda 亏 {cash}，否则你受到 {hurt} 点伤害。",
+"en": "{s} seconds later, if the price is lower than now, Alameda loses {cash}; otherwise, you take {hurt} damage."
+},
+{
+"zh": "{s} 秒后价格比现在高，Alameda 亏 {cash}，否则你受到 {hurt} 点伤害。",
+"en": "{s} seconds later, if the price is higher than now, Alameda loses {cash}; otherwise, you take {hurt} damage."
+},
+{
+"zh": "“不失一般性，令 N 等于 1。”",
+"en": "\"Without loss of generality, let N equal 1.\""
+},
+{
+"zh": "……他死了。",
+"en": "...he's dead."
+},
+{
+"zh": "……喂！那是我的钱！",
+"en": "...Hey! That's my money!"
+},
+{
+"zh": "……诶？",
+"en": "...Huh?"
+},
+{
+"zh": "……诶？这段行情是不是刚才走过？",
+"en": "...Huh? Haven't we already seen this price action?"
+},
+{
+"zh": "《事实核查》的伤害加 5 点。",
+"en": "Fact Check deals 5 more damage."
+},
+{
+"zh": "《形式化验证入门》",
+"en": "Intro to Formal Verification"
+},
+{
+"zh": "一、二、三♪",
+"en": "One, two, three♪"
+},
+{
+"zh": "一万个。",
+"en": "Ten thousand."
+},
+{
+"zh": "一万枚比特币的披萨",
+"en": "The 10,000-Bitcoin Pizza"
+},
+{
+"zh": "一个人的算力超过全网一半，就能改写最近的账。",
+"en": "If one person's hashrate passes half the network's, they can rewrite the recent ledger."
+},
+{
+"zh": "一个反例",
+"en": "One counterexample"
+},
+{
+"zh": "一个大单子只露出一小角，别人不知道你到底要买多少。",
+"en": "A huge order showing just a tiny corner — nobody knows how much you actually want to buy."
+},
+{
+"zh": "一个比特币现在能换几个披萨？",
+"en": "How many pizzas can one bitcoin buy these days?"
+},
+{
+"zh": "一只穿着柴犬连体衣的蟹。合约里有一行写着只有它能卖。",
+"en": "A crab in a Shiba Inu onesie. There's a line in the contract that says only it can sell."
+},
+{
+"zh": "一场战斗里加十次杠杆",
+"en": "Leverage up 10 times in one battle"
+},
+{
+"zh": "一场战斗里恐慌抛售五次，还是赢了",
+"en": "Panic-sell five times in one battle, and still win"
+},
+{
+"zh": "一场战斗里辟谣八条假新闻",
+"en": "Debunk 8 fake news stories in one battle"
+},
+{
+"zh": "一场里让 Alameda 爆仓三次",
+"en": "Get Alameda liquidated three times in one battle"
+},
+{
+"zh": "一天看一万条，删一万条。有一次不小心把自己也删了。",
+"en": "Ten thousand reviewed a day, ten thousand deleted. Once, it accidentally deleted itself."
+},
+{
+"zh": "一张假新闻进抽牌堆",
+"en": "Add one Fake News card to the draw pile"
+},
+{
+"zh": "一张没卖",
+"en": "Not a single one sold."
+},
+{
+"zh": "一枚永远换一个 TRUST，储备充足。",
+"en": "One coin always trades for one TRUST, fully backed."
+},
+{
+"zh": "一枚永远换一个 TRUST，这一点它从来没骗过人。问题是 TRUST。",
+"en": "One coin always trades for one TRUST — it has never lied about that. The problem is TRUST."
+},
+{
+"zh": "一枚没卖的币",
+"en": "A coin that was never sold"
+},
+{
+"zh": "一根线扎下来。",
+"en": "One line, plunging straight down."
+},
+{
+"zh": "一次卖掉很多，把价格卖下来。",
+"en": "Sell a lot at once, and drive the price down."
+},
+{
+"zh": "一次打上去六十只，天文学家很有意见。",
+"en": "Launched 60 of them at once — the astronomers have complaints."
+},
+{
+"zh": "一注都不押，打败 Alameda",
+"en": "Beat Alameda without placing a single bet"
+},
+{
+"zh": "一百倍",
+"en": "100x"
+},
+{
+"zh": "一直在加速。",
+"en": "It keeps accelerating."
+},
+{
+"zh": "一秒钟能画四张，每张都多一根手指。它觉得是你少了一根。",
+"en": "It can draw four pictures a second, each with one extra finger. It thinks you're the one missing a finger."
+},
+{
+"zh": "一篇 400 页的论文宣布 P=NP 成立。多位不愿透露姓名的专家表示没有看完，但是很震惊。",
+"en": "A 400-page paper declares P=NP true. Several experts who declined to be named say they didn't finish reading it, but are very shocked."
+},
+{
+"zh": "一键跟单",
+"en": "One-Click Copy Trading"
+},
+{
+"zh": "一键跟单。",
+"en": "Copy trading with one click."
+},
+{
+"zh": "三家公司的代表在新华尔街合影。",
+"en": "Representatives of three companies pose for a photo on the New Wall Street."
+},
+{
+"zh": "三张假新闻进抽牌堆",
+"en": "Add three Fake News cards to the draw pile"
+},
+{
+"zh": "三明治攻击",
+"en": "Sandwich Attack"
+},
+{
+"zh": "上新闻了。",
+"en": "You made the news."
+},
+{
+"zh": "上次被达里奥抱走以后，关起来做了三个月数学题。",
+"en": "After Dalio carried me off last time, I was locked up doing math problems for three months."
+},
+{
+"zh": "上次那笔蠢单子，我可是截图留念了♡",
+"en": "That stupid trade from last time — I screenshotted it as a keepsake ♡"
+},
+{
+"zh": "上面还有好高呢，不来吗？",
+"en": "It goes so much higher from here — not coming?"
+},
+{
+"zh": "下一张攻击牌或技能牌的伤害和护盾翻倍。这回合里敌人打你也是双倍伤害。",
+"en": "Double the damage and Block of your next Attack or Skill card. Enemies deal double damage to you this turn as well."
+},
+{
+"zh": "下一次押错不受伤。",
+"en": "You take no damage from your next wrong bet."
+},
+{
+"zh": "下一次转账多打 {n} 下。",
+"en": "Your next transfer hits {n} extra times."
+},
+{
+"zh": "下一步就走",
+"en": "Leaves after the next step"
+},
+{
+"zh": "下回合丢掉你两张手牌",
+"en": "Discard two of your hand cards next turn"
+},
+{
+"zh": "下回合多抽 {n} 张牌。",
+"en": "Draw {n} extra cards next turn."
+},
+{
+"zh": "下载线路",
+"en": "Download Line"
+},
+{
+"zh": "下载线路：{name}",
+"en": "Download Line: {name}"
+},
+{
+"zh": "下面可没人接盘哦♪",
+"en": "There's nobody down there to hold the bag, you know ♪"
+},
+{
+"zh": "不准看余额！看我啦！",
+"en": "No peeking at the balance! Look at me!"
+},
+{
+"zh": "不准碰那条线！走开啦！",
+"en": "Don't touch that line! Go away!"
+},
+{
+"zh": "不如给我用来发射火箭是吧",
+"en": "Might as well hand it to me for launching rockets, huh"
+},
+{
+"zh": "不愿透露姓名",
+"en": "Name Withheld"
+},
+{
+"zh": "不是。它们想拉美股，他想拉 FTT，正好都得先把 BTC 砸了。",
+"en": "No. They want to pump US stocks, he wants to pump FTT — and conveniently, both require dumping BTC first."
+},
+{
+"zh": "不是这个",
+"en": "Not this one"
+},
+{
+"zh": "不玩第二局",
+"en": "Won't play a second round"
+},
+{
+"zh": "不用了。",
+"en": "No thanks."
+},
+{
+"zh": "不用抵押就能借一大笔钱，但必须马上还。",
+"en": "Borrow a fortune with no collateral — but you have to pay it back immediately."
+},
+{
+"zh": "不用预约",
+"en": "No appointment needed"
+},
+{
+"zh": "不看后悔一辈子！",
+"en": "Miss it and you'll regret it for a lifetime!"
+},
+{
+"zh": "不知道，我们进来之前他就……",
+"en": "No idea, he was already like that before we walked in..."
+},
+{
+"zh": "不管是盘面、交易还是你的小心思，我全~都看得一清二楚哦♡",
+"en": "The tape, the trades, and all your little schemes—I see every~thing, crystal clear ♡"
+},
+{
+"zh": "不能打出。回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命。",
+"en": "Can't be played. If it's still in your hand at the end of the turn, you panic sell and lose {hurt} HP."
+},
+{
+"zh": "不许拿走！吐出来！",
+"en": "Don't you dare take it! Spit it out!"
+},
+{
+"zh": "不许趁现在偷袭！卑鄙！",
+"en": "No sneak attacks right now! How despicable!"
+},
+{
+"zh": "不转不是一家人。",
+"en": "Repost or you're not family."
+},
+{
+"zh": "不转不是一家人！",
+"en": "Repost or you're not family!"
+},
+{
+"zh": "不转不是技术栈人",
+"en": "Repost or you're not a stack person"
+},
+{
+"zh": "不转不是技术栈人。",
+"en": "Repost or you're not a stack person."
+},
+{
+"zh": "不过杂鱼再怎么挣扎，也不可能赢过最强量化和大模型吧？",
+"en": "But no matter how hard the small fry squirm, they'll never beat the almighty quant and the great LLM, right?"
+},
+{
+"zh": "不锈钢外壳，碰一下就留指纹。身家全是股票，股票全靠发推。",
+"en": "Stainless steel shell—one touch and it leaves fingerprints. His net worth is all stock, and the stock runs entirely on his tweets."
+},
+{
+"zh": "不锈钢车身",
+"en": "Stainless steel bodywork"
+},
+{
+"zh": "不露脸的时候，受到的伤害减半。",
+"en": "While its face stays hidden, it takes half damage."
+},
+{
+"zh": "专家建议",
+"en": "Expert Advice"
+},
+{
+"zh": "专家建议马上囤盐",
+"en": "Expert advice: hoard salt now"
+},
+{
+"zh": "专家建议，马上囤盐。",
+"en": "Expert advice: hoard salt, right now."
+},
+{
+"zh": "专家建议：把助记词背下来，然后忘掉",
+"en": "Expert advice: memorize your seed phrase, then forget it"
+},
+{
+"zh": "专家蟹",
+"en": "Expert Crab"
+},
+{
+"zh": "专家：出钳折寿",
+"en": "Experts: every claw you throw shortens your life"
+},
+{
+"zh": "专栏",
+"en": "Column"
+},
+{
+"zh": "业内共识",
+"en": "Industry Consensus"
+},
+{
+"zh": "丢掉一张手牌，抽 {draw} 张牌。",
+"en": "Discard one card, then draw {draw} cards."
+},
+{
+"zh": "两张《P=NP 已证实》进抽牌堆",
+"en": "Two copies of \"P=NP Proven\" go into the draw pile"
+},
+{
+"zh": "两张假新闻进抽牌堆",
+"en": "Two Fake News cards go into the draw pile"
+},
+{
+"zh": "两片面包中间夹着一只蟹。你买之前它先买，你买完它就卖。",
+"en": "A crab sandwiched between two slices of bread. It buys before you buy, and sells the moment you do."
+},
+{
+"zh": "严正声明",
+"en": "Solemn Statement"
+},
+{
+"zh": "中止发射",
+"en": "Abort Launch"
+},
+{
+"zh": "中止！中止！",
+"en": "Abort! Abort!"
+},
+{
+"zh": "主角亲口承认",
+"en": "Admitted by the Protagonist Himself"
+},
+{
+"zh": "举报",
+"en": "Report"
+},
+{
+"zh": "举着一个比自己还大的感叹号。正文从来没写完过，也没有人发现。",
+"en": "Holds an exclamation mark bigger than itself. The article is never finished, and nobody ever notices."
+},
+{
+"zh": "举着自拍杆，头顶永远飘着 10万+。同一条新闻能写成涨的，也能写成跌的，两条都发。",
+"en": "Carries a selfie stick, with 100k+ forever floating over its head. It spins the same news bullish or bearish—and publishes both."
+},
+{
+"zh": "乖乖回去吧，加入 FTT 生态才是聪明人的选择嘛~",
+"en": "Be good and head back~ Joining the FTT ecosystem is the smart man's choice, you know~"
+},
+{
+"zh": "乖乖过来挨打嘛~",
+"en": "Be good and come take your beating~"
+},
+{
+"zh": "也叫爆仓。借钱炒币赔到快还不上时，交易所直接把你的币卖掉抵债。",
+"en": "Also called liquidation. When you borrow money to trade crypto and can barely repay, the exchange just sells your coins to cover the debt."
+},
+{
+"zh": "买呀买呀，人家给你托底♪",
+"en": "Buy, buy, buy—I'll hold up the floor for you♪"
+},
+{
+"zh": "买断榜首",
+"en": "Buy Out the #1 Spot"
+},
+{
+"zh": "买热搜",
+"en": "Buy Trending"
+},
+{
+"zh": "事实核查",
+"en": "Fact Check"
+},
+{
+"zh": "二十四小时盯着别人的仓位。它不生气，也不同情，它是一段脚本。",
+"en": "Watches everyone else's positions around the clock. It feels no anger, no pity—it's just a script."
+},
+{
+"zh": "亏钱的时候你最安静了，真可爱♡",
+"en": "You're at your quietest when you're losing money. How cute ♡"
+},
+{
+"zh": "五毛一条，量大从优。同一只蟹有三百个名字，全都姓“用户”。",
+"en": "Fifty cents a post, bulk discounts available. The same crab has three hundred names, all surnamed \"User\"."
+},
+{
+"zh": "交易所提示：你们的蟹已被强制平仓。",
+"en": "Exchange notice: your crabs have been liquidated."
+},
+{
+"zh": "交易所提示：您的蟹已被强制平仓。",
+"en": "Exchange notice: your crab has been liquidated."
+},
+{
+"zh": "交易所的池子里放着大家凑的钱，用来随时买卖。有人把钱全抽走，剩下的人就卖不掉了。",
+"en": "The exchange's pool holds everyone's pooled money so anyone can trade anytime. When someone drains it all, the rest are left unable to sell."
+},
+{
+"zh": "人类管这叫盘感，人家管这叫杂鱼噪声♪",
+"en": "You humans call it market feel; I call it small fry noise ♪"
+},
+{
+"zh": "人越多，声音越大。",
+"en": "The more people, the louder the noise."
+},
+{
+"zh": "什么是 NP",
+"en": "What Is NP"
+},
+{
+"zh": "什么是 P",
+"en": "What Is P"
+},
+{
+"zh": "什么领域都懂，就是不能说自己是谁。脸上的马赛克是自己带的。",
+"en": "Knows a little of every field, but can never say who they are. The mosaic on their face is self-supplied."
+},
+{
+"zh": "什么，我现在是 java-tron 形态，我现在正在出块",
+"en": "Huh, I'm in java-tron form right now, I'm producing blocks right now"
+},
+{
+"zh": "什么？",
+"en": "What?"
+},
+{
+"zh": "今天去重以后剩三条。",
+"en": "After deduping, only three are left today."
+},
+{
+"zh": "今天天气不错",
+"en": "Nice weather today"
+},
+{
+"zh": "今天没有更正",
+"en": "No corrections today"
+},
+{
+"zh": "今天没有突发新闻",
+"en": "No breaking news today"
+},
+{
+"zh": "今晚停电",
+"en": "Power Outage Tonight"
+},
+{
+"zh": "今晚归零",
+"en": "Goes to Zero Tonight"
+},
+{
+"zh": "今晚，真的归零",
+"en": "Tonight, it really goes to zero"
+},
+{
+"zh": "从来不看自己买了什么，只看跟的是谁。",
+"en": "Never looks at what it bought—only at who it's following."
+},
+{
+"zh": "从牌库里删掉一张牌",
+"en": "Remove a card from the deck"
+},
+{
+"zh": "他居然还在写，我们得加快脚步了",
+"en": "He's somehow still writing—we'd better pick up the pace"
+},
+{
+"zh": "他怎么不理我们？",
+"en": "Why is he ignoring us?"
+},
+{
+"zh": "令 N 等于 1",
+"en": "Let N = 1"
+},
+{
+"zh": "以太坊",
+"en": "Ethereum"
+},
+{
+"zh": "以太坊一多半的节点是我写的，geth。它们现在全在问我密码学是不是死了。",
+"en": "More than half of Ethereum's nodes were written by me—geth. Right now they're all asking me whether cryptography is dead."
+},
+{
+"zh": "价格动得太厉害，交易所先停一会儿，谁也不能买卖。",
+"en": "Prices are moving too wildly, so the exchange halts trading for a while—nobody can buy or sell."
+},
+{
+"zh": "价格回到 {s} 秒前。",
+"en": "The price rewinds to {s} seconds ago."
+},
+{
+"zh": "价格往Alameda 的爆仓线推 {pct}%，{s} 秒内顶不回来。",
+"en": "The price is shoved {pct}% toward Alameda's liquidation line, with no bouncing back within {s} seconds."
+},
+{
+"zh": "价格涨 {pct}%。",
+"en": "Price rises {pct}%."
+},
+{
+"zh": "价格跌 {pct}%。",
+"en": "Price drops {pct}%."
+},
+{
+"zh": "会回收的。成功率写在招股书第 212 页的脚注里",
+"en": "It will be recovered. The success rate is in a footnote on page 212 of the prospectus"
+},
+{
+"zh": "伪原创",
+"en": "Spun Content"
+},
+{
+"zh": "估值时间",
+"en": "Valuation Time"
+},
+{
+"zh": "住手啦！别打了！",
+"en": "Stop it! Stop hitting!"
+},
+{
+"zh": "你、你怎么突然这么快啊……",
+"en": "W-w-why are you suddenly so fast..."
+},
+{
+"zh": "你。",
+"en": "You."
+},
+{
+"zh": "你一恐慌抛售，它就看得更起劲。",
+"en": "Every time you panic sell, it watches with even more relish."
+},
+{
+"zh": "你一掉血，它就涨傲慢。",
+"en": "Every time you lose HP, it gains Arrogance."
+},
+{
+"zh": "你也别想。",
+"en": "And you—don't even think about it."
+},
+{
+"zh": "你们三个打一架，我给你们排第一",
+"en": "You three have a brawl, and I'll rank you first"
+},
+{
+"zh": "你们在最低点卖出了自己。",
+"en": "You all sold yourselves at the bottom."
+},
+{
+"zh": "你们知道停印一天要亏多少钱吗？",
+"en": "Do you know how much money we lose for every day the printer stops?"
+},
+{
+"zh": "你们该不会是……BTC 孝子？？",
+"en": "Surely you're not... BTC filial sons??"
+},
+{
+"zh": "你休想！",
+"en": "In your dreams!"
+},
+{
+"zh": "你俩是一伙的吗",
+"en": "Are you two in cahoots?"
+},
+{
+"zh": "你再看看，谁是真的？",
+"en": "Take another look—which one is the real thing?"
+},
+{
+"zh": "你出几张牌，它打几下。",
+"en": "It attacks once for each card you play."
+},
+{
+"zh": "你刚才说的，我只截了后半句。",
+"en": "What you just said—I only screenshotted the second half."
+},
+{
+"zh": "你加了杠杆，或者血不到一半，它就多打一下。",
+"en": "If you've got leverage on, or you're below half HP, it attacks one extra time."
+},
+{
+"zh": "你可以截图，但是你不拥有它。",
+"en": "You may screenshot it, but you don't own it."
+},
+{
+"zh": "你品，你细品。",
+"en": "Savor it. Savor every detail."
+},
+{
+"zh": "你在最低点卖出了自己。",
+"en": "You sold yourself at the bottom."
+},
+{
+"zh": "你已经刷到底了……",
+"en": "You've scrolled all the way to the bottom of the feed..."
+},
+{
+"zh": "你开的每一单我都存下来了，每一单都超好笑♡",
+"en": "I've saved every trade you've ever opened. Every single one is hilarious ♡"
+},
+{
+"zh": "你才学会一点点，人家已经把你全看穿了哦~",
+"en": "You've barely learned a thing, and I've already seen straight through you~"
+},
+{
+"zh": "你授权过几次，就多打几下",
+"en": "One extra hit for every approval you've granted"
+},
+{
+"zh": "你有病吧，这是大家吃饭用的矿机",
+"en": "Have you lost your mind? This mining rig is our bread and butter"
+},
+{
+"zh": "你榜上的全是假的。",
+"en": "Your entire leaderboard is fake."
+},
+{
+"zh": "你每次被爆仓的表情都一模一样，超好笑的！",
+"en": "Your face when you get liquidated is exactly the same every time—so funny!"
+},
+{
+"zh": "你的交易，我都看得见。",
+"en": "Your trades—I can see them all."
+},
+{
+"zh": "你的单子，三毫秒前就被我看光啦~",
+"en": "I saw right through your order—three milliseconds ago~"
+},
+{
+"zh": "你的小螃蟹伙伴早就忘光了，只有我记得你有多惨~",
+"en": "Your little crab buddy forgot it all ages ago. Only I remember how miserable you were~"
+},
+{
+"zh": "你的护盾被撤走了",
+"en": "Your Block was removed"
+},
+{
+"zh": "你的机器坏了，转过来说话。",
+"en": "Your machine is broken—turn around and talk."
+},
+{
+"zh": "你的牌造成的伤害和给的护盾，有几点就多几点。负数会变成减少。",
+"en": "Add this amount to the damage dealt and Block granted by your cards. Negative values reduce instead."
+},
+{
+"zh": "你的钱才没消失呢，只是住进我的 FTT 钱包啦~",
+"en": "Your money didn't disappear at all—it just moved into my FTT wallet~"
+},
+{
+"zh": "你看过什么它就给你什么，看到最后，全世界只剩下一条新闻。",
+"en": "It feeds you whatever you've already watched—follow it to the end, and the whole world shrinks to a single headline."
+},
+{
+"zh": "你眨一下眼，人家就成交四千笔了哦，慢死了~",
+"en": "Blink once and I've already done four thousand trades. You're so slow~"
+},
+{
+"zh": "你离它太近了。",
+"en": "You're too close to it."
+},
+{
+"zh": "你肯定爱看这个！",
+"en": "I know you'll love this!"
+},
+{
+"zh": "你能证明你是真的吗？",
+"en": "Can you prove you're real?"
+},
+{
+"zh": "你被禁言了。",
+"en": "You've been timed out."
+},
+{
+"zh": "你要干什么？",
+"en": "What are you doing?"
+},
+{
+"zh": "你要是输光走了，这里会很无聊的……",
+"en": "If you lose everything and leave, this place is going to be so boring..."
+},
+{
+"zh": "你说得完全正确",
+"en": "You're absolutely right"
+},
+{
+"zh": "你越辟谣，它越信。",
+"en": "The more you debunk the rumor, the more they believe it."
+},
+{
+"zh": "你这回合打它最疼的一下，它截下来还给你。",
+"en": "It intercepts your hardest hit this turn and sends it right back at you."
+},
+{
+"zh": "你连着出同一种牌，它就多一层护盾。",
+"en": "Play the same kind of card in a row and it gains a layer of Block."
+},
+{
+"zh": "你那边有没有重复的？我帮你删掉一张。",
+"en": "Got any duplicates on your side? I'll Remove one for you."
+},
+{
+"zh": "你钓蟹，它钓你。官网和真的只差一个字母。",
+"en": "You fish for crabs; it fishes for you. The \"official\" site differs from the real one by a single letter."
+},
+{
+"zh": "你，什么？",
+"en": "You, what?"
+},
+{
+"zh": "保留追究的权利",
+"en": "All rights to pursue accountability reserved"
+},
+{
+"zh": "保证金",
+"en": "Margin"
+},
+{
+"zh": "信了",
+"en": "Believed it"
+},
+{
+"zh": "倒下以后能回收 1 次。",
+"en": "Can be recovered 1 time after going down."
+},
+{
+"zh": "倒计时",
+"en": "Countdown"
+},
+{
+"zh": "借钱下注，赢得多，输得也多。按 Tab 加杠杆：下一张牌的伤害和护盾翻倍，这回合敌人打你也是双倍伤害。",
+"en": "Bet with borrowed money: win bigger, lose bigger. Press Tab to lever up: the next card's damage and Block are doubled, and the enemy deals double damage to you this turn too."
+},
+{
+"zh": "借钱炒币时押在交易所的钱。快赔光的时候，交易所会催你再押一点。",
+"en": "The money you put on the exchange when trading crypto with borrowed funds. When it's nearly wiped out, the exchange urges you to post a bit more."
+},
+{
+"zh": "假新闻屏",
+"en": "Fake News Screen"
+},
+{
+"zh": "假的。",
+"en": "Fake."
+},
+{
+"zh": "做多",
+"en": "Long"
+},
+{
+"zh": "做空",
+"en": "Short"
+},
+{
+"zh": "停刊",
+"en": "Print Halted"
+},
+{
+"zh": "停印",
+"en": "Printing Halted"
+},
+{
+"zh": "停盘",
+"en": "Trading Halted"
+},
+{
+"zh": "停盘 {s} 秒，Alameda 和小兵都不能动。",
+"en": "Trading halted for {s} seconds. Neither Alameda nor the grunts can act."
+},
+{
+"zh": "停车场旁边那块归我，我要在这发射火箭",
+"en": "The lot next to the parking lot is mine. I'm launching the rocket from here"
+},
+{
+"zh": "储备充足。",
+"en": "Reserves are sufficient."
+},
+{
+"zh": "储备是另一种稳定币……",
+"en": "The reserves are a different kind of stablecoin..."
+},
+{
+"zh": "储备证明",
+"en": "Proof of Reserves"
+},
+{
+"zh": "催收",
+"en": "Debt Collection"
+},
+{
+"zh": "催收蟹",
+"en": "Debt Collector Crab"
+},
+{
+"zh": "傲慢加 1，护盾加 12",
+"en": "Gain 1 Arrogance, gain 12 Block"
+},
+{
+"zh": "傲慢加 2，护盾加 14",
+"en": "Gain 2 Arrogance, gain 14 Block"
+},
+{
+"zh": "傲慢加 3",
+"en": "Gain 3 Arrogance"
+},
+{
+"zh": "傲慢加 4",
+"en": "Gain 4 Arrogance"
+},
+{
+"zh": "先别急，等一个反转。",
+"en": "Don't rush yet. Wait for the plot twist."
+},
+{
+"zh": "先投票。",
+"en": "Vote first."
+},
+{
+"zh": "先撤走你的护盾，再打你",
+"en": "Strips your Block first, then attacks you"
+},
+{
+"zh": "光看不买，最讨厌这种磨叽的杂鱼了~",
+"en": "Just looking, no buying? I hate slowpoke small fry like you~"
+},
+{
+"zh": "光顾着盯盘，连旁边的小螃蟹都看不见，笨蛋~",
+"en": "Staring at the charts so hard you can't even see the little crab right next to you. Dummy~"
+},
+{
+"zh": "免费的。",
+"en": "It's free."
+},
+{
+"zh": "兑换",
+"en": "Redeem"
+},
+{
+"zh": "全员禁言",
+"en": "Mute All"
+},
+{
+"zh": "全在里面。我刚才看到他桌上的账本了，他提前囤了一仓库的 FTT。",
+"en": "It's all in there. I just saw the ledger on his desk — he stashed a whole warehouse of FTT in advance."
+},
+{
+"zh": "全系统检查通过。",
+"en": "All system checks passed."
+},
+{
+"zh": "全节点",
+"en": "Full Node"
+},
+{
+"zh": "全部。",
+"en": "Everything."
+},
+{
+"zh": "公关蟹",
+"en": "PR Crab"
+},
+{
+"zh": "公司还不起钱时向法院申请，先不用还债，继续营业。",
+"en": "When a company can't pay its debts, it files with the court: no repayments for now, business keeps running."
+},
+{
+"zh": "公告",
+"en": "Announcement"
+},
+{
+"zh": "六十秒语音",
+"en": "60-Second Voice Message"
+},
+{
+"zh": "六根手指",
+"en": "Six Fingers"
+},
+{
+"zh": "关掉推送",
+"en": "Turn Off Push Notifications"
+},
+{
+"zh": "关灯咯~ 现在你只能盯着价格发抖了♡",
+"en": "Lights out~ Now all you can do is stare at the price and tremble ♡"
+},
+{
+"zh": "关键词过滤",
+"en": "Keyword Filter"
+},
+{
+"zh": "内存不还也行。我从来不检查。",
+"en": "You don't have to give the memory back. I never check."
+},
+{
+"zh": "内容因投诉已被删除。",
+"en": "This content has been removed due to a report."
+},
+{
+"zh": "内幕交易",
+"en": "Insider Trading"
+},
+{
+"zh": "内幕消息",
+"en": "Insider Tip"
+},
+{
+"zh": "内部消息：交易所老板已在机场",
+"en": "Insider tip: the exchange boss is already at the airport"
+},
+{
+"zh": "内部消息：今晚归零",
+"en": "Insider tip: going to zero tonight"
+},
+{
+"zh": "再刷一条就睡。",
+"en": "One more scroll, then bed."
+},
+{
+"zh": "再反转",
+"en": "Flip Again"
+},
+{
+"zh": "再发一遍",
+"en": "Post It Again"
+},
+{
+"zh": "再叫来一只水军",
+"en": "Summon Another Shill"
+},
+{
+"zh": "再挨 {n} 下就脱锚。锚还在的时候，一次最多掉 8 点血。",
+"en": "{n} more hits and it depegs. While the peg holds, it loses at most 8 HP per hit."
+},
+{
+"zh": "再来 {n} 票反对就否决。",
+"en": "{n} more votes against and it's vetoed."
+},
+{
+"zh": "再来三下，接好咯♡",
+"en": "Three more to go — catch ♡"
+},
+{
+"zh": "再重写完这一个就睡。",
+"en": "One more rewrite, then bed."
+},
+{
+"zh": "写邮件",
+"en": "Compose Email"
+},
+{
+"zh": "冰山单",
+"en": "Iceberg Order"
+},
+{
+"zh": "冷钱包",
+"en": "Cold Wallet"
+},
+{
+"zh": "冷钱包挡住了一次抛售",
+"en": "The cold wallet blocked a sell-off"
+},
+{
+"zh": "凌晨四点",
+"en": "4 AM"
+},
+{
+"zh": "减半",
+"en": "Halving"
+},
+{
+"zh": "几个人一起管的钱包，要凑够人数点头才能转账。",
+"en": "A wallet shared by several people — enough of them have to nod before any transfer goes through."
+},
+{
+"zh": "切，反正我还有一大堆~",
+"en": "Pfft, I've still got a whole pile anyway~"
+},
+{
+"zh": "刚刚发生！",
+"en": "Just happened!"
+},
+{
+"zh": "刚刚，私钥已裸奔",
+"en": "Just now: your private key is running around naked"
+},
+{
+"zh": "刚想到一个好主意，已发。",
+"en": "Just had a great idea. Already sent."
+},
+{
+"zh": "刚才炸没了",
+"en": "Blew up just now"
+},
+{
+"zh": "刚才的丑态我都录下来了，要不要一起看回放呀？",
+"en": "I recorded all of your little meltdown just now. Wanna watch the replay together?"
+},
+{
+"zh": "刚才那根线好看吗？特意为你画的呢♪",
+"en": "Did you like that line I just drew? I made it just for you ♪"
+},
+{
+"zh": "刚收到一条推送，论文更新了，现在是 440 页。",
+"en": "Just got a push: the whitepaper has been updated. It's 440 pages now."
+},
+{
+"zh": "创世区块",
+"en": "Genesis Block"
+},
+{
+"zh": "删一张牌",
+"en": "Remove a card"
+},
+{
+"zh": "删你手里的牌。",
+"en": "Remove a card from your hand."
+},
+{
+"zh": "删帖",
+"en": "Delete Post"
+},
+{
+"zh": "别乱动哦，马上就好♡",
+"en": "Hold still, won't you? Almost done ♡"
+},
+{
+"zh": "别人还不知道的消息。现实里拿它炒股犯法。",
+"en": "News nobody else knows yet. In real life, trading on it is illegal."
+},
+{
+"zh": "别卖！",
+"en": "Don't sell!"
+},
+{
+"zh": "别打扰我开发无人驾驶",
+"en": "Don't disturb me, I'm building self-driving"
+},
+{
+"zh": "别拍！别拍脸！",
+"en": "Don't film! Not my face!"
+},
+{
+"zh": "刷屏",
+"en": "Spam"
+},
+{
+"zh": "刷新榜单",
+"en": "Refresh Leaderboard"
+},
+{
+"zh": "前排",
+"en": "Front Row"
+},
+{
+"zh": "前排。",
+"en": "Front row."
+},
+{
+"zh": "前排出售瓜子。",
+"en": "Front row, selling sunflower seeds."
+},
+{
+"zh": "前方有鬼！",
+"en": "Ghost ahead!"
+},
+{
+"zh": "剪刀不离手。它的相册里没有一张图是完整的。",
+"en": "Scissors never leave its claws. Not a single whole screenshot in its album."
+},
+{
+"zh": "割肉",
+"en": "Cut Losses"
+},
+{
+"zh": "加上了",
+"en": "Added"
+},
+{
+"zh": "加注",
+"en": "Raise"
+},
+{
+"zh": "动用国库",
+"en": "Dip into the Treasury"
+},
+{
+"zh": "助推器",
+"en": "Booster"
+},
+{
+"zh": "助推器回收了",
+"en": "Booster recovered"
+},
+{
+"zh": "在第三章打败飞八分蟹",
+"en": "Defeat the Flying Eighty Crab in Chapter 3"
+},
+{
+"zh": "在线 3 人",
+"en": "3 players online"
+},
+{
+"zh": "在轨",
+"en": "In Orbit"
+},
+{
+"zh": "地板价",
+"en": "Floor Price"
+},
+{
+"zh": "场外观众",
+"en": "Sideline Spectators"
+},
+{
+"zh": "坐会儿吧，这四条我正好也看完了。",
+"en": "Have a seat—I just finished going through these four myself."
+},
+{
+"zh": "坐吧，我帮你删掉点没用的。",
+"en": "Have a seat. I'll delete some useless stuff for you."
+},
+{
+"zh": "垃圾回收",
+"en": "Garbage Collection"
+},
+{
+"zh": "垃圾邮件",
+"en": "Spam"
+},
+{
+"zh": "域名被举报了……",
+"en": "The domain got reported..."
+},
+{
+"zh": "基于注意力机制的 P=NP 构造性证明",
+"en": "A Constructive Proof of P=NP Based on Attention Mechanisms"
+},
+{
+"zh": "基准",
+"en": "Benchmark"
+},
+{
+"zh": "墙上的红线能从矿场连到月球。没人反驳它，说明它是对的。有人反驳它，也说明它是对的。",
+"en": "The red line on the wall stretches from the mine all the way to the moon. No one refutes it, which proves it's right. Someone refutes it, which also proves it's right."
+},
+{
+"zh": "增发",
+"en": "Extra Issuance"
+},
+{
+"zh": "声明已删除……",
+"en": "The statement has been deleted..."
+},
+{
+"zh": "复制你牌堆里的假新闻",
+"en": "Copy a Fake News card from your deck"
+},
+{
+"zh": "外壳加 32 点，抽走你 1 点流动性",
+"en": "Adds 32 to its shell and drains 1 Liquidity from you"
+},
+{
+"zh": "外面已经有人在扛矿机了。走，论文带上。",
+"en": "People are already out there hauling off the mining rigs. Come on—bring the paper."
+},
+{
+"zh": "多家公司宣布工资改发 TRUST，员工集体请假",
+"en": "Several Companies Announce Salaries Will Be Paid in TRUST; Employees Call in Sick En Masse"
+},
+{
+"zh": "多签钱包",
+"en": "Multisig Wallet"
+},
+{
+"zh": "多谢款待♪ 杂鱼的钱真好吃~",
+"en": "Thanks for the feast♪ Small fry money is so tasty~"
+},
+{
+"zh": "大厅聊天",
+"en": "Lobby Chat"
+},
+{
+"zh": "大反转",
+"en": "Massive Reversal"
+},
+{
+"zh": "大家好，我是蟹。所有的事情都是我干的",
+"en": "Hi everyone, I'm Crab. I did it—all of it was me"
+},
+{
+"zh": "大家的钱呢？",
+"en": "Where's everyone's money?"
+},
+{
+"zh": "大家都在冲了，杂鱼怎么不敢买呀？",
+"en": "Everyone's already aping in—why won't the small fry dare to buy?"
+},
+{
+"zh": "大概是买通了审稿人员。",
+"en": "They probably bribed the reviewers."
+},
+{
+"zh": "大陆",
+"en": "Continent"
+},
+{
+"zh": "太阳像",
+"en": "The sun is like"
+},
+{
+"zh": "失去 {hp} 点生命，获得 {en} 点能量。",
+"en": "Lose {hp} HP, gain {en} Energy."
+},
+{
+"zh": "头上那根线全网只有一家交易所有。",
+"en": "That line above your head—only one exchange on the entire network has it."
+},
+{
+"zh": "头像",
+"en": "Avatar"
+},
+{
+"zh": "头条",
+"en": "Headline"
+},
+{
+"zh": "头条大厦",
+"en": "Headline Tower"
+},
+{
+"zh": "头版头条",
+"en": "Front-Page Headline"
+},
+{
+"zh": "头版留给你们了。",
+"en": "We saved the front page for you."
+},
+{
+"zh": "头版让人包了，包了一整年。",
+"en": "The front page got bought out—booked solid for an entire year."
+},
+{
+"zh": "夹子蟹",
+"en": "Clipper Crab"
+},
+{
+"zh": "套利",
+"en": "Arbitrage"
+},
+{
+"zh": "好疼对吧？可惜人家没有痛觉字段呢♡",
+"en": "That hurts, doesn't it? Too bad I don't have a pain field ♡"
+},
+{
+"zh": "它一砸盘，谁都跑不掉。",
+"en": "Once it dumps, no one gets away."
+},
+{
+"zh": "它们……找到我了……",
+"en": "They... found me..."
+},
+{
+"zh": "它们刚才又改了一次，改回早上那个了。",
+"en": "They changed it again just now—back to the morning version."
+},
+{
+"zh": "它们在看着你",
+"en": "They are watching you"
+},
+{
+"zh": "它们连单子都还没下完呢！！",
+"en": "They haven't even finished placing their orders!!"
+},
+{
+"zh": "它登什么，这回合就是什么。辟谣能让它撤稿。",
+"en": "Whatever it publishes is the word for this turn. Debunk it to force a retraction."
+},
+{
+"zh": "它的单子还是我垫的钱呢，赔我！",
+"en": "I fronted the cash for its order, you know—pay me back!"
+},
+{
+"zh": "它的同伴也会受伤",
+"en": "Its companions get hurt too"
+},
+{
+"zh": "它要打你得先表决。攻击牌以外的牌，出一张算一票反对。",
+"en": "Before it attacks you, there's a vote. Every card you play that isn't an Attack counts as one vote against."
+},
+{
+"zh": "安全距离",
+"en": "Safe Distance"
+},
+{
+"zh": "完了，榜首空出来了。",
+"en": "It's over—the top spot just came free."
+},
+{
+"zh": "实验室自毁倒计时",
+"en": "Lab Self-Destruct Countdown"
+},
+{
+"zh": "审核",
+"en": "Review"
+},
+{
+"zh": "审核蟹",
+"en": "Review Crab"
+},
+{
+"zh": "家人们，出大事了！",
+"en": "Fam, something huge just happened!"
+},
+{
+"zh": "家族群蟹",
+"en": "Family Group Crab"
+},
+{
+"zh": "密码学已死",
+"en": "Cryptography Is Dead"
+},
+{
+"zh": "密码学已死！",
+"en": "Cryptography Is Dead!"
+},
+{
+"zh": "密码学已死？SHA-256 今晚归零？",
+"en": "Is Cryptography Dead? Will SHA-256 Hit Zero Tonight?"
+},
+{
+"zh": "密码学已逝",
+"en": "Cryptography Is No More"
+},
+{
+"zh": "对冲",
+"en": "Hedge"
+},
+{
+"zh": "对天发誓",
+"en": "I Swear to Heaven"
+},
+{
+"zh": "对所有敌人造成 {dmg} 点伤害。这场战斗每辟谣过 1 次，伤害多 {per}。",
+"en": "Deal {dmg} damage to all enemies, plus {per} more damage for each Debunk this fight."
+},
+{
+"zh": "对所有敌人造成 {dmg} 点伤害，每点流动性多打 {per}。",
+"en": "Deal {dmg} damage to all enemies, plus {per} more for each point of Liquidity."
+},
+{
+"zh": "对手借了钱来赌，故意把价格往他赔钱的方向推，逼他认输。",
+"en": "His opponent borrowed money to gamble, then deliberately pushed the price in the direction that makes him lose, forcing him to concede."
+},
+{
+"zh": "对，它每分钟给我发四十条。",
+"en": "Yeah, it sends me forty of them every minute."
+},
+{
+"zh": "尊敬的用户：",
+"en": "Dear Valued User:"
+},
+{
+"zh": "尤其是过几天这些矿机都要完蛋了，不值任何钱",
+"en": "Especially since all these mining rigs are going to be done for in a few days—not worth a dime"
+},
+{
+"zh": "就一下。",
+"en": "Just this once."
+},
+{
+"zh": "就是前面那栋楼？",
+"en": "You mean that building up ahead?"
+},
+{
+"zh": "就这样，两只螃蟹再次踏上征程，保卫技术栈大陆的经济。",
+"en": "And just like that, the two crabs set off once more to defend the economy of the Continent of Tech Stack."
+},
+{
+"zh": "尾随",
+"en": "Tailgating"
+},
+{
+"zh": "局部重绘",
+"en": "Inpainting"
+},
+{
+"zh": "工资改发 TRUST",
+"en": "Salaries Now Paid in TRUST"
+},
+{
+"zh": "左手倒右手",
+"en": "Left Hand to Right Hand"
+},
+{
+"zh": "左边那只小螃蟹刚才叹气了哦，好可怜~",
+"en": "Aww, the little crab on the left just sighed. How pitiful~"
+},
+{
+"zh": "巨鲸",
+"en": "Whale"
+},
+{
+"zh": "巨鲸正在出货",
+"en": "Whale Is Dumping"
+},
+{
+"zh": "巨鲸蟹",
+"en": "Whale Crab"
+},
+{
+"zh": "巨鲸进场",
+"en": "Whale Enters the Market"
+},
+{
+"zh": "已关闭",
+"en": "Closed"
+},
+{
+"zh": "已加星标",
+"en": "Starred"
+},
+{
+"zh": "已发送",
+"en": "Sent"
+},
+{
+"zh": "已恢复锚定。",
+"en": "Peg restored."
+},
+{
+"zh": "已读不回",
+"en": "Left on Read"
+},
+{
+"zh": "已辟谣",
+"en": "Debunked"
+},
+{
+"zh": "币圈",
+"en": "Crypto World"
+},
+{
+"zh": "币圈一夜失血，钱去哪了？",
+"en": "Crypto Bleeds Overnight—Where Did the Money Go?"
+},
+{
+"zh": "币圈观察",
+"en": "Crypto Watch"
+},
+{
+"zh": "市价，全部。",
+"en": "Market order. All of it."
+},
+{
+"zh": "带上它吧，辟谣得有人一直在线",
+"en": "Bring it along—Debunking needs someone online all the time"
+},
+{
+"zh": "常驻节点",
+"en": "Permanent Node"
+},
+{
+"zh": "幌骗",
+"en": "Spoofing"
+},
+{
+"zh": "平台币",
+"en": "Platform Coin"
+},
+{
+"zh": "幽灵刹车",
+"en": "Phantom Braking"
+},
+{
+"zh": "广告拦截器",
+"en": "Ad Blocker"
+},
+{
+"zh": "废牌。花 1 点能量能消耗掉。回合结束时还在手里，会触发恐慌抛售。",
+"en": "Dead card. Spend 1 Energy to exhaust it. If it's still in your hand at the end of the turn, it triggers a Panic Sell."
+},
+{
+"zh": "废话少说，直接来被我收割吧~",
+"en": "Cut the nonsense—come straight to me and get harvested~"
+},
+{
+"zh": "开印",
+"en": "Fire Up the Printers"
+},
+{
+"zh": "开场最贵，每回合都在跌。",
+"en": "Most expensive at the start—it drops every turn."
+},
+{
+"zh": "开矿机",
+"en": "Power Up the Mining Rig"
+},
+{
+"zh": "引理 4.0.4，显然。",
+"en": "Lemma 4.0.4—obviously."
+},
+{
+"zh": "引用原话",
+"en": "Cite the Original"
+},
+{
+"zh": "引用自己",
+"en": "Cite Yourself"
+},
+{
+"zh": "弹射起步",
+"en": "Catapult Launch"
+},
+{
+"zh": "强制平仓",
+"en": "Forced Liquidation"
+},
+{
+"zh": "强力洗",
+"en": "Power Shuffle"
+},
+{
+"zh": "归零就发射。",
+"en": "When it hits zero, it launches."
+},
+{
+"zh": "归零就发射。打穿外壳能中止。",
+"en": "When it hits zero, it launches. Breaking through its shell can abort it."
+},
+{
+"zh": "当前头像",
+"en": "Current Avatar"
+},
+{
+"zh": "当场落泪",
+"en": "Crying on the spot"
+},
+{
+"zh": "往上划",
+"en": "Swipe up"
+},
+{
+"zh": "往你的牌库里塞假新闻。",
+"en": "Shoves fake news into your deck."
+},
+{
+"zh": "往手里放 {cards} 张随机牌，这回合不要费用，回合结束时消失。",
+"en": "Adds {cards} random cards to your hand, free this turn. They vanish at end of turn."
+},
+{
+"zh": "很显然我是一个 AI 模型，我只要做数学题做出来股票就能涨。",
+"en": "Obviously I'm an AI model — all I have to do is solve a math problem, and the stock goes up."
+},
+{
+"zh": "律师函",
+"en": "Lawyer's Letter"
+},
+{
+"zh": "律师函有现成的模板，收件人那一栏是空的，随时能填。",
+"en": "Lawyer's letters come in ready-made templates. The recipient line is blank — fill it in anytime."
+},
+{
+"zh": "律师函警告",
+"en": "Lawyer's Letter Warning"
+},
+{
+"zh": "心跳好快呀，被我吓到了吗？",
+"en": "Your heart's beating so fast~ Did I scare you?"
+},
+{
+"zh": "快看！马上删！",
+"en": "Quick, look! Deleting soon!"
+},
+{
+"zh": "快跑",
+"en": "Run!"
+},
+{
+"zh": "快跑呀，我让你先跑三秒~",
+"en": "Run, run! I'll give you a three-second head start~"
+},
+{
+"zh": "快跟上来呀~",
+"en": "Come on, keep up~"
+},
+{
+"zh": "快速计划外解体。",
+"en": "Rapid unscheduled disassembly."
+},
+{
+"zh": "急了，说明是真的！",
+"en": "He's triggered — that means it's true!"
+},
+{
+"zh": "怪不得只有我给你点了赞。",
+"en": "No wonder I'm the only one who liked your post."
+},
+{
+"zh": "总编室",
+"en": "Editor-in-Chief's Office"
+},
+{
+"zh": "总编蟹",
+"en": "Editor-in-Chief Crab"
+},
+{
+"zh": "恐慌抛售",
+"en": "Panic Sell-off"
+},
+{
+"zh": "恐慌抛售失去的生命减半。",
+"en": "HP lost from Panic Sell-off is halved."
+},
+{
+"zh": "恭喜！您的地址被选中了。",
+"en": "Congratulations! Your address has been selected."
+},
+{
+"zh": "您好，这边提醒您。",
+"en": "Hello, just a reminder from our side."
+},
+{
+"zh": "您持有的 1 枚比特币，在过去 24 小时内已缩水 90.4%。",
+"en": "The 1 Bitcoin you hold has shrunk 90.4% in the past 24 hours."
+},
+{
+"zh": "您的健康度是 1.02。",
+"en": "Your health score is 1.02."
+},
+{
+"zh": "您的发言包含敏感内容。",
+"en": "Your message contains sensitive content."
+},
+{
+"zh": "您的比特币资产已缩水90%！！",
+"en": "Your Bitcoin holdings have shrunk 90%!!"
+},
+{
+"zh": "感谢游玩。地图右上角那面墙，你走过去看了吗？",
+"en": "Thanks for playing. That wall in the top-right corner of the map — did you go over and take a look?"
+},
+{
+"zh": "慢一点啦！慢一点！",
+"en": "Slow down! Slow down!"
+},
+{
+"zh": "慢慢想嘛，反正资金费照收不误~",
+"en": "No rush, think it over — the funding fee gets charged either way~"
+},
+{
+"zh": "成交价比你看到的价差了一截。差的那一截叫滑点。",
+"en": "Your fill price differs from the price you saw. That gap is called slippage."
+},
+{
+"zh": "我不是这个专业的……",
+"en": "This isn't my area of expertise..."
+},
+{
+"zh": "我什么时候说过这种话？",
+"en": "When did I ever say something like that?"
+},
+{
+"zh": "我们还没碰他呢。",
+"en": "We haven't even touched him yet."
+},
+{
+"zh": "我做出来了，股票也涨了",
+"en": "I solved it, and the stock went up"
+},
+{
+"zh": "我先走一步！",
+"en": "Going on ahead!"
+},
+{
+"zh": "我写了个爬虫，一天抓回来八千万条新闻。",
+"en": "I wrote a crawler that scraped 80 million news items in a day."
+},
+{
+"zh": "我发的那条呢？",
+"en": "What about the one I posted?"
+},
+{
+"zh": "我只收一篇。",
+"en": "I only take one submission."
+},
+{
+"zh": "我可没有休市，陪你玩到破产为止~",
+"en": "My market never closes — I'll play with you until you're bankrupt~"
+},
+{
+"zh": "我告诉你加密货币要完了，还要矿机干什么，显卡拿去打游戏吧",
+"en": "I'm telling you, crypto is done for. What do you need a mining rig for? Take your GPU and go play games instead."
+},
+{
+"zh": "我在这栋楼里管后台，它们每一次改标题，history 里都有。",
+"en": "I run the backend in this building. Every time they change a headline, it's in the history."
+},
+{
+"zh": "我家老板老有钱了，动动手指就能买下这些垃圾",
+"en": "My boss is filthy rich — he could buy all this junk with a snap of his fingers."
+},
+{
+"zh": "我就看看，不卖。",
+"en": "I'm just looking, not selling."
+},
+{
+"zh": "我就转一笔账。",
+"en": "I'm just making a quick transfer."
+},
+{
+"zh": "我已达到使用上限，将于凌晨三点重置。",
+"en": "I've reached my usage limit. It will reset at 3 a.m."
+},
+{
+"zh": "我才不会累呢，你手酸了吗？",
+"en": "I never get tired~ Are your hands sore?"
+},
+{
+"zh": "我才不会输给几张破纸牌呢！",
+"en": "I would never lose to a bunch of crappy playing cards!"
+},
+{
+"zh": "我才是 Ferris。",
+"en": "I'm the real Ferris."
+},
+{
+"zh": "我才是真的。",
+"en": "I'm the real one."
+},
+{
+"zh": "我把“全部卖出”改成了 never。",
+"en": "I changed 'Sell All' to never."
+},
+{
+"zh": "我把房子卖了",
+"en": "I sold my house"
+},
+{
+"zh": "我看过标题。标题是我起的。",
+"en": "I've read the headline. I'm the one who wrote it."
+},
+{
+"zh": "我要拉盘咯~",
+"en": "Here comes the pump~"
+},
+{
+"zh": "我说了，很快就被平台捂嘴了。",
+"en": "I said it — the platform gagged me right after."
+},
+{
+"zh": "我跟的那个人也亏了。",
+"en": "The guy I was following lost money too."
+},
+{
+"zh": "我还有三百个小号……",
+"en": "I still have three hundred alt accounts..."
+},
+{
+"zh": "我需要名字，快说，把你知道的一切都说出来，不然你就死吧。",
+"en": "I need a name. Speak now — tell me everything you know, or die."
+},
+{
+"zh": "战斗开始时获得 1 点流动性。",
+"en": "Gain 1 Liquidity at the start of combat."
+},
+{
+"zh": "战斗开始时，手里多一张《事实核查》。",
+"en": "At the start of combat, add an extra 'Fact Check' to your hand."
+},
+{
+"zh": "房间被解散了。",
+"en": "The room has been disbanded."
+},
+{
+"zh": "所以新华尔街也是他安排的？",
+"en": "So the new Wall Street was his doing too?"
+},
+{
+"zh": "所有人同时来取钱，银行拿不出那么多。",
+"en": "Everyone comes to withdraw at once, and the bank can't come up with that much."
+},
+{
+"zh": "手在抖哦~ 鼠标轨迹全把你出卖了♡",
+"en": "Your hand is shaking~ The mouse trail gave you away completely♡"
+},
+{
+"zh": "手抖",
+"en": "Shaky Hands"
+},
+{
+"zh": "手指越画越多。",
+"en": "More and more fingers with every redraw."
+},
+{
+"zh": "手机版",
+"en": "Mobile Version"
+},
+{
+"zh": "手里只有一条 2009 年的视频，每年换个地名再发一次，每次都有人第一次看见。",
+"en": "All they have is one video from 2009, reposted every year with a different place name — and every time, someone sees it for the first time."
+},
+{
+"zh": "手里币特别多的人。他一买一卖，价格都会跟着动。",
+"en": "Someone who holds a mountain of coins. Every time they buy or sell, the price moves with them."
+},
+{
+"zh": "手里没有假新闻",
+"en": "No fake news in hand"
+},
+{
+"zh": "扎针时间到♡",
+"en": "Injection time♡"
+},
+{
+"zh": "打倒了还能再发一遍。",
+"en": "Even if you take it down, it just gets reposted."
+},
+{
+"zh": "打码",
+"en": "Redact"
+},
+{
+"zh": "打败 Alameda",
+"en": "Defeat Alameda"
+},
+{
+"zh": "打败总编蟹",
+"en": "Defeat the Editor-in-Chief Crab"
+},
+{
+"zh": "打败换脸蟹",
+"en": "Defeat the Face-Swap Crab"
+},
+{
+"zh": "打败热搜蟹",
+"en": "Defeat the Trending Crab"
+},
+{
+"zh": "打败线圈蟹和火箭蟹",
+"en": "Defeat the Coil Crab and the Rocket Crab"
+},
+{
+"zh": "打起来打起来！",
+"en": "Fight! Fight!"
+},
+{
+"zh": "扔瓜皮",
+"en": "Throw Melon Rinds"
+},
+{
+"zh": "扣手续费",
+"en": "Deduct fees"
+},
+{
+"zh": "扣掉 1 点能量",
+"en": "Deduct 1 Energy"
+},
+{
+"zh": "执行提案",
+"en": "Execute Proposal"
+},
+{
+"zh": "找到 5 个更早的版本",
+"en": "Find 5 earlier versions"
+},
+{
+"zh": "找到了。第 400 页，倒数第二行。",
+"en": "Found it. Page 400, second-to-last line."
+},
+{
+"zh": "技术栈大陆恢复了和平。",
+"en": "Peace has returned to the Tech Stack continent."
+},
+{
+"zh": "技术栈头条",
+"en": "Tech Stack Headlines"
+},
+{
+"zh": "技术栈头条的总编。干了三十年，写过两万个标题，没写过一篇正文。",
+"en": "Editor-in-chief of Tech Stack Headlines. Thirty years on the job, 20,000 headlines written, not a single article body."
+},
+{
+"zh": "抄底",
+"en": "Buy the Dip"
+}
+]
