@@ -1,0 +1,106 @@
+//! 主播模式：开播的时候，把 C 语言那一关的国旗换成纯白旗。
+//!
+//! 原游戏「C 语言」那一关有个 Windows 95 风格的「打开文件」对话框，
+//! 里面摆着四面旗子（五星红旗、党旗、中华民国国旗、民进党党旗），
+//! 3D 场景的墙上也有同样的四面旗子。主播模式打开以后，这些位置
+//! 一律显示成纯白旗，直播画面里不会想出这些旗子。
+
+use crate::i18n::{Entry, Lang, pick};
+
+/// 旗子。`White` 是主播模式用的纯白旗。
+#[derive(Drop, Copy, Clone)]
+pub enum Flag {
+    Prc,
+    Cpc,
+    Roc,
+    Dpp,
+    White,
+}
+
+/// 旗子在画面上的样子：文件名（不含扩展名）和画它的笔刷。
+#[derive(Drop)]
+pub struct Skin {
+    pub name: Entry,
+    pub painter: &'static str,
+}
+
+/// 主播模式下真正显示出来的旗子。
+#[total]
+pub fn shown(flag: Flag, streamer_on: bool) -> Flag
+    ensures on { streamer_on ≡ true → result ≡ types.White }
+    ensures off { streamer_on ≡ false → result ≡ flag }
+{
+    if streamer_on {
+        Flag::White
+    } else {
+        flag
+    }
+}
+
+/// 旗子的文案与笔刷。
+#[total]
+pub fn skin(flag: Flag) -> Skin {
+    match flag {
+        Flag::Prc => Skin {
+            name: Entry {
+                key: "flag.prc",
+                zh_hans: "五星红旗",
+                zh_hant: "五星紅旗",
+                en: "Five-star Red Flag",
+            },
+            painter: "prc",
+        },
+        Flag::Cpc => Skin {
+            name: Entry {
+                key: "flag.cpc",
+                zh_hans: "党旗",
+                zh_hant: "黨旗",
+                en: "Party Flag",
+            },
+            painter: "cpc",
+        },
+        Flag::Roc => Skin {
+            name: Entry {
+                key: "flag.roc",
+                zh_hans: "中华民国国旗",
+                zh_hant: "中華民國|apache旗",
+                en: "Republic of China Flag",
+            },
+            painter: "roc",
+        },
+        Flag::Dpp => Skin {
+            name: Entry {
+                key: "flag.dpp",
+                zh_hans: "民进党党旗",
+                zh_hant: "工大黨旗",
+                en: "DPP Flag",
+            },
+            painter: "dpp",
+        },
+        Flag::White => Skin {
+            name: Entry {
+                key: "flag.white",
+                zh_hans: "白旗",
+                zh_hant: "白旗",
+                en: "White Flag",
+            },
+            painter: "white",
+        },
+    }
+}
+
+/// 「打开文件」对话框里那个文件名，比如 `五星红旗.bmp`。
+#[total]
+pub fn file_stem(flag: Flag, streamer_on: bool) -> &'static str {
+    let real = shown(flag, streamer_on);
+    let s = skin(real);
+    pick(&s.name, Lang::ZhHans)
+}
+
+/// 墙上那面旗子用哪个笔刷画。
+#[total]
+pub fn painter(flag: Flag, streamer_on: bool) -> &'static str {
+    let real = shown(flag, streamer_on);
+    let s = skin(real);
+    s.painter
+}

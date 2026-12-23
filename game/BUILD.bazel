@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "game",
+    srcs = glob(["src/**/*.rt", "specs/**/*.antt", "proofs/**/*.antt"]),
+    deps = ["@rattle//library/std"],
+)

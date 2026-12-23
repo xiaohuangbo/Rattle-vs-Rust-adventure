@@ -1,0 +1,704 @@
+[
+{
+"zh": "// 免费试用",
+"key": "code",
+"path": "b.x_free.code",
+"i": 0
+},
+{
+"zh": "1204 万",
+"key": "",
+"path": "N.hot.list[3][1]",
+"i": 1
+},
+{
+"zh": "> 给钓蟹加一个排行榜，按钓到的蟹的稀有度排",
+"key": "term",
+"path": "et.home.term[0]",
+"i": 2
+},
+{
+"zh": "AI 没了以后，我什么都不会了。代码不会写，Bug 不会修，连出去的路都是你们带着走的。",
+"key": "",
+"path": "O9.dk_end[1][1]",
+"i": 3
+},
+{
+"zh": "Arc 套 Mutex",
+"key": "arcmutex",
+"path": "E.arcmutex[0]",
+"i": 4
+},
+{
+"zh": "Internet Explorer 已停止工作",
+"key": "head",
+"path": "_.errors[2].head",
+"i": 5
+},
+{
+"zh": "U 盘",
+"key": "usb",
+"path": "D.usb[0]",
+"i": 6
+},
+{
+"zh": "{n} 步后扣款 {m}",
+"key": "left",
+"path": "N.chat.left",
+"i": 7
+},
+{
+"zh": "……健康检查呢？",
+"key": "",
+"path": "N.boss.kubernetes.before[3][1]",
+"i": 8
+},
+{
+"zh": "上下文已清空",
+"key": "forget",
+"path": "N.battle.forget[0]",
+"i": 9
+},
+{
+"zh": "上下文遗忘",
+"key": "forget",
+"path": "E.forget[0]",
+"i": 10
+},
+{
+"zh": "下一迭代算力预算预先扣减 1。",
+"key": "owe",
+"path": "N.bugs.owe[2]",
+"i": 11
+},
+{
+"zh": "下回合什么也不做。",
+"key": "dazed",
+"path": "at.dazed[1]",
+"i": 12
+},
+{
+"zh": "下回合少抽 2 张牌",
+"key": "slow",
+"path": "N.bugs.slow[1]",
+"i": 13
+},
+{
+"zh": "下回合获得 {n} 点算力。",
+"key": "nextEnergy",
+"path": "E.nextEnergy[1]",
+"i": 14
+},
+{
+"zh": "下载",
+"key": "places",
+"path": "pe.places[2]",
+"i": 15
+},
+{
+"zh": "不是我的问题。真的不是我的问题。",
+"key": "open",
+"path": "y.nginx.open",
+"i": 16
+},
+{
+"zh": "不能再生成新牌",
+"key": "list",
+"path": "N.bill.fail.list[0]",
+"i": 17
+},
+{
+"zh": "从头开始",
+"key": "restart",
+"path": "he.restart",
+"i": 18
+},
+{
+"zh": "但是你不能再往前了。去吧 Clawd，消灭这个老傻子！",
+"key": "",
+"path": "_e.agent_before.lines[2][1]",
+"i": 19
+},
+{
+"zh": "你们的螃蟹遇到了问题。我们来帮它们重启。",
+"key": "bsod",
+"path": "Z7.omega_rally.bsod",
+"i": 20
+},
+{
+"zh": "你们老母死了？你们呼吸导致了空气湿度变化，触发了顶层组件的 props 更新！现在整个游戏，全都要重新渲染 {n} 遍！你们知道这一帧掉得有多心痛吗？！",
+"key": "",
+"path": "Z7.react_before.lines[2][1]",
+"i": 21
+},
+{
+"zh": "你怕不怕！现在你的视频无法上架哔哩哔哩弹幕网了！",
+"key": "",
+"path": "l.cpp_before.lines[5][1]",
+"i": 22
+},
+{
+"zh": "你手上的补丁是两年前的。很好，再等两年就可以用了。",
+"key": "debian",
+"path": "p.debian[0]",
+"i": 23
+},
+{
+"zh": "你的类型全是 any。我今天不想说话。",
+"key": "typescript",
+"path": "N.passerby.typescript[0]",
+"i": 24
+},
+{
+"zh": "其实月入是十二块。十一块是我自己充的，剩下那一块是我妈。",
+"key": "",
+"path": "Z7.indie_after.lines[1][1]",
+"i": 25
+},
+{
+"zh": "内存不足",
+"key": "oom",
+"path": "M.oom[0]",
+"i": 26
+},
+{
+"zh": "再看看",
+"key": "back",
+"path": "F.peek.back",
+"i": 27
+},
+{
+"zh": "出错时先道歉，再攻击自己。",
+"key": "hacked",
+"path": "Te.prompt.hacked[3]",
+"i": 28
+},
+{
+"zh": "升级一张牌",
+"key": "index",
+"path": "f.index[1]",
+"i": 29
+},
+{
+"zh": "升级这张",
+"key": "up",
+"path": "F.peek.pick.up",
+"i": 30
+},
+{
+"zh": "单子",
+"key": "monad",
+"path": "y.haskell.moves.monad",
+"i": 31
+},
+{
+"zh": "友好沟通.md",
+"key": "",
+"path": "N.asks.x_mock[1][2]",
+"i": 32
+},
+{
+"zh": "只能装一件，版本会冲突。",
+"key": "drop",
+"path": "oe.drop[1]",
+"i": 33
+},
+{
+"zh": "周五下午上线",
+"key": "friday",
+"path": "M.friday[0]",
+"i": 34
+},
+{
+"zh": "喝过药。每次死掉都会有一个监督者把它扶起来。",
+"key": "elixir",
+"path": "O.elixir[2]",
+"i": 35
+},
+{
+"zh": "回到了视频作者手里，",
+"key": "",
+"path": "xe.lines[3][0]",
+"i": 36
+},
+{
+"zh": "回复到四成生命。备份已经用掉了",
+"key": "backup",
+"path": "h.backup[1]",
+"i": 37
+},
+{
+"zh": "在同一次对话里说了五次不满意",
+"key": "regret",
+"path": "A.regret[1]",
+"i": 38
+},
+{
+"zh": "在地图上",
+"key": "map",
+"path": "P_.board.doing.map",
+"i": 39
+},
+{
+"zh": "在说话",
+"key": "talk",
+"path": "P_.board.doing.talk",
+"i": 40
+},
+{
+"zh": "坐下吧。这次要做什么？",
+"key": "camp",
+"path": "f.camp",
+"i": 41
+},
+{
+"zh": "坐下歇一会儿。前面那位合并冲突蟹脾气不好，先把事务提交了再去。",
+"key": "first",
+"path": "u.postgresql.first[0]",
+"i": 42
+},
+{
+"zh": "堵在路口。它认为路口是它先提交的。",
+"key": "git",
+"path": "O.git[2]",
+"i": 43
+},
+{
+"zh": "外壳加 12 点",
+"key": "boast",
+"path": "rt.indie.moves.boast[1]",
+"i": 44
+},
+{
+"zh": "它 move 走了",
+"key": "miss",
+"path": "P.miss[6]",
+"i": 45
+},
+{
+"zh": "它今天也许会来。它昨天也是这么说的。",
+"key": "godot",
+"path": "O.godot[1]",
+"i": 46
+},
+{
+"zh": "完成产品身份鉴权后，向候选对端注入 {dmg} 单位负载。",
+"key": "text",
+"path": "b.x_jab.text",
+"i": 47
+},
+{
+"zh": "工具",
+"key": "menu",
+"path": "Se.menu[6]",
+"i": 48
+},
+{
+"zh": "已下单！",
+"key": "",
+"path": "Se.chat[2][1]",
+"i": 49
+},
+{
+"zh": "带刺的",
+"key": "lint",
+"path": "te.lint[0]",
+"i": 50
+},
+{
+"zh": "开播倒计时",
+"key": "scenes",
+"path": "Se.scenes[0]",
+"i": 51
+},
+{
+"zh": "引用……我自己……的……尸体……",
+"key": "dead",
+"path": "rt.zb_cite.dead[2]",
+"i": 52
+},
+{
+"zh": "我们回营地拿落下的东西，正好听见这边在打。",
+"key": "",
+"path": "et.evac.end[1][1]",
+"i": 53
+},
+{
+"zh": "我写的东西没人看得懂，是因为我太聪明。你这个不一样。",
+"key": "perl",
+"path": "N.passerby.perl[0]",
+"i": 54
+},
+{
+"zh": "我可以用一行代码解释整个宇宙。编译要四十分钟。",
+"key": "scala",
+"path": "p.scala[0]",
+"i": 55
+},
+{
+"zh": "我看看。四千台。它说流量可能会突然变大。",
+"key": "",
+"path": "N.boss.kubernetes.after[1][1]",
+"i": 56
+},
+{
+"zh": "我跟那帮活在剧本里的傻白甜不一样，你无法战胜我，我即是游戏机制的一部分。",
+"key": "",
+"path": "l.cpp_before.lines[3][1]",
+"i": 57
+},
+{
+"zh": "房间已经满了。",
+"key": "full",
+"path": "P_.errors.full",
+"i": 58
+},
+{
+"zh": "所有的蟹都笑了。有两只笑的时候抛出了异常，没有人去捕获它们。",
+"key": "",
+"path": "l.ending[10][1]",
+"i": 59
+},
+{
+"zh": "手牌数量",
+"key": "hand",
+"path": "g.rows.hand",
+"i": 60
+},
+{
+"zh": "打穿了。我重写了整片大陆。",
+"key": "",
+"path": "N.ending.lines[1][1]",
+"i": 61
+},
+{
+"zh": "把它的泡沫全部变成暴跌，每层下跌 {pct}%。",
+"key": "text",
+"path": "tt.s_report.text",
+"i": 62
+},
+{
+"zh": "护盾加 10",
+"key": "think",
+"path": "rt.madindie.moves.think[1]",
+"i": 63
+},
+{
+"zh": "挡刀",
+"key": "taunt",
+"path": "Te.taunt",
+"i": 64
+},
+{
+"zh": "接水桶",
+"key": "bucket",
+"path": "D.bucket[0]",
+"i": 65
+},
+{
+"zh": "提示词工程",
+"key": "tabsure",
+"path": "at.tabsure[0]",
+"i": 66
+},
+{
+"zh": "整只蟹被横着压扁。它说这叫没有运行时。",
+"key": "svelte",
+"path": "O.svelte[2]",
+"i": 67
+},
+{
+"zh": "新",
+"key": "",
+"path": "N.hot.list[3][2]",
+"i": 68
+},
+{
+"zh": "日活：0",
+"key": "users",
+"path": "I.users",
+"i": 69
+},
+{
+"zh": "最大生命增加 12 点",
+"key": "bless",
+"path": "ve.bless[1]",
+"i": 70
+},
+{
+"zh": "有什么可以帮忙的？",
+"key": "hello",
+"path": "N.chat.hello[1]",
+"i": 71
+},
+{
+"zh": "梁武锋一拳把它打上天，造成 {dmg} 点伤害。打死了获得 {e} 点能量。",
+"key": "text",
+"path": "tt.ds_upper.text",
+"i": 72
+},
+{
+"zh": "正在编译螃蟹……",
+"key": "boot",
+"path": "c.boot",
+"i": 73
+},
+{
+"zh": "每回合少抽 1 张牌",
+"key": "list",
+"path": "N.bill.fail.list[1]",
+"i": 74
+},
+{
+"zh": "每回合获得 2 点傲慢，每四回合滚挂一次，傲慢清零并获得 2 层弃用。",
+"key": "trait",
+"path": "y.archlinux.trait[1]",
+"i": 75
+},
+{
+"zh": "每次攻击的伤害增加 {n} 点。",
+"key": "pride",
+"path": "E.pride[1]",
+"i": 76
+},
+{
+"zh": "比之前最深的一次多走了 {n} 层。",
+"key": "deeper",
+"path": "oe.over.deeper",
+"i": 77
+},
+{
+"zh": "没有人看过。已经上线了。",
+"key": "",
+"path": "l.encore.lines[7][1]",
+"i": 78
+},
+{
+"zh": "没有我，你的标准库一行都跑不起来。",
+"key": "unsafe",
+"path": "O.unsafe[1]",
+"i": 79
+},
+{
+"zh": "没有这个房间。",
+"key": "room",
+"path": "P_.errors.room",
+"i": 80
+},
+{
+"zh": "泡沫",
+"key": "hype",
+"path": "Te.hype",
+"i": 81
+},
+{
+"zh": "泡沫加 3",
+"key": "keynote",
+"path": "rt.ultraman.moves.keynote[1]",
+"i": 82
+},
+{
+"zh": "淡入淡出",
+"key": "fade",
+"path": "Se.fade",
+"i": 83
+},
+{
+"zh": "烧掉了你抽牌堆里的 2 张牌",
+"key": "rm",
+"path": "Te.tools.rm[1]",
+"i": 84
+},
+{
+"zh": "烧算力",
+"key": "burnv",
+"path": "at.burnv[0]",
+"i": 85
+},
+{
+"zh": "现在没有人愿意为了一个按钮等四十分钟编译。",
+"key": "",
+"path": "l.ruins.lines[4][1]",
+"i": 86
+},
+{
+"zh": "现在，我就让你们见证我的力量。",
+"key": "",
+"path": "Z7.cpp_before.lines[4][1]",
+"i": 87
+},
+{
+"zh": "眯一会儿",
+"key": "name",
+"path": "tt.dk_nap.name",
+"i": 88
+},
+{
+"zh": "祝回到了互联网的那个角落。",
+"key": "",
+"path": "N.ending.lines[0][1]",
+"i": 89
+},
+{
+"zh": "穷，自动降档",
+"key": "poor",
+"path": "P.poor",
+"i": 90
+},
+{
+"zh": "算力",
+"key": "energy",
+"path": "h.energy",
+"i": 91
+},
+{
+"zh": "纯胡话",
+"key": "skip",
+"path": "et.babble.skip[0]",
+"i": 92
+},
+{
+"zh": "绊了一跤",
+"key": "trip",
+"path": "le.trip",
+"i": 93
+},
+{
+"zh": "给你们一人装了个补全插件。按 Tab，能把刚出过的牌白嫖着再打一遍。",
+"key": "",
+"path": "Z7.prologue.lines[10][1]",
+"i": 94
+},
+{
+"zh": "蟹 图 鉴",
+"key": "dexTitle",
+"path": "P.dexTitle",
+"i": 95
+},
+{
+"zh": "补交欠款以后恢复",
+"key": "locked",
+"path": "N.reward.locked[1]",
+"i": 96
+},
+{
+"zh": "补全帮你把自己删掉了。",
+"key": "lines",
+"path": "Ee.lines[1]",
+"i": 97
+},
+{
+"zh": "被偷袭了",
+"key": "ambushed",
+"path": "h.ambushed[0]",
+"i": 98
+},
+{
+"zh": "课程链接在评论区！现在下单，免费试用送到你家门口！",
+"key": "",
+"path": "_e.indie_before.lines[5][1]",
+"i": 99
+},
+{
+"zh": "跑一下",
+"key": "",
+"path": "ae.script.options[0][0]",
+"i": 100
+},
+{
+"zh": "跑路",
+"key": "trait",
+"path": "y.bash.trait[0]",
+"i": 101
+},
+{
+"zh": "还是同一段报错",
+"key": "history",
+"path": "N.chat.history[0]",
+"i": 102
+},
+{
+"zh": "这一轮，你们赢了，但是我要提醒你们，你们最大的敌人，永远是你们自己，Rust 维护不好，一样是屎山。",
+"key": "",
+"path": "Z7.omega_before[1][1]",
+"i": 103
+},
+{
+"zh": "这个回合 useEffect 不会触发。",
+"key": "paused",
+"path": "E.paused[1]",
+"i": 104
+},
+{
+"zh": "这片区域清理完了。",
+"key": "",
+"path": "et.ng.evac.end[0][1]",
+"i": 105
+},
+{
+"zh": "进度每回合加 20%，你每打出一张牌加 4%。到 100% 时造成 36 点伤害。",
+"key": "trait",
+"path": "y.bsod.trait[1]",
+"i": 106
+},
+{
+"zh": "连续加班三个月之后敲下了那条命令。它说那一刻非常安静。",
+"key": "bash",
+"path": "O.bash[2]",
+"i": 107
+},
+{
+"zh": "造成 {dmg} 点伤害。本场每消耗过一张牌，伤害加 {per}。",
+"key": "text",
+"path": "b.drop.text",
+"i": 108
+},
+{
+"zh": "邮件列表",
+"key": "trait",
+"path": "y.linux.trait[0]",
+"i": 109
+},
+{
+"zh": "铜墙铁壁_v7.rs",
+"key": "",
+"path": "N.asks.x_wall[1][2]",
+"i": 110
+},
+{
+"zh": "防御也要，跟上面那个一样就行",
+"key": "x_guard",
+"path": "N.asks.x_guard[0]",
+"i": 111
+},
+{
+"zh": "防御性编程",
+"key": "t_spike",
+"path": "kl.t_spike[0]",
+"i": 112
+},
+{
+"zh": "零成本.rs",
+"key": "name",
+"path": "b.x_free.name",
+"i": 113
+},
+{
+"zh": "非常抱歉，您说得对。您一直都是对的：",
+"key": "sorry",
+"path": "N.chat.sorry[5]",
+"i": 114
+},
+{
+"zh": "靠！他居然自己走了！我只能自己寻找出路了……",
+"key": "",
+"path": "et.dario[5][1]",
+"i": 115
+},
+{
+"zh": "顺带永久清退候选队列中的 2 份夹具。",
+"key": "rm",
+"path": "N.bugs.rm[2]",
+"i": 116
+}
+]

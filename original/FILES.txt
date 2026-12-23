@@ -1,0 +1,2 @@
+assets/crabs/crab_ferris.webp
+assets/ide/hide.svg

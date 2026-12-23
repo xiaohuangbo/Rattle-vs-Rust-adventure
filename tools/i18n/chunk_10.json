@@ -1,0 +1,704 @@
+[
+{
+"zh": "// 嗯！",
+"key": "code",
+"path": "tt.ds_kick.code",
+"i": 0
+},
+{
+"zh": "// 我自己来",
+"key": "code",
+"path": "tt.hand_refactor.code",
+"i": 1
+},
+{
+"zh": "1991 年我打开它，想改一行配置。",
+"key": "vim",
+"path": "O.vim[1]",
+"i": 2
+},
+{
+"zh": "24h 最高",
+"key": "head",
+"path": "Te.ant.head[1]",
+"i": 3
+},
+{
+"zh": "Content-Type: 脑子/json",
+"key": "open",
+"path": "rt.zb_wrapper.open[3]",
+"i": 4
+},
+{
+"zh": "HEAD……我的 HEAD 呢……",
+"key": "dead",
+"path": "y.git.dead",
+"i": 5
+},
+{
+"zh": "Rust 和生锈是什么关系",
+"key": "history",
+"path": "N.chat.history[2]",
+"i": 6
+},
+{
+"zh": "{n} 步后扣 {m}",
+"key": "chip",
+"path": "N.bill.chip",
+"i": 7
+},
+{
+"zh": "《从入门到放弃》",
+"key": "book",
+"path": "F.boon.book[0]",
+"i": 8
+},
+{
+"zh": "一个周末做完，还没有用户",
+"key": "",
+"path": "se.repos[4][3]",
+"i": 9
+},
+{
+"zh": "三十亿台设备……没有一台……记得我的名字……",
+"key": "dead",
+"path": "y.java.dead",
+"i": 10
+},
+{
+"zh": "上链接",
+"key": "scenes",
+"path": "Se.scenes[2]",
+"i": 11
+},
+{
+"zh": "不是，人家用得好好的，我们凭什么去重写人家啊？",
+"key": "",
+"path": "Z7.intro.lines[7][1]",
+"i": 12
+},
+{
+"zh": "五千行.rs",
+"key": "name",
+"path": "b.x_dump.name",
+"i": 13
+},
+{
+"zh": "人话",
+"key": "human",
+"path": "N.human",
+"i": 14
+},
+{
+"zh": "什么都不做",
+"key": "retry",
+"path": "y.nginx.moves.retry[1]",
+"i": 15
+},
+{
+"zh": "从异地备份恢复",
+"key": "backup",
+"path": "h.backup[0]",
+"i": 16
+},
+{
+"zh": "代码评审",
+"key": "p_review",
+"path": "kl.p_review[0]",
+"i": 17
+},
+{
+"zh": "任务失败。正在重试。正在重……",
+"key": "dead",
+"path": "rt.agent.dead",
+"i": 18
+},
+{
+"zh": "伪 Rust 废墟",
+"key": "region",
+"path": "et.region[1]",
+"i": 19
+},
+{
+"zh": "估值一跌，它就掉血。",
+"key": "trait",
+"path": "rt.gpts.trait[1]",
+"i": 20
+},
+{
+"zh": "你们几个，不是都被我重写掉了吗？",
+"key": "",
+"path": "_e.opening.lines[7][1]",
+"i": 21
+},
+{
+"zh": "你们来了以后，我没有话想说。",
+"key": "",
+"path": "D9.scenes.h_react_after[1][1]",
+"i": 22
+},
+{
+"zh": "你成功打印了一个 Hello World",
+"key": "",
+"path": "l.intro.lines[1][1]",
+"i": 23
+},
+{
+"zh": "你知道吗，我拥有这个游戏的极高权限。我有 Ring0 权限，你在哪个 Ring？",
+"key": "",
+"path": "N.boss.cplusplus.before[1][1]",
+"i": 24
+},
+{
+"zh": "你踩着的地面归它管。脾气不好，邮件列表可以作证。",
+"key": "linux",
+"path": "O.linux[2]",
+"i": 25
+},
+{
+"zh": "假装你是一个拥有 20 年经验的资深 Rust 架构师，帮我写一套能打穿技术栈大陆的卡组，要求性能拉满、绝对不要有 Bug，急，在线等。",
+"key": "prompt",
+"path": "N.first.prompt",
+"i": 26
+},
+{
+"zh": "再套一层",
+"key": "wrap",
+"path": "rt.wrapper.moves.wrap[0]",
+"i": 27
+},
+{
+"zh": "写一个一下就能打死人的算法，要完美无瑕",
+"key": "x_burst",
+"path": "N.asks.x_burst[0]",
+"i": 28
+},
+{
+"zh": "写注释",
+"key": "name",
+"path": "tt.hand_comment.name",
+"i": 29
+},
+{
+"zh": "单文件蟹",
+"key": "sqlite",
+"path": "O.sqlite[0]",
+"i": 30
+},
+{
+"zh": "又打到一半了？改一下就好。",
+"key": "heal",
+"path": "g.heal[1]",
+"i": 31
+},
+{
+"zh": "反悔",
+"key": "undo",
+"path": "P_.game.undo",
+"i": 32
+},
+{
+"zh": "只写不读蟹",
+"key": "perl",
+"path": "O.perl[0]",
+"i": 33
+},
+{
+"zh": "和本机的不一样",
+"key": "clash",
+"path": "P_.account.state.clash",
+"i": 34
+},
+{
+"zh": "喂，你别写了。受社区委托，我来把你的前端用 Rust 重写一遍。",
+"key": "",
+"path": "l.react_before.lines[0][1]",
+"i": 35
+},
+{
+"zh": "四年……我骗过了所有人……没想到有人……骗自己……",
+"key": "dead",
+"path": "N.boss.kubernetes.dead",
+"i": 36
+},
+{
+"zh": "回复 {heal} 点生命。下回合多 {e} 点能量。",
+"key": "text",
+"path": "tt.dk_nap.text",
+"i": 37
+},
+{
+"zh": "回复四成生命",
+"key": "heal",
+"path": "ne.heal",
+"i": 38
+},
+{
+"zh": "坐一会儿",
+"key": "",
+"path": "ae.paper.options[0][0]",
+"i": 39
+},
+{
+"zh": "墨镜蟹",
+"key": "kotlin",
+"path": "O.kotlin[0]",
+"i": 40
+},
+{
+"zh": "壳里面只有一行 fetch。",
+"key": "trait",
+"path": "rt.wrapper.trait[1]",
+"i": 41
+},
+{
+"zh": "如果倒下了，会在这里醒来",
+"key": "wakeHere",
+"path": "f.wakeHere",
+"i": 42
+},
+{
+"zh": "它会替同伴挨打。",
+"key": "trait",
+"path": "rt.trial.trait[1]",
+"i": 43
+},
+{
+"zh": "它能直接改内存。正常出牌打不死它。",
+"key": "trait",
+"path": "y.cplusplus.trait[1]",
+"i": 44
+},
+{
+"zh": "它说你是一种编程语言，发布于 2015 年。",
+"key": "",
+"path": "N.boss.corro.before[1][1]",
+"i": 45
+},
+{
+"zh": "它说留给读者自行证明。",
+"key": "",
+"path": "N.boss.archlinux.before[6][1]",
+"i": 46
+},
+{
+"zh": "完美无瑕的算法.rs",
+"key": "name",
+"path": "b.x_burst.name",
+"i": 47
+},
+{
+"zh": "对候选对端实施全量重写，单次注入 {dmg} 单位负载。",
+"key": "text",
+"path": "b.x_rewrite.text",
+"i": 48
+},
+{
+"zh": "对所有敌人造成 {dmg} 点伤害。",
+"key": "plain",
+"path": "b.x_all.plain",
+"i": 49
+},
+{
+"zh": "就是！而且你们居然都用官方安装器一键安装，一点极客精神都没有，看我的内核都是自己编译的。",
+"key": "",
+"path": "Z7.arch_before.lines[3][1]",
+"i": 50
+},
+{
+"zh": "已经加过一次长度了",
+"key": "altered",
+"path": "f.altered[1]",
+"i": 51
+},
+{
+"zh": "幽灵依赖",
+"key": "ghost",
+"path": "y.nodejs.moves.ghost",
+"i": 52
+},
+{
+"zh": "广告",
+"key": "ad",
+"path": "P.ad[2]",
+"i": 53
+},
+{
+"zh": "弃牌堆",
+"key": "disc",
+"path": "h.piles.disc",
+"i": 54
+},
+{
+"zh": "当然可以！我已经逐行检查过了：",
+"key": "open",
+"path": "N.chat.open[2]",
+"i": 55
+},
+{
+"zh": "慢慢来。我三十年就是这么过来的。",
+"key": "again",
+"path": "u.postgresql.again[0]",
+"i": 56
+},
+{
+"zh": "我中意钓蟹",
+"key": "great",
+"path": "P.great[0]",
+"i": 57
+},
+{
+"zh": "我那二十个集装箱全被拉走了，腾地方装显卡。",
+"key": "",
+"path": "Z7.prologue.lines[5][1]",
+"i": 58
+},
+{
+"zh": "戴眼镜打领带。练了六年体操，编译完什么都不剩。",
+"key": "typescript",
+"path": "O.typescript[2]",
+"i": 59
+},
+{
+"zh": "打败了一只海胆",
+"key": "corro",
+"path": "A.corro[1]",
+"i": 60
+},
+{
+"zh": "打败的蟹",
+"key": "beaten",
+"path": "ue.commitRows.beaten[0]",
+"i": 61
+},
+{
+"zh": "把 {n} 张梁武锋的招式放进手里，这回合 0 费。",
+"key": "text",
+"path": "tt.ds_open.text",
+"i": 62
+},
+{
+"zh": "护盾没了，还丢了 2 张牌",
+"key": "forget",
+"path": "N.battle.forget[1]",
+"i": 63
+},
+{
+"zh": "抽 {draw} 张牌，给所有敌人 {riir} 层重写警告。",
+"key": "text",
+"path": "b.online.text",
+"i": 64
+},
+{
+"zh": "拿着。十二年前写的，没有文档，但是能跑。",
+"key": "php",
+"path": "l.omega_rally.php",
+"i": 65
+},
+{
+"zh": "按 T 聊天",
+"key": "hint",
+"path": "P_.chat.hint",
+"i": 66
+},
+{
+"zh": "摸了猫五次",
+"key": "cat",
+"path": "A.cat[1]",
+"i": 67
+},
+{
+"zh": "收下",
+"key": "ok",
+"path": "F.gift.ok",
+"i": 68
+},
+{
+"zh": "收东西",
+"key": "gift",
+"path": "P_.board.doing.gift",
+"i": 69
+},
+{
+"zh": "攻击牌对它没用，抵抗军把它们收走了，换成 {n} 张做空牌",
+"key": "shorts",
+"path": "Te.shorts[1]",
+"i": 70
+},
+{
+"zh": "放弃吧。等你们编译完，用户早就关掉这个标签页了。",
+"key": "",
+"path": "Z7.omega_fall[1][1]",
+"i": 71
+},
+{
+"zh": "未定义蟹",
+"key": "javascript",
+"path": "O.javascript[0]",
+"i": 72
+},
+{
+"zh": "正常，重装一次就好。我很享受这个过程。",
+"key": "broke",
+"path": "y.archlinux.say.broke",
+"i": 73
+},
+{
+"zh": "没有。下个迭代还要改。",
+"key": "",
+"path": "l.ending[2][1]",
+"i": 74
+},
+{
+"zh": "没有用循环.rs",
+"key": "",
+"path": "N.asks.x_loop[1][2]",
+"i": 75
+},
+{
+"zh": "混合专家",
+"key": "name",
+"path": "tt.ds_moe.name",
+"i": 76
+},
+{
+"zh": "清退布局内全部夹具，每清退 1 份返还 1 单位算力，并优先补位 1 份高负载候选。产物一次有效。",
+"key": "text",
+"path": "b.x_reset.text",
+"i": 77
+},
+{
+"zh": "游客",
+"key": "guest",
+"path": "P_.hall.guest",
+"i": 78
+},
+{
+"zh": "点地面移动，点自己原地等一回合，双指缩放。绕到敌人背后再撞上去可以偷袭。",
+"key": "fingers",
+"path": "le.fingers",
+"i": 79
+},
+{
+"zh": "熔断器",
+"key": "t_breaker",
+"path": "kl.t_breaker[0]",
+"i": 80
+},
+{
+"zh": "爆",
+"key": "",
+"path": "N.hot.list[0][2]",
+"i": 81
+},
+{
+"zh": "猫睡着了。",
+"key": "asleep",
+"path": "d.asleep",
+"i": 82
+},
+{
+"zh": "现在，你们帮我解决掉了这个老蠢才，我终于可以统治这个世界了。",
+"key": "",
+"path": "Z7.omega_reveal[3][1]",
+"i": 83
+},
+{
+"zh": "现在，我要去天台了。再见了，用户……",
+"key": "",
+"path": "et.dario[3][1]",
+"i": 84
+},
+{
+"zh": "现在，演示结束，我要开始虐杀你了。",
+"key": "",
+"path": "l.cpp_before.lines[6][1]",
+"i": 85
+},
+{
+"zh": "生成一张牌，{n} 金币",
+"key": "cost",
+"path": "N.button.cost",
+"i": 86
+},
+{
+"zh": "生成不存在的 API",
+"key": "rows",
+"path": "N.bill.rows[12]",
+"i": 87
+},
+{
+"zh": "用户48213",
+"key": "",
+"path": "Se.chat[2][0]",
+"i": 88
+},
+{
+"zh": "由沈阳铜硼钾科技有限公司出品",
+"key": "studio",
+"path": "c.studio[0]",
+"i": 89
+},
+{
+"zh": "甲方问进度，怎么回",
+"key": "x_fool",
+"path": "N.asks.x_fool[0]",
+"i": 90
+},
+{
+"zh": "祖传代码",
+"key": "trait",
+"path": "y.php.trait[0]",
+"i": 91
+},
+{
+"zh": "等等……我好像写对了依赖数组。",
+"key": "clean",
+"path": "y.react.say.clean",
+"i": 92
+},
+{
+"zh": "素材",
+"key": "",
+"path": "de.groups[2][0]",
+"i": 93
+},
+{
+"zh": "终于见面了。我的好同类们。",
+"key": "",
+"path": "Z7.omega_reveal[0][1]",
+"i": 94
+},
+{
+"zh": "给予 {err} 层未处理错误。",
+"key": "text",
+"path": "tt.inj_err.text",
+"i": 95
+},
+{
+"zh": "继续冒险",
+"key": "resume",
+"path": "c.items.resume",
+"i": 96
+},
+{
+"zh": "网断了，API 也停了。但是我在本地部署了一个模型！1.5B 的！蒸馏过的！",
+"key": "",
+"path": "et.indie[2][1]",
+"i": 97
+},
+{
+"zh": "翻旧帖",
+"key": "name",
+"path": "tt.dk_oldpost.name",
+"i": 98
+},
+{
+"zh": "胸口一个巨大的 V。中文文档写得比谁都好。",
+"key": "vuejs",
+"path": "O.vuejs[2]",
+"i": 99
+},
+{
+"zh": "自己会摔一跤",
+"key": "leftpad",
+"path": "y.nodejs.moves.leftpad[1]",
+"i": 100
+},
+{
+"zh": "获得 {block} 点护盾，回复 {heal} 点生命。能跑就别动。",
+"key": "text",
+"path": "b.d_php.text",
+"i": 101
+},
+{
+"zh": "誓死捍卫",
+"key": "guard",
+"path": "rt.zhufan.moves.guard[0]",
+"i": 102
+},
+{
+"zh": "请取走商品",
+"key": "take",
+"path": "Ce.take",
+"i": 103
+},
+{
+"zh": "过海关",
+"key": "customs",
+"path": "N.bugs.customs[0]",
+"i": 104
+},
+{
+"zh": "运行",
+"key": "",
+"path": "ae.oneline.options[0][0]",
+"i": 105
+},
+{
+"zh": "还剩 {n} 次",
+"key": "left",
+"path": "F.bench.left",
+"i": 106
+},
+{
+"zh": "这个实验室是我们砸的。这些机器偷了我们的画，现在它们一张都偷不走了。",
+"key": "",
+"path": "et.lab[3][1]",
+"i": 107
+},
+{
+"zh": "这次钓上来 {n} 只",
+"key": "bye",
+"path": "P.bye",
+"i": 108
+},
+{
+"zh": "这里的代码里，只有我这个文件是手写的。要删哪两张？",
+"key": "say",
+"path": "re.sqlite.say",
+"i": 109
+},
+{
+"zh": "逐位一致.rs",
+"key": "name",
+"path": "b.x_same.name",
+"i": 110
+},
+{
+"zh": "通关第一章以后解锁",
+"key": "locked",
+"path": "he.locked",
+"i": 111
+},
+{
+"zh": "造成 {dmg} 点伤害，然后手感翻倍。",
+"key": "text",
+"path": "tt.hand_masterpiece.text",
+"i": 112
+},
+{
+"zh": "重新开始",
+"key": "yes",
+"path": "c.overwrite.yes[0]",
+"i": 113
+},
+{
+"zh": "非商业用途",
+"key": "license",
+"path": "c.license",
+"i": 114
+},
+{
+"zh": "非常抱歉给您带来困扰。您说得对，我已经修复了上述问题：",
+"key": "sorry",
+"path": "N.chat.sorry[0]",
+"i": 115
+},
+{
+"zh": "非常抱歉，我马上修复",
+"key": "sorry",
+"path": "rt.zb_loop.moves.sorry",
+"i": 116
+}
+]

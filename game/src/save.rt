@@ -1,0 +1,168 @@
+//! 存档：把一局的形式写成固定长度的字节，再读回来。
+
+use crate::i18n::{Lang, lang_code, lang_from_code};
+use crate::settings::{Difficulty, Settings};
+
+ghost { from native.List use get_elem? };
+
+/// 存档的字节数。
+pub const SAVE_LEN: usize = 32;
+
+/// 存档版本。
+pub const SAVE_VERSION: u8 = 1;
+
+/// 一局的形式。卡牌最多 16 张，0 表示空位。
+#[derive(Drop, Copy, Clone)]
+pub struct Save {
+    pub version: u8,
+    pub lang: u8,
+    pub streamer: u8,
+    pub difficulty: u8,
+    pub volume: u8,
+    pub fullscreen: u8,
+    pub chapter: u8,
+    pub hp: u8,
+    pub max_hp: u8,
+    pub coins: u16,
+    pub cards: [u8; 16],
+}
+
+impl Save {
+    /// 一份全新的存档。
+    #[total]
+    pub fn new() -> Save
+        ensures { result.version ≡ types.save-SAVE_VERSION }
+        ensures { result.lang ≡ 0 }
+        ensures { result.streamer ≡ 0 }
+        ensures { result.chapter ≡ 1 }
+        ensures { result.hp ≡ 80 }
+        ensures { result.max_hp ≡ 80 }
+        ensures { result.coins ≡ 0 }
+    {
+        Save {
+            version: SAVE_VERSION,
+            lang: 0,
+            streamer: 0,
+            difficulty: 1,
+            volume: 80,
+            fullscreen: 0,
+            chapter: 1,
+            hp: 80,
+            max_hp: 80,
+            coins: 0,
+            cards: [0; 16],
+        }
+    }
+
+    /// 把设置写进存档。
+    #[total]
+    pub fn load_settings(&mut self, settings: &Settings)
+        ensures { self.new.lang ≡ specs.lang-code settings.now.lang }
+        ensures { self.new.streamer ≡ cond settings.now.streamer 1 0 }
+        ensures { self.new.volume ≡ settings.now.volume }
+        ensures { self.new.fullscreen ≡ cond settings.now.fullscreen 1 0 }
+    {
+        self.lang = lang_code(settings.lang);
+        self.streamer = if settings.streamer { 1 } else { 0 };
+        self.difficulty = match settings.difficulty {
+            Difficulty::Dev => 0,
+            Difficulty::Prod => 1,
+        };
+        self.volume = settings.volume;
+        self.fullscreen = if settings.fullscreen { 1 } else { 0 };
+    }
+
+    /// 从存档读出设置。
+    #[total]
+    pub fn settings(&self) -> Settings
+        ensures { result.lang ≡ specs.lang-from-code self.now.lang }
+        ensures { result.volume ≡ self.now.volume }
+    {
+        Settings {
+            lang: lang_from_code(self.lang),
+            streamer: self.streamer != 0,
+            difficulty: if self.difficulty == 0 { Difficulty::Dev } else { Difficulty::Prod },
+            volume: self.volume,
+            fullscreen: self.fullscreen != 0,
+        }
+    }
+}
+
+/// 把存档写成 32 个字节。
+#[total]
+pub fn encode(save: &Save) -> [u8; SAVE_LEN]
+    ensures { get_elem? result 0 ≡ Some save.now.version }
+    ensures { get_elem? result 1 ≡ Some save.now.lang }
+    ensures { get_elem? result 2 ≡ Some save.now.streamer }
+    ensures { get_elem? result 6 ≡ Some save.now.chapter }
+    ensures { get_elem? result 7 ≡ Some save.now.hp }
+{
+    let mut out = [0; SAVE_LEN];
+    out[0] = save.version;
+    out[1] = save.lang;
+    out[2] = save.streamer;
+    out[3] = save.difficulty;
+    out[4] = save.volume;
+    out[5] = save.fullscreen;
+    out[6] = save.chapter;
+    out[7] = save.hp;
+    out[8] = save.max_hp;
+    out[9] = (save.coins / 256) as u8;
+    out[10] = (save.coins % 256) as u8;
+    out[11] = save.cards[0];
+    out[12] = save.cards[1];
+    out[13] = save.cards[2];
+    out[14] = save.cards[3];
+    out[15] = save.cards[4];
+    out[16] = save.cards[5];
+    out[17] = save.cards[6];
+    out[18] = save.cards[7];
+    out[19] = save.cards[8];
+    out[20] = save.cards[9];
+    out[21] = save.cards[10];
+    out[22] = save.cards[11];
+    out[23] = save.cards[12];
+    out[24] = save.cards[13];
+    out[25] = save.cards[14];
+    out[26] = save.cards[15];
+    out
+}
+
+/// 把 32 个字节读回存档。
+#[total]
+pub fn decode(bytes: &[u8; SAVE_LEN]) -> Save
+    ensures { get_elem? bytes.now 0 ≡ Some result.version }
+    ensures { get_elem? bytes.now 1 ≡ Some result.lang }
+    ensures { get_elem? bytes.now 6 ≡ Some result.chapter }
+{
+    let mut cards = [0; 16];
+    cards[0] = bytes[11];
+    cards[1] = bytes[12];
+    cards[2] = bytes[13];
+    cards[3] = bytes[14];
+    cards[4] = bytes[15];
+    cards[5] = bytes[16];
+    cards[6] = bytes[17];
+    cards[7] = bytes[18];
+    cards[8] = bytes[19];
+    cards[9] = bytes[20];
+    cards[10] = bytes[21];
+    cards[11] = bytes[22];
+    cards[12] = bytes[23];
+    cards[13] = bytes[24];
+    cards[14] = bytes[25];
+    cards[15] = bytes[26];
+    Save {
+        version: bytes[0],
+        lang: bytes[1],
+        streamer: bytes[2],
+        difficulty: bytes[3],
+        volume: bytes[4],
+        fullscreen: bytes[5],
+        chapter: bytes[6],
+        hp: bytes[7],
+        max_hp: bytes[8],
+        coins: (bytes[9] as u16) * 256 + (bytes[10] as u16),
+        cards,
+    }
+}

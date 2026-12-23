@@ -1,0 +1,172 @@
+//! 联网与登录：线路上的消息、登录会话、封包。
+
+ghost { from native.List use get_elem? };
+
+/// 线路上的消息。编号就是线上传的那个字节。
+#[derive(Drop, Copy, Clone)]
+pub enum Msg {
+    Hello,
+    Login,
+    LoginOk,
+    LoginErr,
+    Ping,
+    Pong,
+    State,
+    Move,
+    Bye,
+}
+
+impl Msg {
+    /// 消息在线路上的编号。
+    #[total]
+    pub fn code(&self) -> u8
+        ensures { result ≡ specs.msg-code self.now }
+        ensures { result < 9 }
+    {
+        match self {
+            Msg::Hello => 0,
+            Msg::Login => 1,
+            Msg::LoginOk => 2,
+            Msg::LoginErr => 3,
+            Msg::Ping => 4,
+            Msg::Pong => 5,
+            Msg::State => 6,
+            Msg::Move => 7,
+            Msg::Bye => 8,
+        }
+    }
+
+    /// 把编号还原成消息。
+    #[total]
+    pub fn from_code(code: u8) -> Option<Msg>
+        ensures { result ≡ specs.msg-of-code code }
+    {
+        if code == 0 {
+            Some(Msg::Hello)
+        } else if code == 1 {
+            Some(Msg::Login)
+        } else if code == 2 {
+            Some(Msg::LoginOk)
+        } else if code == 3 {
+            Some(Msg::LoginErr)
+        } else if code == 4 {
+            Some(Msg::Ping)
+        } else if code == 5 {
+            Some(Msg::Pong)
+        } else if code == 6 {
+            Some(Msg::State)
+        } else if code == 7 {
+            Some(Msg::Move)
+        } else if code == 8 {
+            Some(Msg::Bye)
+        } else {
+            None
+        }
+    }
+}
+
+/// 登录会话：还没登录、正在登录、已经登录。
+#[derive(Drop, Copy, Clone)]
+pub enum Session {
+    Offline,
+    LoggingIn,
+    Online,
+}
+
+impl Session {
+    /// 登录请求发出去以后的状态。
+    #[total]
+    pub fn request_login(&self) -> Session
+        ensures { result ≡ types.LoggingIn }
+    {
+        Session::LoggingIn
+    }
+
+    /// 服务器答应了。
+    #[total]
+    pub fn approve(&self) -> Session
+        ensures { result ≡ types.Online }
+    {
+        Session::Online
+    }
+
+    /// 服务器拒绝了，或者掉线了。
+    #[total]
+    pub fn drop_session(&self) -> Session
+        ensures { result ≡ types.Offline }
+    {
+        Session::Offline
+    }
+
+    /// 在线吗？
+    #[total]
+    pub fn is_online(&self) -> bool
+        ensures { result ≡ eqb (specs.session-code self.now) 2 }
+    {
+        matches!(self, Session::Online)
+    }
+}
+
+/// 一帧的长度：1 位消息编号，1 位参数个数，6 位参数。
+pub const FRAME_LEN: usize = 8;
+
+/// 线上的一帧。
+#[derive(Drop, Copy, Clone)]
+pub struct Frame {
+    pub msg: u8,
+    pub argc: u8,
+    pub args: [u8; 6],
+}
+
+impl Frame {
+    /// 一条不带参数的消息。
+    #[total]
+    pub fn new(msg: Msg) -> Frame
+        ensures { result.msg ≡ specs.msg-code msg }
+        ensures { result.argc ≡ 0 }
+    {
+        Frame { msg: msg.code(), argc: 0, args: [0; 6] }
+    }
+
+    /// 把一帧写成 8 个字节。
+    #[total]
+    pub fn encode(&self) -> [u8; FRAME_LEN]
+        ensures { get_elem? result 0 ≡ Some self.now.msg }
+        ensures { get_elem? result 1 ≡ Some self.now.argc }
+    {
+        let mut out = [0; FRAME_LEN];
+        out[0] = self.msg;
+        out[1] = self.argc;
+        out[2] = self.args[0];
+        out[3] = self.args[1];
+        out[4] = self.args[2];
+        out[5] = self.args[3];
+        out[6] = self.args[4];
+        out[7] = self.args[5];
+        out
+    }
+
+    /// 把 8 个字节读成一帧。
+    #[total]
+    pub fn decode(bytes: &[u8; FRAME_LEN]) -> Frame
+        ensures { get_elem? bytes.now 0 ≡ Some result.msg }
+        ensures { get_elem? bytes.now 1 ≡ Some result.argc }
+    {
+        let mut args = [0; 6];
+        args[0] = bytes[2];
+        args[1] = bytes[3];
+        args[2] = bytes[4];
+        args[3] = bytes[5];
+        args[4] = bytes[6];
+        args[5] = bytes[7];
+        Frame { msg: bytes[0], argc: bytes[1], args }
+    }
+}
+
+/// 消息编号来回一趟还是它自己。
+#[total]
+pub fn codec_roundtrip(msg: Msg) -> Option<Msg>
+    ensures { result ≡ Some msg }
+{
+    Msg::from_code(msg.code())
+}

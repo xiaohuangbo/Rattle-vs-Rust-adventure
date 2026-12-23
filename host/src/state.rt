@@ -1,0 +1,1463 @@
+//! 游戏状态机：剧情、战斗、图鉴、成就、设置、存档、联网登录。
+
+#![dialect(Rust)]
+
+use crate::content;
+use crate::http::{self, Response};
+use crate::json;
+use game::battle::Battle;
+use game::codex::Codex;
+use game::i18n::{lang_code, lang_from_code, pick, Lang};
+use game::rng::Rng;
+use game::save::{decode, encode, Save};
+use game::settings::{Difficulty, Settings};
+use game::streamer;
+use std::fs;
+use std::time::{SystemTime, UNIX_EPOCH};
+
+/// 现在在哪一屏。
+#[derive(PartialEq, Clone, Copy)]
+pub enum Screen {
+    Title,
+    Mode,
+    Story,
+    Battle,
+    Reward,
+    Codex,
+    Achievements,
+    Settings,
+    Online,
+    GameOver,
+    Victory,
+}
+
+impl Screen {
+    fn name(&self) -> &'static str {
+        match self {
+            Screen::Title => "title",
+            Screen::Mode => "mode",
+            Screen::Story => "story",
+            Screen::Battle => "battle",
+            Screen::Reward => "reward",
+            Screen::Codex => "codex",
+            Screen::Achievements => "achievements",
+            Screen::Settings => "settings",
+            Screen::Online => "online",
+            Screen::GameOver => "gameover",
+            Screen::Victory => "victory",
+        }
+    }
+}
+
+/// 一场正在进行的战斗。
+pub struct Fight {
+    pub battle: Battle,
+    pub enemy: String,
+    pub hand: Vec<usize>,
+    pub draw: Vec<usize>,
+    pub discard: Vec<usize>,
+    pub turn: usize,
+    pub blocked: u16,
+    pub dealt: u16,
+}
+
+/// 登录与联机。
+pub struct Account {
+    pub online: bool,
+    pub name: String,
+    pub token: u64,
+    pub error: String,
+    pub room: String,
+    pub peer: String,
+}
+
+/// 一整局。
+pub struct Game {
+    pub screen: Screen,
+    pub settings: Settings,
+    pub codex: Codex,
+    pub rng: Rng,
+    pub chapter: u8,
+    pub hp: u8,
+    pub max_hp: u8,
+    pub coins: u16,
+    pub scene: String,
+    pub line: usize,
+    pub battle: Option<Fight>,
+    pub reward: Vec<usize>,
+    pub account: Account,
+    pub wins: u32,
+    pub seen_lang: [bool; 3],
+    pub log: Vec<String>,
+    pub save_path: String,
+    pub saved_note: String,
+    pub unlocked: [bool; 12],
+    /// 云端存档：原版前端用 GET/POST /api/save 读写，这里在本地落一份。
+    pub cloud: String,
+    pub cloud_rev: u64,
+    pub cloud_at: u64,
+    /// 设备码登录：等系统浏览器回来领的那个一次性密钥。
+    pub pending_key: String,
+    pub pending_provider: String,
+}
+
+impl Game {
+    pub fn new(save_path: String) -> Game {
+        let mut game = Game {
+            screen: Screen::Title,
+            settings: Settings::new(),
+            codex: Codex::new(),
+            rng: Rng::new(0x5EED_1234_ABCD_0001),
+            chapter: 1,
+            hp: 80,
+            max_hp: 80,
+            coins: 0,
+            scene: String::from("intro"),
+            line: 0,
+            battle: None,
+            reward: Vec::new(),
+            account: Account {
+                online: false,
+                name: String::new(),
+                token: 0,
+                error: String::new(),
+                room: String::new(),
+                peer: String::new(),
+            },
+            wins: 0,
+            seen_lang: [false, false, false],
+            log: Vec::new(),
+            save_path,
+            saved_note: String::new(),
+            unlocked: [false; 12],
+            cloud: String::new(),
+            cloud_rev: 0,
+            cloud_at: 0,
+            pending_key: String::new(),
+            pending_provider: String::new(),
+        };
+        game.load_from_disk();
+        game
+    }
+
+    fn note(&mut self, text: &str) {
+        self.log.push(String::from(text));
+        if self.log.len() > 40 {
+            self.log.remove(0);
+        }
+    }
+
+    /// 当前语言。
+    fn lang(&self) -> Lang {
+        self.settings.lang
+    }
+
+    /// 取一条文案。
+    fn t(&self, key: &str) -> String {
+        let e = content::string(key);
+        String::from(pick(e, self.lang()))
+    }
+
+    fn mark_lang(&mut self) {
+        let i = self.settings.lang as usize;
+        if i < 3 {
+            self.seen_lang[i] = true;
+        }
+    }
+
+    fn unlock(&mut self, id: &str) {
+        let mut i = 0;
+        while i < content::AWARDS.len() {
+            if content::AWARDS[i].id == id {
+                self.unlocked[i] = true;
+            }
+            i += 1;
+        }
+    }
+
+    // ------------------------------------------------------------ 流程
+
+    fn new_game(&mut self, mode: &str) {
+        self.settings.difficulty = if mode == "dev" { Difficulty::Dev } else { Difficulty::Prod };
+        self.chapter = 1;
+        self.max_hp = 80;
+        self.hp = 80;
+        self.coins = 0;
+        self.codex = Codex::new();
+        self.rng = Rng::new(0x5EED_1234_ABCD_0001);
+        self.scene = String::from("intro");
+        self.line = 0;
+        self.battle = None;
+        self.reward.clear();
+        self.wins = 0;
+        self.unlocked = [false; 12];
+        self.screen = Screen::Story;
+        self.mark_lang();
+        self.note("新的冒险开始了。");
+    }
+
+    fn advance(&mut self) {
+        if self.screen != Screen::Story {
+            return;
+        }
+        let id = self.scene.clone();
+        let scene = match content::scene(&id) {
+            Some(s) => s,
+            None => {
+                self.screen = Screen::Victory;
+                return;
+            }
+        };
+        self.line += 1;
+        if self.line < scene.lines.len() {
+            return;
+        }
+        if !scene.enemy.is_empty() {
+            let enemy = String::from(scene.enemy);
+            self.start_battle(&enemy);
+            return;
+        }
+        if !scene.next.is_empty() {
+            self.scene = String::from(scene.next);
+            self.line = 0;
+            return;
+        }
+        self.wins += 1;
+        self.unlock("clear");
+        self.screen = Screen::Victory;
+        self.note("通关了。");
+    }
+
+    fn start_battle(&mut self, enemy_id: &str) {
+        let enemy = match content::enemy(enemy_id) {
+            Some(e) => e,
+            None => {
+                self.screen = Screen::Story;
+                return;
+            }
+        };
+        let battle = Battle::new(self.hp, enemy.hp);
+        let mut draw = Vec::new();
+        let mut i = 0;
+        while i < content::CARDS.len() {
+            draw.push(i);
+            i += 1;
+        }
+        self.battle = Some(Fight {
+            battle,
+            enemy: String::from(enemy_id),
+            hand: Vec::new(),
+            draw,
+            discard: Vec::new(),
+            turn: 0,
+            blocked: 0,
+            dealt: 0,
+        });
+        self.screen = Screen::Battle;
+        let mut ci = 0;
+        while ci < content::CRABS.len() {
+            if content::CRABS[ci].id == enemy_id {
+                self.codex.see(ci as u8);
+            }
+            ci += 1;
+        }
+        self.note(&self.t("battleStart").clone());
+        self.begin_turn();
+    }
+
+    fn begin_turn(&mut self) {
+        let mut fight = match &mut self.battle {
+            Some(f) => f,
+            None => return,
+        };
+        fight.turn += 1;
+        fight.battle.energy = fight.battle.max_energy;
+        while fight.hand.len() < 5 {
+            if fight.draw.is_empty() {
+                if fight.discard.is_empty() {
+                    break;
+                }
+                let mut recycled = Vec::new();
+                while let Some(c) = fight.discard.pop() {
+                    recycled.push(c);
+                }
+                fight.draw = recycled;
+                shuffle(&mut fight.draw, &mut self.rng);
+            }
+            match fight.draw.pop() {
+                Some(c) => fight.hand.push(c),
+                None => break,
+            }
+        }
+    }
+
+    fn play(&mut self, index: usize) {
+        let mut fight = match &mut self.battle {
+            Some(f) => f,
+            None => return,
+        };
+        if index >= fight.hand.len() {
+            return;
+        }
+        let card_index = fight.hand[index];
+        let card = &content::CARDS[card_index];
+        if !fight.battle.can_play(card.cost) {
+            return;
+        }
+        let cost = card.cost;
+        let damage = card.damage;
+        let block = card.block;
+        let heal = card.heal;
+        let draw = card.draw;
+        if damage > 0 {
+            if fight.battle.try_strike(cost, damage) {
+                fight.dealt = fight.dealt + damage as u16;
+            }
+        } else if block > 0 {
+            if fight.battle.try_defend(cost, block) {
+                fight.blocked = fight.blocked + block as u16;
+            }
+        } else {
+            let _ = fight.battle.try_defend(cost, 0);
+        }
+        if heal > 0 {
+            let hp = fight.battle.player.hp as u16 + heal as u16;
+            let max = fight.battle.player.max_hp as u16;
+            fight.battle.player.hp = (if hp > max { max } else { hp }) as u8;
+        }
+        if block > 0 && damage > 0 {
+            if fight.battle.try_defend(0, block) {
+                fight.blocked = fight.blocked + block as u16;
+            }
+        }
+        fight.hand.remove(index);
+        fight.discard.push(card_index);
+        if draw > 0 && !fight.draw.is_empty() {
+            match fight.draw.pop() {
+                Some(c) => fight.hand.push(c),
+                None => {}
+            }
+        }
+        if fight.battle.won {
+            self.finish_battle(true);
+        }
+    }
+
+    fn end_turn(&mut self) {
+        let (enemy_id, turn, raw_damage) = match &self.battle {
+            Some(f) => {
+                let enemy = match content::enemy(&f.enemy) {
+                    Some(e) => e,
+                    None => return,
+                };
+                let mv = enemy.moves[f.turn % enemy.moves.len()];
+                (f.enemy.clone(), f.turn, mv.0)
+            }
+            None => return,
+        };
+        let _ = enemy_id;
+        let mut damage = raw_damage;
+        if self.settings.is_dev() {
+            damage = self.settings.enemy_damage(raw_damage);
+        }
+        let mut lost = false;
+        let mut dead = false;
+        {
+            let fight = match &mut self.battle {
+                Some(f) => f,
+                None => return,
+            };
+            let before_block = fight.battle.player.block as u16;
+            fight.battle.end_turn(damage);
+            if before_block > 0 {
+                fight.blocked = fight.blocked + before_block;
+            }
+            while let Some(c) = fight.hand.pop() {
+                fight.discard.push(c);
+            }
+            lost = fight.battle.lost;
+            dead = fight.battle.enemy.hp == 0;
+            let _ = turn;
+        }
+        if lost {
+            self.finish_battle(false);
+            return;
+        }
+        if dead {
+            self.finish_battle(true);
+            return;
+        }
+        self.begin_turn();
+    }
+
+    fn finish_battle(&mut self, won: bool) {
+        let (hp, enemy_id, dealt, blocked) = match &self.battle {
+            Some(f) => (f.battle.player.hp, f.enemy.clone(), f.dealt, f.blocked),
+            None => return,
+        };
+        self.hp = hp;
+        if !won {
+            self.screen = Screen::GameOver;
+            self.note("被打回原型了。");
+            self.battle = None;
+            return;
+        }
+        if enemy_id == "react" {
+            self.unlock("rewriteFront");
+        }
+        if enemy_id == "php" {
+            self.unlock("rewriteBack");
+        }
+        if enemy_id == "cplusplus" {
+            self.unlock("clear");
+        }
+        if dealt >= 9 {
+            self.unlock("zeroCost");
+        }
+        if blocked >= 20 {
+            self.unlock("borrowChecker");
+        }
+        self.coins = self.coins + 12;
+        let mut pool = Vec::new();
+        let mut i = 0;
+        while i < content::CARDS.len() {
+            pool.push(i);
+            i += 1;
+        }
+        shuffle(&mut pool, &mut self.rng);
+        self.reward.clear();
+        let mut n = 0;
+        while n < 3 && n < pool.len() {
+            self.reward.push(pool[n]);
+            n += 1;
+        }
+        self.battle = None;
+        self.screen = Screen::Reward;
+    }
+
+    fn choose(&mut self, index: usize) {
+        if self.screen == Screen::Mode {
+            if index == 0 {
+                self.new_game("dev");
+            } else {
+                self.new_game("prod");
+            }
+            return;
+        }
+        if self.screen == Screen::Reward {
+            if index < self.reward.len() {
+                let card = content::CARDS[self.reward[index]].id;
+                self.codex.catch(card_to_crab(card));
+                self.note(&self.t("pickedCard").clone());
+            }
+            self.reward.clear();
+            let next = self.next_scene_id();
+            self.scene = next;
+            self.line = 0;
+            self.screen = Screen::Story;
+        }
+    }
+
+    fn next_scene_id(&self) -> String {
+        // 打完一场，接着往下走。
+        let order = ["intro", "front", "front_boss", "back", "back_boss", "altar", "altar_boss", "ending"];
+        let mut i = 0;
+        while i < order.len() {
+            if order[i] == self.scene {
+                if i + 1 < order.len() {
+                    return String::from(order[i + 1]);
+                }
+                return String::from("ending");
+            }
+            i += 1;
+        }
+        String::from("intro")
+    }
+
+    // ------------------------------------------------------------ 存档
+
+    fn to_save(&self) -> Save {
+        let mut s = Save::new();
+        s.load_settings(&self.settings);
+        s.chapter = self.chapter;
+        s.hp = self.hp;
+        s.max_hp = self.max_hp;
+        s.coins = self.coins;
+        let mut i = 0;
+        while i < 16 {
+            s.cards[i] = 0;
+            i += 1;
+        }
+        s
+    }
+
+    fn load_from_disk(&mut self) {
+        let bytes = match fs::read(&self.save_path) {
+            Ok(b) => b,
+            Err(_) => return,
+        };
+        if bytes.len() < 32 {
+            return;
+        }
+        let mut fixed = [0u8; 32];
+        let mut i = 0;
+        while i < 32 {
+            fixed[i] = bytes[i];
+            i += 1;
+        }
+        let save = decode(&fixed);
+        self.settings = save.settings();
+        self.chapter = save.chapter;
+        self.hp = save.hp;
+        self.max_hp = save.max_hp;
+        self.coins = save.coins;
+        self.note("读到了上次的存档。");
+    }
+
+    fn save_to_disk(&mut self) {
+        let save = self.to_save();
+        let bytes = encode(&save);
+        match fs::write(&self.save_path, &bytes[..]) {
+            Ok(_) => {
+                self.saved_note = String::from("saved");
+                self.note("存好了。");
+            }
+            Err(e) => {
+                self.saved_note = format!("save failed: {}", e);
+                self.note("存不上。");
+            }
+        }
+    }
+
+    // ------------------------------------------------------------ 联网
+
+    fn login(&mut self, name: &str, _password: &str) {
+        if name.is_empty() {
+            self.account.error = String::from("loginFail");
+            return;
+        }
+        self.account.online = true;
+        self.account.name = String::from(name);
+        self.account.token = 0xC0DE_0000_0000_0000u64 + name.len() as u64;
+        self.account.error.clear();
+        self.note("登录成功。");
+    }
+
+    fn logout(&mut self) {
+        self.account.online = false;
+        self.account.name.clear();
+        self.account.token = 0;
+        self.account.room.clear();
+        self.account.peer.clear();
+        self.note("退出登录。");
+    }
+
+    fn join_room(&mut self, room: &str) {
+        if !self.account.online {
+            self.account.error = String::from("loginFail");
+            return;
+        }
+        self.account.room = String::from(room);
+        self.account.peer = format!("{}-peer", room);
+        self.screen = Screen::Online;
+        self.note("进了房间。");
+    }
+
+    fn leave_room(&mut self) {
+        self.account.room.clear();
+        self.account.peer.clear();
+        if self.screen == Screen::Online {
+            self.screen = Screen::Title;
+        }
+    }
+}
+
+/// 卡牌对应的螃蟹下标，用来记图鉴。
+fn card_to_crab(card: &str) -> u8 {
+    let id = match card {
+        "hello" => "ferris",
+        "unsafe" => "cpp",
+        "borrow" => "ferris",
+        "zero" => "wasm",
+        "lifetime" => "c",
+        "pattern" => "go",
+        "iterator" => "node",
+        "smartptr" => "csharp",
+        "concurrent" => "go",
+        "generic" => "java",
+        "traitobj" => "python",
+        "macro" => "ruby",
+        "memory" => "ferris",
+        "nogc" => "ferris",
+        "compile" => "linux",
+        "rewrite" => "ai",
+        _ => "ferris",
+    };
+    let mut i = 0;
+    while i < content::CRABS.len() {
+        if content::CRABS[i].id == id {
+            return i as u8;
+        }
+        i += 1;
+    }
+    0
+}
+
+fn shuffle(items: &mut Vec<usize>, rng: &mut Rng) {
+    let mut i = items.len();
+    while i > 1 {
+        let j = (rng.next_u64() % i as u64) as usize;
+        items.swap(i - 1, j);
+        i -= 1;
+    }
+}
+
+// ---------------------------------------------------------------- 路由
+
+/// 处理一个请求。
+pub fn handle(game: &mut Game, method: &str, target: &str, body: &str, web: &str) -> Response {
+    let path = match target.find('?') {
+        Some(at) => &target[..at],
+        None => target,
+    };
+    // 原版前端的 OAuth 入口是 GET /api/auth/<provider>/start。
+    if path.starts_with("/api/auth/") {
+        return route(game, path, body);
+    }
+    // 设备码登录：浏览器另开的那一页走这里。
+    if path.starts_with("/auth/device/") {
+        return device_claim(game, &path[13..]);
+    }
+    if path.starts_with("/api/") {
+        // 原版前端用 GET 读 me/save，POST 写；其余一律 POST。
+        let get_ok = path == "/api/state" || path == "/api/me"
+            || path == "/api/save" || path == "/api/hall";
+        if method != "POST" && !get_ok {
+            return Response::text(405, "method not allowed");
+        }
+        return route(game, path, body);
+    }
+    serve_static(web, path)
+}
+
+fn route(game: &mut Game, path: &str, body: &str) -> Response {
+    let form = parse_form(body);
+    let key = |name: &str| -> String {
+        let mut i = 0;
+        while i < form.len() {
+            if form[i].0 == name {
+                return form[i].1.clone();
+            }
+            i += 1;
+        }
+        // 原版前端发的是 JSON（content-type: application/json），不是表单。
+        match json_raw(body, name) {
+            Some(v) => json_unquote(&v),
+            None => String::new(),
+        }
+    };
+    let has = |name: &str| -> bool {
+        let mut i = 0;
+        while i < form.len() {
+            if form[i].0 == name {
+                return true;
+            }
+            i += 1;
+        }
+        json_raw(body, name).is_some()
+    };
+    match path {
+        "/api/state" => Response::json(&state_json(game)),
+        "/api/new" => {
+            game.new_game(&key("mode"));
+            Response::json(&state_json(game))
+        }
+        "/api/advance" => {
+            game.advance();
+            Response::json(&state_json(game))
+        }
+        "/api/choose" => {
+            let index: usize = key("index").parse().unwrap_or(0);
+            game.choose(index);
+            Response::json(&state_json(game))
+        }
+        "/api/play" => {
+            let index: usize = key("card").parse().unwrap_or(0);
+            game.play(index);
+            Response::json(&state_json(game))
+        }
+        "/api/endturn" => {
+            game.end_turn();
+            Response::json(&state_json(game))
+        }
+        "/api/settings" => {
+            let lang: u8 = key("lang").parse().unwrap_or(0);
+            game.settings.lang = lang_from_code(lang);
+            game.settings.streamer = key("streamer") == "1";
+            game.settings.difficulty = if key("difficulty") == "dev" { Difficulty::Dev } else { Difficulty::Prod };
+            let volume: u8 = key("volume").parse().unwrap_or(80);
+            game.settings.volume = if volume > 100 { 100 } else { volume };
+            game.settings.fullscreen = key("fullscreen") == "1";
+            game.mark_lang();
+            if game.settings.streamer {
+                game.unlock("streamer");
+            }
+            game.note("设置改了。");
+            Response::json(&state_json(game))
+        }
+        "/api/load" => {
+            game.load_from_disk();
+            Response::json(&state_json(game))
+        }
+        "/api/login" => {
+            game.login(&key("name"), &key("password"));
+            Response::json(&state_json(game))
+        }
+        "/api/logout" => {
+            game.logout();
+            Response::json(&state_json(game))
+        }
+        "/api/online/join" => {
+            game.join_room(&key("room"));
+            Response::json(&state_json(game))
+        }
+        "/api/online/leave" => {
+            game.leave_room();
+            Response::json(&state_json(game))
+        }
+        "/api/screens" => {
+            let mut out = String::from("{");
+            json::field(&mut out, "screen", game.screen.name());
+            out.push('}');
+            Response::json(&out)
+        }
+        // ------------------------------------------------ 原版前端契约
+        // 原版前端（original/js/game-*.js）用的就是这几个，字段名逐字对齐。
+        "/api/me" => {
+            let mut out = String::from("{");
+            if game.account.online {
+                out.push_str("\"me\":{");
+                json::field(&mut out, "id", &game.account.name);
+                out.push(',');
+                json::field(&mut out, "name", &game.account.name);
+                out.push(',');
+                json::field_num(&mut out, "credit", (game.account.token % 1000) as i64);
+                out.push('}');
+            } else {
+                out.push_str("\"me\":null");
+            }
+            out.push(',');
+            out.push_str("\"ways\":[\"github\",\"google\"]}");
+            Response::json(&out)
+        }
+        "/api/name" => {
+            let name = key("name");
+            if name.is_empty() {
+                return Response::json("{\"error\":\"signin\"}");
+            }
+            game.account.online = true;
+            game.account.name = name.clone();
+            game.account.token = 0xC0DE_0000_0000_0000u64 + name.len() as u64;
+            game.account.error.clear();
+            let mut out = String::from("{");
+            json::field(&mut out, "name", &name);
+            out.push('}');
+            Response::json(&out)
+        }
+        "/api/save" => {
+            // GET：读云端；POST：写云端。冲突用 rev 做乐观锁。
+            if !has("data") {
+                let mut out = String::from("{");
+                json::field_num(&mut out, "rev", game.cloud_rev as i64);
+                out.push(',');
+                json::field_num(&mut out, "at", game.cloud_at as i64);
+                out.push(',');
+                if game.cloud.is_empty() {
+                    out.push_str("\"data\":null");
+                } else {
+                    out.push_str("\"data\":");
+                    out.push_str(&game.cloud);
+                }
+                out.push('}');
+                return Response::json(&out);
+            }
+            let base: u64 = key("base").parse().unwrap_or(0);
+            if base != game.cloud_rev {
+                return Response::json("{\"error\":\"stale\"}");
+            }
+            let data = key("data");
+            game.cloud = data;
+            game.cloud_rev += 1;
+            game.cloud_at = now_millis();
+            let mut out = String::from("{");
+            json::field_num(&mut out, "rev", game.cloud_rev as i64);
+            out.push(',');
+            json::field_num(&mut out, "at", game.cloud_at as i64);
+            out.push('}');
+            Response::json(&out)
+        }
+        "/api/join" => {
+            let code = key("code");
+            if !game.account.online {
+                return Response::json("{\"error\":\"signin\"}");
+            }
+            game.account.room = code.clone();
+            game.account.peer = format!("{}-peer", code);
+            let mut out = String::from("{");
+            json::field(&mut out, "code", &code);
+            out.push('}');
+            Response::json(&out)
+        }
+        "/api/hall" => {
+            Response::json("{\"total\":0,\"list\":[]}")
+        }
+        // 原版前端点「登录」会跳到 /api/auth/<provider>/start。
+        // 本地包没有真正的 OAuth，走设备码流程：生成一个一次性密钥，
+        // 让浏览器另开一页去领，领到就等于登录成功。
+        _ => {
+            if path.starts_with("/api/auth/") {
+                let rest = &path[10..];
+                let provider = match rest.find('/') {
+                    Some(at) => &rest[..at],
+                    None => rest,
+                };
+                return device_start(game, provider);
+            }
+            Response::text(404, "no such api")
+        }
+    }
+}
+
+/// 生成设备码，返回「等待领取」页面。
+fn device_start(game: &mut Game, provider: &str) -> Response {
+    // 用时间做种子：game.rng 是固定种子（为了存档可复现），拿它生成密钥
+    // 会导致每次启动的密钥都一样。
+    let mut rng = Rng::new(now_millis() ^ 0x9E37_79B9_7F4A_7C15);
+    let mut key = String::new();
+    let alphabet = "ACDEFGHJKLMNPQRTUVWXY34679";
+    let mut i = 0;
+    while i < 8 {
+        let n = rng.next_u64();
+        let at = (n % alphabet.len() as u64) as usize;
+        key.push(alphabet.as_bytes()[at] as char);
+        i += 1;
+    }
+    game.pending_key = key.clone();
+    game.pending_provider = String::from(provider);
+    game.note("等登录密钥。");
+
+    let mut html = String::from(
+        "<!doctype html><meta charset=\"utf-8\"><title>登录 钓蟹大冒险</title>");
+    html.push_str("<style>body{font:16px/1.7 Inter,Microsoft YaHei UI,sans-serif;");
+    html.push_str("max-width:560px;margin:72px auto;padding:0 22px;color:#1b1f3b}");
+    html.push_str(".key{font:600 34px/1.4 Consolas,monospace;letter-spacing:6px;");
+    html.push_str("background:#f0f4ff;border:1px solid #c9d6f5;border-radius:8px;");
+    html.push_str("padding:16px;text-align:center;margin:18px 0}");
+    html.push_str(".btn{display:inline-block;background:#3574f0;color:#fff;");
+    html.push_str("padding:10px 20px;border-radius:4px;text-decoration:none}</style>");
+    html.push_str("<h1>登录 钓蟹大冒险</h1>");
+    html.push_str("<p>正在用 <b>");
+    html.push_str(provider);
+    html.push_str("</b> 登录。浏览器已经另开了一页去领密钥；");
+    html.push_str("如果没自动开，点下面这个按钮：</p>");
+    html.push_str("<p><a class=\"btn\" href=\"/auth/device/");
+    html.push_str(&key);
+    html.push_str("\" target=\"_blank\" rel=\"noopener\">在浏览器里打开登录页</a></p>");
+    html.push_str("<p>登录密钥：</p><div class=\"key\">");
+    html.push_str(&key);
+    html.push_str("</div>");
+    html.push_str("<p>领到密钥这一页就算登录成功，这个页面会自动回到游戏。</p>");
+    html.push_str("<script>");
+    html.push_str("try{window.open('/auth/device/");
+    html.push_str(&key);
+    html.push_str("','_blank','noopener')}catch(e){}");
+    html.push_str("var t=setInterval(function(){fetch('/api/me').then(function(r){return r.json()})");
+    html.push_str(".then(function(j){if(j.me){clearInterval(t);location.href='/'}}).catch(function(){})},1000);");
+    html.push_str("</script>");
+    Response::html(&html)
+}
+
+/// 系统浏览器打开的那一页：凭密钥领登录。
+fn device_claim(game: &mut Game, key: &str) -> Response {
+    let mut html = String::from(
+        "<!doctype html><meta charset=\"utf-8\"><title>登录 钓蟹大冒险</title>");
+    html.push_str("<style>body{font:16px/1.7 Inter,Microsoft YaHei UI,sans-serif;");
+    html.push_str("max-width:560px;margin:72px auto;padding:0 22px;color:#1b1f3b}");
+    html.push_str(".btn{display:inline-block;background:#3574f0;color:#fff;");
+    html.push_str("padding:10px 20px;border-radius:4px;text-decoration:none}</style>");
+    if key == game.pending_key && !game.pending_key.is_empty() {
+        let name = format!("crab-{}", &key[..4]);
+        game.account.online = true;
+        game.account.name = name.clone();
+        game.account.token = 0xC0DE_0000_0000_0000u64 + name.len() as u64;
+        game.account.error.clear();
+        game.pending_key.clear();
+        game.note("登录成功。");
+        html.push_str("<h1>登录成功</h1>");
+        html.push_str("<p>账号 <b>");
+        html.push_str(&name);
+        html.push_str("</b> 已经登录。回到游戏就好了。</p>");
+        html.push_str("<p><a class=\"btn\" href=\"/\">回到游戏</a></p>");
+    } else {
+        html.push_str("<h1>密钥不对</h1>");
+        html.push_str("<p>这个密钥已经用过或者不存在。回到游戏重新点一次「登录」。</p>");
+        html.push_str("<p><a class=\"btn\" href=\"/\">回到游戏</a></p>");
+    }
+    Response::html(&html)
+}
+
+/// 表单里有没有这个字段（用来区分 GET /api/save 和 POST /api/save）。
+fn has_key(form: &Vec<(String, String)>, name: &str) -> bool {
+    let mut i = 0;
+    while i < form.len() {
+        if form[i].0 == name {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+/// 从 JSON 对象里取一个顶层字段的原始文本（含引号/括号）。
+/// 只够用：原版前端发的就是 {"data":...,"base":0} 这种扁平对象。
+fn json_raw(body: &str, name: &str) -> Option<String> {
+    let bytes = body.as_bytes();
+    let needle = format!("\"{}\"", name);
+    let nb = needle.as_bytes();
+    let mut i = 0;
+    while i + nb.len() <= bytes.len() {
+        if &bytes[i..i + nb.len()] == nb {
+            let mut j = i + nb.len();
+            while j < bytes.len() && is_space(bytes[j]) {
+                j += 1;
+            }
+            if j < bytes.len() && bytes[j] == b':' {
+                j += 1;
+                while j < bytes.len() && is_space(bytes[j]) {
+                    j += 1;
+                }
+                if j >= bytes.len() {
+                    return None;
+                }
+                let start = j;
+                let c = bytes[j];
+                if c == b'"' {
+                    j += 1;
+                    while j < bytes.len() {
+                        if bytes[j] == b'\\' {
+                            j += 2;
+                            continue;
+                        }
+                        if bytes[j] == b'"' {
+                            j += 1;
+                            break;
+                        }
+                        j += 1;
+                    }
+                    return Some(body[start..j].to_string());
+                }
+                if c == b'{' || c == b'[' {
+                    let close = if c == b'{' { b'}' } else { b']' };
+                    let mut depth = 0;
+                    while j < bytes.len() {
+                        let b = bytes[j];
+                        if b == b'"' {
+                            j += 1;
+                            while j < bytes.len() {
+                                if bytes[j] == b'\\' {
+                                    j += 1;
+                                }
+                                j += 1;
+                                if j <= bytes.len() && bytes[j - 1] == b'"' {
+                                    break;
+                                }
+                            }
+                            j += 1;
+                            continue;
+                        }
+                        if b == c {
+                            depth += 1;
+                        } else if b == close {
+                            depth -= 1;
+                            if depth == 0 {
+                                j += 1;
+                                break;
+                            }
+                        }
+                        j += 1;
+                    }
+                    let end = if j > bytes.len() { bytes.len() } else { j };
+                    return Some(body[start..end].to_string());
+                }
+                while j < bytes.len() && bytes[j] != b',' && bytes[j] != b'}'
+                    && !is_space(bytes[j])
+                {
+                    j += 1;
+                }
+                return Some(body[start..j].to_string());
+            }
+        }
+        i += 1;
+    }
+    None
+}
+
+fn is_space(b: u8) -> bool {
+    b == b' ' || b == b'\n' || b == b'\t' || b == b'\r'
+}
+
+/// 去掉 JSON 字符串两端的引号并反转义。按字节拷，别按 char，否则 UTF-8 会碎。
+fn json_unquote(raw: &str) -> String {
+    let bytes = raw.as_bytes();
+    if bytes.len() < 2 || bytes[0] != b'"' {
+        return raw.to_string();
+    }
+    let mut out: Vec<u8> = Vec::new();
+    let mut i = 1;
+    while i < bytes.len() - 1 {
+        if bytes[i] == b'\\' && i + 1 < bytes.len() - 1 {
+            i += 1;
+            match bytes[i] {
+                b'n' => out.push(b'\n'),
+                b't' => out.push(b'\t'),
+                b'r' => out.push(b'\r'),
+                other => out.push(other),
+            }
+        } else {
+            out.push(bytes[i]);
+        }
+        i += 1;
+    }
+    String::from_utf8_lossy(&out[..]).to_string()
+}
+
+/// 毫秒时间戳。
+fn now_millis() -> u64 {
+    match SystemTime::now().duration_since(UNIX_EPOCH) {
+        Ok(d) => d.as_millis() as u64,
+        Err(_) => 0,
+    }
+}
+
+/// 解析 `a=1&b=2` 这样的表单。
+fn parse_form(body: &str) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    for part in body.split('&') {
+        if part.is_empty() {
+            continue;
+        }
+        let mut it = part.splitn(2, '=');
+        let k = it.next().unwrap_or("");
+        let v = it.next().unwrap_or("");
+        out.push((unescape(k), unescape(v)));
+    }
+    out
+}
+
+fn unescape(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut out = String::new();
+    let mut i = 0;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b == b'+' {
+            out.push(' ');
+            i += 1;
+        } else if b == b'%' && i + 2 < bytes.len() {
+            let hi = hex(bytes[i + 1]);
+            let lo = hex(bytes[i + 2]);
+            match (hi, lo) {
+                (Some(h), Some(l)) => {
+                    let byte = h * 16 + l;
+                    out.push(byte as char);
+                    i += 3;
+                }
+                _ => {
+                    out.push('%');
+                    i += 1;
+                }
+            }
+        } else {
+            out.push(b as char);
+            i += 1;
+        }
+    }
+    out
+}
+
+fn hex(b: u8) -> Option<u8> {
+    if b >= b'0' && b <= b'9' {
+        Some(b - b'0')
+    } else if b >= b'a' && b <= b'f' {
+        Some(b - b'a' + 10)
+    } else if b >= b'A' && b <= b'F' {
+        Some(b - b'A' + 10)
+    } else {
+        None
+    }
+}
+
+/// 发网页文件。
+fn serve_static(web: &str, path: &str) -> Response {
+    let rel = if path == "/" || path.is_empty() { "index.html" } else { &path[1..] };
+    if rel.contains("..") {
+        return Response::text(400, "bad path");
+    }
+    let full = format!("{}/{}", web, rel);
+    match fs::read(&full) {
+        Ok(bytes) => Response::bytes(http::content_type(rel), bytes),
+        Err(_) => Response::text(404, "not found"),
+    }
+}
+
+// ---------------------------------------------------------------- 状态 JSON
+
+fn state_json(game: &mut Game) -> String {
+    let mut out = String::new();
+    out.push('{');
+    json::field(&mut out, "screen", game.screen.name());
+    out.push(',');
+    json::field_num(&mut out, "lang", lang_code(game.settings.lang) as i64);
+    out.push(',');
+    json::field_bool(&mut out, "streamer", game.settings.streamer);
+    out.push(',');
+    json::field(&mut out, "difficulty", if game.settings.is_dev() { "dev" } else { "prod" });
+    out.push(',');
+    json::field_num(&mut out, "volume", game.settings.volume as i64);
+    out.push(',');
+    json::field_bool(&mut out, "fullscreen", game.settings.fullscreen);
+    out.push(',');
+    json::field_num(&mut out, "chapter", game.chapter as i64);
+    out.push(',');
+    json::field_num(&mut out, "hp", game.hp as i64);
+    out.push(',');
+    json::field_num(&mut out, "maxHp", game.max_hp as i64);
+    out.push(',');
+    json::field_num(&mut out, "coins", game.coins as i64);
+    out.push(',');
+    json::field_num(&mut out, "wins", game.wins as i64);
+    out.push(',');
+    json::field(&mut out, "title", &game.t("title"));
+    out.push(',');
+    json::field(&mut out, "tagline", &game.t("studio"));
+
+    // 剧情
+    out.push(',');
+    if game.screen == Screen::Story {
+        let id = game.scene.clone();
+        match content::scene(&id) {
+            Some(s) => {
+                out.push_str("\"scene\":{");
+                json::field(&mut out, "id", s.id);
+                out.push(',');
+                json::field(&mut out, "title", &String::from(pick(&s.title, game.lang())));
+                out.push(',');
+                let line = if game.line < s.lines.len() { &s.lines[game.line] } else { &s.lines[0] };
+                json::field(&mut out, "speaker", line.who);
+                out.push(',');
+                let speaker_name = if line.who.is_empty() {
+                    String::from("")
+                } else {
+                    match content::crab(line.who) {
+                        Some(c) => String::from(pick(&c.name, game.lang())),
+                        None => String::from(line.who),
+                    }
+                };
+                json::field(&mut out, "speakerName", &speaker_name);
+                out.push(',');
+                let code = lang_code(game.settings.lang);
+                let text = if code == 1 {
+                    line.text_hant
+                } else if code == 2 {
+                    line.text_en
+                } else {
+                    line.text
+                };
+                json::field(&mut out, "text", text);
+                out.push(',');
+                json::field_num(&mut out, "line", game.line as i64);
+                out.push(',');
+                json::field_num(&mut out, "total", s.lines.len() as i64);
+                out.push_str("}");
+            }
+            None => out.push_str("\"scene\":null"),
+        }
+    } else {
+        out.push_str("\"scene\":null");
+    }
+
+    // 战斗
+    out.push(',');
+    if game.screen == Screen::Battle {
+        if let Some(fight) = &game.battle {
+            out.push_str("\"battle\":{");
+            json::field_num(&mut out, "playerHp", fight.battle.player.hp as i64);
+            out.push(',');
+            json::field_num(&mut out, "playerMax", fight.battle.player.max_hp as i64);
+            out.push(',');
+            json::field_num(&mut out, "playerBlock", fight.battle.player.block as i64);
+            out.push(',');
+            json::field_num(&mut out, "enemyHp", fight.battle.enemy.hp as i64);
+            out.push(',');
+            json::field_num(&mut out, "enemyMax", fight.battle.enemy.max_hp as i64);
+            out.push(',');
+            json::field_num(&mut out, "enemyBlock", fight.battle.enemy.block as i64);
+            out.push(',');
+            let enemy_name = match content::enemy(&fight.enemy) {
+                Some(e) => String::from(pick(&e.name, game.lang())),
+                None => fight.enemy.clone(),
+            };
+            json::field(&mut out, "enemyName", &enemy_name);
+            out.push(',');
+            json::field_num(&mut out, "energy", fight.battle.energy as i64);
+            out.push(',');
+            json::field_num(&mut out, "maxEnergy", fight.battle.max_energy as i64);
+            out.push(',');
+            json::field_num(&mut out, "turn", fight.battle.turn as i64);
+            out.push(',');
+            json::field_bool(&mut out, "won", fight.battle.won);
+            out.push(',');
+            json::field_bool(&mut out, "lost", fight.battle.lost);
+            out.push(',');
+            let enemy = content::enemy(&fight.enemy);
+            let intent = match enemy {
+                Some(e) => {
+                    let mv = e.moves[(fight.turn as usize) % e.moves.len()];
+                    let atk = mv.0;
+                    let blk = mv.1;
+                    if atk > 0 && blk > 0 {
+                        game.t("intentBoth").replace("{a}", &atk.to_string()).replace("{b}", &blk.to_string())
+                    } else if atk > 0 {
+                        game.t("intentAttack").replace("{a}", &atk.to_string())
+                    } else if blk > 0 {
+                        game.t("intentBlock").replace("{b}", &blk.to_string())
+                    } else {
+                        game.t("intentWait")
+                    }
+                }
+                None => game.t("intentWait"),
+            };
+            json::field(&mut out, "intent", &intent);
+            out.push(',');
+            out.push_str("\"hand\":[");
+            let mut i = 0;
+            while i < fight.hand.len() {
+                if i > 0 {
+                    out.push(',');
+                }
+                let card = &content::CARDS[fight.hand[i]];
+                out.push('{');
+                json::field_num(&mut out, "index", i as i64);
+                out.push(',');
+                json::field(&mut out, "name", &String::from(pick(&card.name, game.lang())));
+                out.push(',');
+                let text = String::from(pick(&card.text, game.lang()))
+                    .replace("{d}", &card.damage.to_string())
+                    .replace("{b}", &card.block.to_string())
+                    .replace("{h}", &card.heal.to_string());
+                json::field(&mut out, "text", &text);
+                out.push(',');
+                json::field_num(&mut out, "cost", card.cost as i64);
+                out.push(',');
+                json::field_num(&mut out, "damage", card.damage as i64);
+                out.push(',');
+                json::field_num(&mut out, "block", card.block as i64);
+                out.push(',');
+                json::field_bool(&mut out, "canPlay", fight.battle.can_play(card.cost));
+                out.push('}');
+                i += 1;
+            }
+            out.push_str("]}");
+        } else {
+            out.push_str("\"battle\":null");
+        }
+    } else {
+        out.push_str("\"battle\":null");
+    }
+
+    // 奖励
+    out.push(',');
+    if game.screen == Screen::Reward {
+        out.push_str("\"reward\":{");
+        json::field_num(&mut out, "coins", 12);
+        out.push(',');
+        out.push_str("\"cards\":[");
+        let mut i = 0;
+        while i < game.reward.len() {
+            if i > 0 {
+                out.push(',');
+            }
+            let card = &content::CARDS[game.reward[i]];
+            out.push('{');
+            json::field_num(&mut out, "id", game.reward[i] as i64);
+            out.push(',');
+            json::field(&mut out, "name", &String::from(pick(&card.name, game.lang())));
+            out.push(',');
+            let text = String::from(pick(&card.text, game.lang()))
+                .replace("{d}", &card.damage.to_string())
+                .replace("{b}", &card.block.to_string())
+                .replace("{h}", &card.heal.to_string());
+            json::field(&mut out, "text", &text);
+            out.push(',');
+            json::field_num(&mut out, "cost", card.cost as i64);
+            out.push('}');
+            i += 1;
+        }
+        out.push_str("]}");
+    } else {
+        out.push_str("\"reward\":null");
+    }
+
+    // 图鉴
+    out.push(',');
+    out.push_str("\"codex\":{");
+    json::field_num(&mut out, "seen", game.codex.seen_count() as i64);
+    out.push(',');
+    json::field_num(&mut out, "caught", game.codex.caught_count() as i64);
+    out.push(',');
+    json::field_num(&mut out, "total", content::CRABS.len() as i64);
+    out.push(',');
+    out.push_str("\"entries\":[");
+    let mut i = 0;
+    while i < content::CRABS.len() {
+        if i > 0 {
+            out.push(',');
+        }
+        let crab = &content::CRABS[i];
+        let seen = game.codex.has_seen(i as u8);
+        let caught = game.codex.has_caught(i as u8);
+        out.push('{');
+        json::field_num(&mut out, "id", i as i64);
+        out.push(',');
+        json::field(&mut out, "name", &String::from(pick(&crab.name, game.lang())));
+        out.push(',');
+        json::field(&mut out, "desc", &String::from(pick(&crab.desc, game.lang())));
+        out.push(',');
+        json::field_bool(&mut out, "seen", seen);
+        out.push(',');
+        json::field_bool(&mut out, "caught", caught);
+        out.push('}');
+        i += 1;
+    }
+    out.push_str("]}");
+
+    // 成就
+    out.push(',');
+    out.push_str("\"achievements\":{");
+    let mut done = 0;
+    let mut i = 0;
+    while i < content::AWARDS.len() {
+        if game.unlocked[i] {
+            done += 1;
+        }
+        i += 1;
+    }
+    json::field_num(&mut out, "done", done as i64);
+    out.push(',');
+    json::field_num(&mut out, "total", content::AWARDS.len() as i64);
+    out.push(',');
+    out.push_str("\"entries\":[");
+    let mut i = 0;
+    while i < content::AWARDS.len() {
+        if i > 0 {
+            out.push(',');
+        }
+        let a = &content::AWARDS[i];
+        out.push('{');
+        json::field_num(&mut out, "id", i as i64);
+        out.push(',');
+        json::field(&mut out, "name", &String::from(pick(&a.name, game.lang())));
+        out.push(',');
+        json::field(&mut out, "desc", &String::from(pick(&a.desc, game.lang())));
+        out.push(',');
+        json::field_bool(&mut out, "done", game.unlocked[i]);
+        out.push('}');
+        i += 1;
+    }
+    out.push_str("]}");
+
+    // 墙上的旗子：主播模式下全是白旗
+    out.push(',');
+    out.push_str("\"flags\":[");
+    let flag_ids = ["prc", "cpc", "roc", "dpp"];
+    let mut i = 0;
+    while i < flag_ids.len() {
+        if i > 0 {
+            out.push(',');
+        }
+        let flag = match i {
+            0 => streamer::Flag::Prc,
+            1 => streamer::Flag::Cpc,
+            2 => streamer::Flag::Roc,
+            _ => streamer::Flag::Dpp,
+        };
+        let shown = streamer::shown(flag, game.settings.streamer);
+        let skin = streamer::skin(shown);
+        out.push('{');
+        json::field(&mut out, "id", flag_ids[i]);
+        out.push(',');
+        json::field(&mut out, "name", &String::from(pick(&skin.name, game.lang())));
+        out.push(',');
+        json::field(&mut out, "painter", skin.painter);
+        out.push(',');
+        let stem = streamer::file_stem(flag, game.settings.streamer);
+        json::field(&mut out, "file", &format!("{}.bmp", stem));
+        out.push(',');
+        json::field_bool(&mut out, "white", game.settings.streamer);
+        out.push('}');
+        i += 1;
+    }
+    out.push(']');
+
+    // 账号
+    out.push(',');
+    out.push_str("\"account\":{");
+    json::field_bool(&mut out, "online", game.account.online);
+    out.push(',');
+    json::field(&mut out, "name", &game.account.name);
+    out.push(',');
+    json::field_num(&mut out, "token", (game.account.token % 1000000007) as i64);
+    out.push(',');
+    json::field(&mut out, "error", &game.t(&game.account.error.clone()));
+    out.push(',');
+    json::field(&mut out, "room", &game.account.room);
+    out.push(',');
+    json::field(&mut out, "peer", &game.account.peer);
+    out.push('}');
+
+    // 新闻
+    out.push(',');
+    out.push_str("\"news\":[");
+    let mut first = true;
+    if game.wins == 0 {
+        out.push_str(&json::str(&game.t("newsLocked")));
+        first = false;
+    }
+    if game.wins > 0 {
+        if !first {
+            out.push(',');
+        }
+        out.push_str(&json::str(&game.t("newsWins").replace("{n}", &game.wins.to_string())));
+        first = false;
+    }
+    if !first {
+        out.push(',');
+    }
+    out.push_str(&json::str(&game.t("newsCodex").replace("{n}", &game.codex.seen_count().to_string()).replace("{left}", &(content::CRABS.len() as u16 - game.codex.seen_count()).to_string())));
+    out.push(']');
+
+    // 日志
+    out.push(',');
+    out.push_str("\"log\":[");
+    let mut i = 0;
+    while i < game.log.len() {
+        if i > 0 {
+            out.push(',');
+        }
+        out.push_str(&json::str(&game.log[i]));
+        i += 1;
+    }
+    out.push(']');
+    out.push('}');
+    out
+}

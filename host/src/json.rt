@@ -1,0 +1,67 @@
+//! 手写的 JSON 输出。只够把游戏状态发出去。
+
+#![dialect(Rust)]
+
+/// 转义一个字符串，带上两边的引号。
+pub fn str(value: &str) -> String {
+    let mut out = String::new();
+    out.push('"');
+    for c in value.chars() {
+        match c {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// 一个数字。
+pub fn num(value: i64) -> String {
+    value.to_string()
+}
+
+/// 一个布尔。
+pub fn bool(value: bool) -> String {
+    if value {
+        String::from("true")
+    } else {
+        String::from("false")
+    }
+}
+
+/// 一个可能是空的字符串字段。
+pub fn field(out: &mut String, name: &str, value: &str) {
+    out.push('"');
+    out.push_str(name);
+    out.push_str("\":");
+    out.push_str(&str(value));
+}
+
+/// 一个数字字段。
+pub fn field_num(out: &mut String, name: &str, value: i64) {
+    out.push('"');
+    out.push_str(name);
+    out.push_str("\":");
+    out.push_str(&num(value));
+}
+
+/// 一个布尔字段。
+pub fn field_bool(out: &mut String, name: &str, value: bool) {
+    out.push('"');
+    out.push_str(name);
+    out.push_str("\":");
+    out.push_str(&bool(value));
+}
+
+/// 一个原始 JSON 片段字段。
+pub fn field_raw(out: &mut String, name: &str, value: &str) {
+    out.push('"');
+    out.push_str(name);
+    out.push_str("\":");
+    out.push_str(value);
+}

@@ -1,0 +1,81 @@
+//! 钓蟹大冒险 · 原生引擎。
+//!
+//! 这个 crate 是「做 IO 的那一层」：开端口、读文件、连服务器。
+//! 游戏规则本身在 `//game` 里，那边每一条规则都带合约和证明。
+//! 这里用 Rust 方言写，图的是迭代快；它仍然由 Rattle 编译器编成机器码。
+
+#![dialect(Rust)]
+
+mod content;
+mod http;
+mod json;
+mod state;
+
+use std::env;
+use std::fs;
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+
+fn main() {
+    let args: Vec<String> = env::args().skip(1).collect();
+    let mut port: u16 = 8787;
+    let mut web = String::from("web");
+    let mut save = String::from("crab.save");
+    let mut selftest = false;
+    let mut i = 0;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--port" => {
+                i += 1;
+                if i < args.len() {
+                    port = args[i].parse().unwrap_or(8787);
+                }
+            }
+            "--web" => {
+                i += 1;
+                if i < args.len() {
+                    web = args[i].clone();
+                }
+            }
+            "--save" => {
+                i += 1;
+                if i < args.len() {
+                    save = args[i].clone();
+                }
+            }
+            "--selftest" => selftest = true,
+            _ => {}
+        }
+        i += 1;
+    }
+
+    if selftest {
+        content::selftest();
+        return;
+    }
+
+    let listener = match TcpListener::bind(("127.0.0.1", port)) {
+        Ok(l) => l,
+        Err(e) => {
+            eprintln!("端口 {} 听不了：{}", port, e);
+            return;
+        }
+    };
+    println!("钓蟹大冒险 · Rattle 版");
+    println!("引擎在 http://127.0.0.1:{} ，网页在 {}", port, web);
+    println!("按 Ctrl-C 关掉。");
+
+    let mut game = state::Game::new(save);
+    for stream in listener.incoming() {
+        let mut stream = match stream {
+            Ok(s) => s,
+            Err(_) => continue,
+        };
+        let req = match http::read_request(&mut stream) {
+            Some(r) => r,
+            None => continue,
+        };
+        let res = state::handle(&mut game, &req.method, &req.path, &req.body, &web);
+        let _ = http::write_response(&mut stream, &res);
+    }
+}

@@ -1,0 +1,7 @@
+module(name = "diaoxiedazuozhan")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "/home/xiaohuangbo/workspace/rattle_for_deepseek_harness/rattle",
+)

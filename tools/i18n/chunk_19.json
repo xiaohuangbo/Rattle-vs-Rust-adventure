@@ -1,0 +1,698 @@
+[
+{
+"zh": "    floor.deploy(); // 测试稍后补充",
+"key": "code",
+"path": "N.final.code[2]",
+"i": 0
+},
+{
+"zh": "// 啪",
+"key": "code",
+"path": "tt.dk_smack.code",
+"i": 1
+},
+{
+"zh": "/// 为什么这么写",
+"key": "code",
+"path": "tt.hand_comment.code",
+"i": 2
+},
+{
+"zh": "764 万",
+"key": "",
+"path": "N.hot.list[5][1]",
+"i": 3
+},
+{
+"zh": ":%s/你/没/g",
+"key": "sub",
+"path": "y.vim.moves.sub",
+"i": 4
+},
+{
+"zh": "<think>嗯，用户想让我……</think>",
+"key": "think",
+"path": "rt.madindie.say.think",
+"i": 5
+},
+{
+"zh": ">3  须明确 1+2=3 仅构成当前基线事实，并不能证明 1+3=4",
+"key": "",
+"path": "N.parse.rows[8][1]",
+"i": 6
+},
+{
+"zh": "DeepSeek 分出好几个专家，对所有敌人造成 {dmg} 点伤害，打 {times} 轮。",
+"key": "text",
+"path": "tt.ds_moe.text",
+"i": 7
+},
+{
+"zh": "English",
+"key": "ui",
+"path": "(new)",
+"i": 8
+},
+{
+"zh": "GPL 协议",
+"key": "gpl",
+"path": "ot.gpl[0]",
+"i": 9
+},
+{
+"zh": "debug 构建比 Rust 快十倍。",
+"key": "viberust",
+"path": "st.viberust[1]",
+"i": 10
+},
+{
+"zh": "一次升级之后，它失去了所有的朋友。",
+"key": "angular",
+"path": "O.angular[2]",
+"i": 11
+},
+{
+"zh": "从三张史诗或传说牌里挑一张",
+"key": "pack",
+"path": "ve.pack[1]",
+"i": 12
+},
+{
+"zh": "付账单",
+"key": "bill",
+"path": "P_.board.doing.bill",
+"i": 13
+},
+{
+"zh": "你……还好吗？",
+"key": "",
+"path": "et.indie[1][1]",
+"i": 14
+},
+{
+"zh": "你们的 Pro 已续费。",
+"key": "",
+"path": "D9.scenes.h_ending[8][1]",
+"i": 15
+},
+{
+"zh": "你就是被选中的那只吧。我昨天刚装好工具链，还在编译。",
+"key": "ferris",
+"path": "p.ferris[0]",
+"i": 16
+},
+{
+"zh": "你把整个游戏都存进缓存里了？没有设过期时间？",
+"key": "redis",
+"path": "N.open.redis",
+"i": 17
+},
+{
+"zh": "你改了我，我也会改你，这叫双向奔赴。",
+"key": "vuejs",
+"path": "O.vuejs[1]",
+"i": 18
+},
+{
+"zh": "你没有问。它还是说了。",
+"key": "archlinux",
+"path": "O.archlinux[2]",
+"i": 19
+},
+{
+"zh": "你的类型系统……",
+"key": "",
+"path": "l.corro_after.lines[3][1]",
+"i": 20
+},
+{
+"zh": "保存",
+"key": "save",
+"path": "P_.account.save",
+"i": 21
+},
+{
+"zh": "保存合影",
+"key": "save",
+"path": "F.photo.save",
+"i": 22
+},
+{
+"zh": "信徒们在群里说你的代码不够地道。",
+"key": "lines",
+"path": "v.lines[2]",
+"i": 23
+},
+{
+"zh": "借用检查器报错的时候，它的办法是把自己复制一份。现在已经有很多份了。",
+"key": "clonecrab",
+"path": "st.clonecrab[2]",
+"i": 24
+},
+{
+"zh": "借用检查没过",
+"key": "miss",
+"path": "P.miss[2]",
+"i": 25
+},
+{
+"zh": "先不用，等会儿再来",
+"key": "rollback",
+"path": "f.rollback[1]",
+"i": 26
+},
+{
+"zh": "先写一段 200 字的免责声明",
+"key": "junk",
+"path": "et.babble.junk[4]",
+"i": 27
+},
+{
+"zh": "先去打一场再回来休息",
+"key": "campLater",
+"path": "f.campLater",
+"i": 28
+},
+{
+"zh": "全世界停顿",
+"key": "slow",
+"path": "E.slow[0]",
+"i": 29
+},
+{
+"zh": "全体注意，起二十个副本，保护那个 div。",
+"key": "kubernetes",
+"path": "l.omega_rally.kubernetes",
+"i": 30
+},
+{
+"zh": "刚发起过投票，等一分钟再试。",
+"key": "wait",
+"path": "P_.kick.wait",
+"i": 31
+},
+{
+"zh": "创建房间",
+"key": "create",
+"path": "P_.lobby.create",
+"i": 32
+},
+{
+"zh": "包子蟹",
+"key": "bun",
+"path": "O.bun[0]",
+"i": 33
+},
+{
+"zh": "取消准备",
+"key": "unready",
+"path": "P_.room.unready",
+"i": 34
+},
+{
+"zh": "受到致命伤害时，回复到四成生命。用过一次就坏。",
+"key": "backup",
+"path": "D.backup[1]",
+"i": 35
+},
+{
+"zh": "合并吧。测试全都过了，因为它把测试删了。",
+"key": "",
+"path": "N.boss.react.after[3][1]",
+"i": 36
+},
+{
+"zh": "哦？这就是最近在世俗界很火的 Rust？真是令人作呕的命令式生物。",
+"key": "",
+"path": "l.arch_before.lines[2][1]",
+"i": 37
+},
+{
+"zh": "回滚",
+"key": "p_undo",
+"path": "kl.p_undo[0]",
+"i": 38
+},
+{
+"zh": "复制哪一张",
+"key": "title",
+"path": "F.bench.copy.title",
+"i": 39
+},
+{
+"zh": "多少钱？",
+"key": "",
+"path": "N.intro.lines[8][1]",
+"i": 40
+},
+{
+"zh": "大家都走了。我也准备走了。你那个按钮编译好了吗？",
+"key": "m",
+"path": "m",
+"i": 41
+},
+{
+"zh": "好的。",
+"key": "dead",
+"path": "rt.haiku.dead",
+"i": 42
+},
+{
+"zh": "它们都在上班。",
+"key": "",
+"path": "l.arch_after.lines[2][1]",
+"i": 43
+},
+{
+"zh": "它每行动一次，估值下跌 {pct}%。",
+"key": "text",
+"path": "tt.s_lawsuit.text",
+"i": 44
+},
+{
+"zh": "家人们，课程链接在评论区。",
+"key": "open",
+"path": "rt.indie.open",
+"i": 45
+},
+{
+"zh": "引用论文",
+"key": "cite",
+"path": "rt.cite.moves.cite",
+"i": 46
+},
+{
+"zh": "弹窗提醒升级",
+"key": "pop",
+"path": "rt.trial.moves.pop",
+"i": 47
+},
+{
+"zh": "必中",
+"key": "sure",
+"path": "x.sure[0]",
+"i": 48
+},
+{
+"zh": "感觉对了，提交！",
+"key": "vibe",
+"path": "rt.viberust.say.vibe",
+"i": 49
+},
+{
+"zh": "成交额",
+"key": "book",
+"path": "Te.ant.book[2]",
+"i": 50
+},
+{
+"zh": "我我我我我我我我我",
+"key": "open",
+"path": "rt.zb_clone.open[1]",
+"i": 51
+},
+{
+"zh": "我手动编译内核的时候，见过四百行的报错。你这个，编译器只回了两个字：算了。",
+"key": "",
+"path": "N.boss.archlinux.before[7][1]",
+"i": 52
+},
+{
+"zh": "我比你快，也比你安全。",
+"key": "open",
+"path": "rt.viberust.open",
+"i": 53
+},
+{
+"zh": "我没有……我只是写代码的……",
+"key": "",
+"path": "et.lab[5][1]",
+"i": 54
+},
+{
+"zh": "所有人都获得 {tb} 点护盾。",
+"key": "t_share",
+"path": "kl.t_share[2]",
+"i": 55
+},
+{
+"zh": "手牌[{k}].存在",
+"key": "exists",
+"path": "g.rows.exists",
+"i": 56
+},
+{
+"zh": "打出后本场战斗不再出现。",
+"key": "exhaust",
+"path": "x.exhaust[1]",
+"i": 57
+},
+{
+"zh": "打败船长蟹",
+"key": "kubernetes",
+"path": "A.kubernetes[1]",
+"i": 58
+},
+{
+"zh": "抽 {draw} 张牌，获得 {craft} 层手感。",
+"key": "text",
+"path": "tt.hand_comment.text",
+"i": 59
+},
+{
+"zh": "持续部署",
+"key": "p_deploy",
+"path": "kl.p_deploy[0]",
+"i": 60
+},
+{
+"zh": "按照教义，你们把前端泥潭用 Rust 重写了一遍。",
+"key": "",
+"path": "Z7.ruins.lines[0][1]",
+"i": 61
+},
+{
+"zh": "据《我》第 404 页记载……",
+"key": "open",
+"path": "rt.zb_cite.open[1]",
+"i": 62
+},
+{
+"zh": "探针为无侵入式挂载，不影响既有链路。",
+"key": "filler",
+"path": "N.spec.filler[7]",
+"i": 63
+},
+{
+"zh": "接下来 {n} 回合，它会攻击自己",
+"key": "inject",
+"path": "Te.inject[1]",
+"i": 64
+},
+{
+"zh": "攻击_改.rs",
+"key": "",
+"path": "N.asks.x_jab[1][1]",
+"i": 65
+},
+{
+"zh": "攻击伤害增加 {n} 点。用补全以后清零。",
+"key": "craft",
+"path": "at.craft[1]",
+"i": 66
+},
+{
+"zh": "无论怎么说，",
+"key": "",
+"path": "l.omega_before[2][1]",
+"i": 67
+},
+{
+"zh": "普通",
+"key": "common",
+"path": "w.common",
+"i": 68
+},
+{
+"zh": "月入十万……是 P 的……",
+"key": "dead",
+"path": "rt.indie.dead",
+"i": 69
+},
+{
+"zh": "未定义行为",
+"key": "name",
+"path": "b.ub.name",
+"i": 70
+},
+{
+"zh": "未注册版 抠图大师 UNREGISTERED",
+"key": "watermark",
+"path": "P.watermark",
+"i": 71
+},
+{
+"zh": "本次迭代内，本侧每承担一次自发代价，按 {mul} 倍口径将所有权移交至全部在线对端。另拉起 {draw} 份夹具。",
+"key": "text",
+"path": "b.x_blame.text",
+"i": 72
+},
+{
+"zh": "梁武锋",
+"key": "lwu",
+"path": "ct.lwu",
+"i": 73
+},
+{
+"zh": "横向扩容",
+"key": "t_double",
+"path": "kl.t_double[0]",
+"i": 74
+},
+{
+"zh": "每回合开始时，给所有敌人 {v} 层重写警告。",
+"key": "text",
+"path": "b.consensus.text",
+"i": 75
+},
+{
+"zh": "每场战斗开始时，两张内存泄漏混进抽牌堆。宝箱多两个。",
+"key": "leak",
+"path": "M.leak[1]",
+"i": 76
+},
+{
+"zh": "没事的……备份……应该有人做过备份吧……",
+"key": "dead",
+"path": "y.bash.dead",
+"i": 77
+},
+{
+"zh": "烧了它！",
+"key": "open",
+"path": "rt.fan_torch.open",
+"i": 78
+},
+{
+"zh": "生命",
+"key": "hp",
+"path": "P_.board.cols.hp",
+"i": 79
+},
+{
+"zh": "电……谁……还有电……",
+"key": "open",
+"path": "rt.zb_deadlock.open[3]",
+"i": 80
+},
+{
+"zh": "睡一觉",
+"key": "rest",
+"path": "we.rest[0]",
+"i": 81
+},
+{
+"zh": "祝发誓，从此之后会认真学习，不再当一个脚本小子。",
+"key": "",
+"path": "O9.dk_end[4][1]",
+"i": 82
+},
+{
+"zh": "第 {n} 层",
+"key": "depth",
+"path": "oe.depth",
+"i": 83
+},
+{
+"zh": "第一回合多 1 点算力，多抽 1 张牌",
+"key": "sneak",
+"path": "h.sneak[1]",
+"i": 84
+},
+{
+"zh": "第一小时",
+"key": "cert",
+"path": "N.den.cert[3]",
+"i": 85
+},
+{
+"zh": "等他们打完",
+"key": "soon",
+"path": "P_.room.soon",
+"i": 86
+},
+{
+"zh": "等待着你重写..",
+"key": "",
+"path": "se.lines[2][3]",
+"i": 87
+},
+{
+"zh": "终于……不用等了……",
+"key": "dead",
+"path": "rt.zb_deadlock.dead[0]",
+"i": 88
+},
+{
+"zh": "终于你带着 Rust 教徒们的希望，",
+"key": "",
+"path": "se.lines[0][0]",
+"i": 89
+},
+{
+"zh": "结束回合的按钮变成 :q!，要连点 3 次才能结束回合。",
+"key": "trait",
+"path": "y.vim.trait[1]",
+"i": 90
+},
+{
+"zh": "给所有敌人 {riir} 层重写警告和 {weak} 层限流。",
+"key": "text",
+"path": "b.sermon.text",
+"i": 91
+},
+{
+"zh": "给所有敌人 {weak} 层限流和 {weak} 层弃用。",
+"key": "plain",
+"path": "b.x_mock.plain",
+"i": 92
+},
+{
+"zh": "缩容到零",
+"key": "kubernetes",
+"path": "A.kubernetes[0]",
+"i": 93
+},
+{
+"zh": "耗电 {light}。对每个易伤的敌人造成 {dmg} 点伤害。",
+"key": "text",
+"path": "tt.dk_highbeam.text",
+"i": 94
+},
+{
+"zh": "能力",
+"key": "power",
+"path": "T.power",
+"i": 95
+},
+{
+"zh": "自动防御.yaml",
+"key": "name",
+"path": "b.x_scale.name",
+"i": 96
+},
+{
+"zh": "苗条蟹",
+"key": "svelte",
+"path": "O.svelte[0]",
+"i": 97
+},
+{
+"zh": "补全帮你们把自己删掉了。",
+"key": "lines",
+"path": "$7.lines[1]",
+"i": 98
+},
+{
+"zh": "被消耗的牌本场战斗不再出现。",
+"key": "",
+"path": "S.消耗",
+"i": 99
+},
+{
+"zh": "调用 API",
+"key": "call",
+"path": "rt.wrapper.moves.call",
+"i": 100
+},
+{
+"zh": "跳过动画",
+"key": "skip",
+"path": "se.skip",
+"i": 101
+},
+{
+"zh": "躺平的码农",
+"key": "",
+"path": "Se.chat[4][0]",
+"i": 102
+},
+{
+"zh": "这回合受到的攻击伤害减半。",
+"key": "half",
+"path": "Al.half[1]",
+"i": 103
+},
+{
+"zh": "这回合所有人受到的攻击伤害减半。",
+"key": "t_freeze",
+"path": "kl.t_freeze[2]",
+"i": 104
+},
+{
+"zh": "这段报错一共四百行，你慢慢看。",
+"key": "tmpl",
+"path": "y.cplusplus.say.tmpl",
+"i": 105
+},
+{
+"zh": "这艘船有二十个集装箱。你猜里面装的是什么？",
+"key": "",
+"path": "l.k8s_after.lines[1][1]",
+"i": 106
+},
+{
+"zh": "这说明您的代码具有很强的感染力 🚀",
+"key": "",
+"path": "N.boss.archlinux.after[2][1]",
+"i": 107
+},
+{
+"zh": "通关 {n} 次",
+"key": "cleared",
+"path": "he.cleared",
+"i": 108
+},
+{
+"zh": "造成 {dmg} 点伤害 {times} 次。手感不少于 3 层时多打 1 次。",
+"key": "text",
+"path": "tt.hand_kata.text",
+"i": 109
+},
+{
+"zh": "造成 {dmg} 点伤害。有四分之一的概率 panic，你失去 {self} 点生命。",
+"key": "text",
+"path": "b.unwrap.text",
+"i": 110
+},
+{
+"zh": "锁住了",
+"key": "lock",
+"path": "Te.lock",
+"i": 111
+},
+{
+"zh": "错误",
+"key": "t",
+"path": "_.errors[4].t",
+"i": 112
+},
+{
+"zh": "隐私政策",
+"key": "privacy",
+"path": "c.legal.privacy",
+"i": 113
+},
+{
+"zh": "顺便一提，我想吐。",
+"key": "open",
+"path": "N.boss.archlinux.open",
+"i": 114
+},
+{
+"zh": "验收验收.rs",
+"key": "slopNames",
+"path": "N.slopNames[7]",
+"i": 115
+}
+]

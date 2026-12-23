@@ -1,0 +1,704 @@
+[
+{
+"zh": ".clone() 一下就编译过了。",
+"key": "clonecrab",
+"path": "st.clonecrab[1]",
+"i": 0
+},
+{
+"zh": "// 嗯。",
+"key": "code",
+"path": "tt.ds_punch.code",
+"i": 1
+},
+{
+"zh": "// 感觉对了",
+"key": "code",
+"path": "tt.tab_vibe.code",
+"i": 2
+},
+{
+"zh": "1.5B 就别在正版面前跑了。武锋。",
+"key": "",
+"path": "et.ng.indie[3][1]",
+"i": 3
+},
+{
+"zh": "24h 最低",
+"key": "head",
+"path": "Te.ant.head[2]",
+"i": 4
+},
+{
+"zh": "AI 大厂全倒了，到处都是断了供的丧尸蟹。",
+"key": "",
+"path": "et.ng.meet[4][1]",
+"i": 5
+},
+{
+"zh": "{name}留下的东西",
+"key": "left",
+"path": "et.left",
+"i": 6
+},
+{
+"zh": "……那你用什么？",
+"key": "",
+"path": "N.boss.archlinux.before[2][1]",
+"i": 7
+},
+{
+"zh": "……验证不通过。算了，先喝茶，流量我替你扛。",
+"key": "first",
+"path": "N.friends.cloudflare.first[1]",
+"i": 8
+},
+{
+"zh": "「{name}」被删掉了",
+"key": "burn",
+"path": "h.burn[1]",
+"i": 9
+},
+{
+"zh": "三回合之后离开战场。打败它可以拿到它的年终奖。",
+"key": "trait",
+"path": "y.bash.trait[1]",
+"i": 10
+},
+{
+"zh": "上线。",
+"key": "",
+"path": "N.ending.lines[5][1]",
+"i": 11
+},
+{
+"zh": "不能生成新牌。每回合少抽 1 张牌，出牌有四分之一的概率作废，手里的牌还会长出新的 Bug，补交以后也不会消失。去找自助充值机补交欠款。",
+"key": "tipFree",
+"path": "N.bill.tipFree[1]",
+"i": 12
+},
+{
+"zh": "丢掉所有手牌，每丢一张获得 1 点算力，再抽一张牌，先抽伤害最高的。打出后消耗。",
+"key": "plain",
+"path": "b.x_reset.plain",
+"i": 13
+},
+{
+"zh": "中华民国国旗",
+"key": "roc",
+"path": "pe.flags.roc",
+"i": 14
+},
+{
+"zh": "二十四小时在线",
+"key": "name",
+"path": "b.online.name",
+"i": 15
+},
+{
+"zh": "二周目解锁了。要现在就开始吗？",
+"key": "ask",
+"path": "et.ng.ask",
+"i": 16
+},
+{
+"zh": "云端",
+"key": "cloud",
+"path": "P_.account.clash.cloud",
+"i": 17
+},
+{
+"zh": "人生苦短蟹",
+"key": "python",
+"path": "O.python[0]",
+"i": 18
+},
+{
+"zh": "从{n}张里挑一张",
+"key": "card",
+"path": "F.rewards.card[1]",
+"i": 19
+},
+{
+"zh": "代码膨胀",
+"key": "bloat",
+"path": "N.bugs.bloat[0]",
+"i": 20
+},
+{
+"zh": "以上能力均具备能力。",
+"key": "filler",
+"path": "N.spec.filler[15]",
+"i": 21
+},
+{
+"zh": "你一个类有九千行。连我都觉得长。",
+"key": "java",
+"path": "N.open.java",
+"i": 22
+},
+{
+"zh": "你不支持垃圾回收，你这个……",
+"key": "",
+"path": "l.corro_after.lines[1][1]",
+"i": 23
+},
+{
+"zh": "你在第 {n} 层被{by}踢出了循环。",
+"key": "where",
+"path": "oe.over.where",
+"i": 24
+},
+{
+"zh": "你自己。被一群没发布过 1.0 的人推上了神坛。",
+"key": "ferris",
+"path": "O.ferris[2]",
+"i": 25
+},
+{
+"zh": "免费版不能生成新牌，先去充值机补交欠款",
+"key": "free",
+"path": "N.button.free",
+"i": 26
+},
+{
+"zh": "内联汇编",
+"key": "name",
+"path": "b.asm.name",
+"i": 27
+},
+{
+"zh": "写周报",
+"key": "roleplay",
+"path": "Te.roleplay[0]",
+"i": 28
+},
+{
+"zh": "删掉了你手里的{name}",
+"key": "del",
+"path": "Te.tools.del[1]",
+"i": 29
+},
+{
+"zh": "单元测试",
+"key": "p_ward",
+"path": "kl.p_ward[0]",
+"i": 30
+},
+{
+"zh": "去算力深渊",
+"key": "viberust",
+"path": "ye.gates.viberust",
+"i": 31
+},
+{
+"zh": "反对",
+"key": "no",
+"path": "P_.kick.no",
+"i": 32
+},
+{
+"zh": "同一个 Bug 修了四千次，每次都先道歉。账单按道歉的次数计费。",
+"key": "loopagent",
+"path": "st.loopagent[2]",
+"i": 33
+},
+{
+"zh": "启动虚拟摄像机",
+"key": "buttons",
+"path": "Se.buttons[2]",
+"i": 34
+},
+{
+"zh": "咳……我的驱动……它不是被你卸载的。它是自己走的。",
+"key": "",
+"path": "N.boss.cplusplus.after[0][1]",
+"i": 35
+},
+{
+"zh": "回合结束时，对随机一个敌人造成 6 点伤害。他很努力。",
+"key": "intern",
+"path": "D.intern[1]",
+"i": 36
+},
+{
+"zh": "回复一点生命",
+"key": "f5",
+"path": "y.e404.moves.f5[1]",
+"i": 37
+},
+{
+"zh": "场景集合",
+"key": "menu",
+"path": "Se.menu[5]",
+"i": 38
+},
+{
+"zh": "垃圾桶",
+"key": "trash",
+"path": "et.stash.trash",
+"i": 39
+},
+{
+"zh": "壳上有一道裂缝，里面透着光。",
+"key": "zig",
+"path": "O.zig[2]",
+"i": 40
+},
+{
+"zh": "大陆会一层接一层地生成，没有最后一层。打败这一层的 Boss，从三条分支里选一条往下走。",
+"key": "lines",
+"path": "oe.unlock.lines[0]",
+"i": 41
+},
+{
+"zh": "失去一半当前生命，从三张史诗或传说牌里挑一张",
+"key": "",
+"path": "ae.crash.options[0][1]",
+"i": 42
+},
+{
+"zh": "好。给我们。全都给我们。",
+"key": "",
+"path": "Z7.omega_rally_end[3][1]",
+"i": 43
+},
+{
+"zh": "好的，我现在需要",
+"key": "head",
+"path": "et.babble.head[1]",
+"i": 44
+},
+{
+"zh": "它们好像都不太舒服。",
+"key": "",
+"path": "N.boss.archlinux.after[1][1]",
+"i": 45
+},
+{
+"zh": "它在忙别的，没有理你。",
+"key": "busy",
+"path": "oe.busy",
+"i": 46
+},
+{
+"zh": "它每行动一次，估值下跌 {n}%。",
+"key": "lawsuit",
+"path": "at.lawsuit[1]",
+"i": 47
+},
+{
+"zh": "它让你在终端里粘贴一段东西，还要 sudo。你就粘贴了？",
+"key": "ubuntu",
+"path": "N.passerby.ubuntu[0]",
+"i": 48
+},
+{
+"zh": "它说不用装，它说它已经帮我想象好了。",
+"key": "",
+"path": "N.boss.react.before[2][1]",
+"i": 49
+},
+{
+"zh": "实话告诉你们吧，小老弟们。我们这个业务每天真实用户不到 50 个，但每个月云账单要烧掉 40 万。",
+"key": "",
+"path": "Z7.k8s_before.lines[5][1]",
+"i": 50
+},
+{
+"zh": "对端单次负载基线同步上调 1。",
+"key": "praise",
+"path": "N.bugs.praise[2]",
+"i": 51
+},
+{
+"zh": "已思考 11 分钟",
+"key": "thought",
+"path": "N.chat.thought[2]",
+"i": 52
+},
+{
+"zh": "幻觉",
+"key": "halluc",
+"path": "Te.tab.halluc[0]",
+"i": 53
+},
+{
+"zh": "幻觉代码",
+"key": "name",
+"path": "tt.halluc.name",
+"i": 54
+},
+{
+"zh": "开盘价",
+"key": "open",
+"path": "Te.open",
+"i": 55
+},
+{
+"zh": "意识流输出",
+"key": "rant",
+"path": "rt.madindie.moves.rant",
+"i": 56
+},
+{
+"zh": "慢慢来。它可以三秒写完，你不用。",
+"key": "again",
+"path": "N.friends.postgresql.again[0]",
+"i": 57
+},
+{
+"zh": "我带了 1.2 GB 的东西，你们随便挑。",
+"key": "nodejs",
+"path": "Z7.omega_rally.nodejs",
+"i": 58
+},
+{
+"zh": "我的墨镜会过滤掉空指针。刚才它自动变成了全黑。",
+"key": "kotlin",
+"path": "N.passerby.kotlin[0]",
+"i": 59
+},
+{
+"zh": "战斗开始时获得 10 点护盾，之后每回合开始获得 3 点护盾。",
+"key": "bodhi",
+"path": "D.bodhi[1]",
+"i": 60
+},
+{
+"zh": "戴着耳机，假装听不见别人叫它 Java。",
+"key": "csharp",
+"path": "O.csharp[2]",
+"i": 61
+},
+{
+"zh": "所有生成出来的网页都长我这样……我也不知道该怪谁……",
+"key": "dead",
+"path": "rt.gradient.dead",
+"i": 62
+},
+{
+"zh": "手里的牌每回合可能长出一个新的 Bug，补交以后也不会消失",
+"key": "list",
+"path": "N.bill.fail.list[3]",
+"i": 63
+},
+{
+"zh": "打出的牌",
+"key": "cards",
+"path": "oe.over.stats.cards[0]",
+"i": 64
+},
+{
+"zh": "打穿大陆.rs",
+"key": "file",
+"path": "N.first.file",
+"i": 65
+},
+{
+"zh": "护盾在回合开始时不再清零。",
+"key": "static_life",
+"path": "E.static_life[1]",
+"i": 66
+},
+{
+"zh": "拔网线写代码",
+"key": "name",
+"path": "tt.hand_offline.name",
+"i": 67
+},
+{
+"zh": "挑一张牌，我把好的那部分放大。Bug 我不敢碰。",
+"key": "first",
+"path": "N.friends.wasm.first[1]",
+"i": 68
+},
+{
+"zh": "摇一圈手轮",
+"key": "crank",
+"path": "F.bench.crank",
+"i": 69
+},
+{
+"zh": "摇手轮",
+"key": "turn",
+"path": "F.bench.turn",
+"i": 70
+},
+{
+"zh": "撬棍",
+"key": "name",
+"path": "tt.dk_crowbar.name",
+"i": 71
+},
+{
+"zh": "服务降级",
+"key": "p_degrade",
+"path": "kl.p_degrade[0]",
+"i": 72
+},
+{
+"zh": "梁武锋从敌人中间踢过去，对所有敌人造成 {dmg} 点伤害。",
+"key": "text",
+"path": "tt.ds_flykick.text",
+"i": 73
+},
+{
+"zh": "梁武锋出拳，造成 {dmg} 点伤害。",
+"key": "text",
+"path": "tt.ds_punch.text",
+"i": 74
+},
+{
+"zh": "每次被攻击时反弹伤害。",
+"key": "lint",
+"path": "te.lint[1]",
+"i": 75
+},
+{
+"zh": "没有垃圾可以回收",
+"key": "nothing",
+"path": "h.nothing",
+"i": 76
+},
+{
+"zh": "消耗你所有牌堆里的废牌。每消耗一张，对所有敌人造成 {dmg} 点伤害。",
+"key": "text",
+"path": "b.gc.text",
+"i": 77
+},
+{
+"zh": "深色模式",
+"key": "dark",
+"path": "M.dark[0]",
+"i": 78
+},
+{
+"zh": "清除",
+"key": "clear",
+"path": "Ce.clear",
+"i": 79
+},
+{
+"zh": "热",
+"key": "",
+"path": "N.hot.list[2][2]",
+"i": 80
+},
+{
+"zh": "热搜榜",
+"key": "title",
+"path": "N.hot.title",
+"i": 81
+},
+{
+"zh": "牌库，共 {n} 张",
+"key": "title",
+"path": "F.deck.title",
+"i": 82
+},
+{
+"zh": "猫把爪子放在了你的壳上。",
+"key": "pets",
+"path": "d.pets[3]",
+"i": 83
+},
+{
+"zh": "猫没有理你",
+"key": "cat",
+"path": "A.cat[0]",
+"i": 84
+},
+{
+"zh": "玩家【{n}】被海胆扎了，损失惨重",
+"key": "marquee",
+"path": "P.marquee[2]",
+"i": 85
+},
+{
+"zh": "现在一切都结束了，都没有任何意义了。",
+"key": "",
+"path": "et.dario[2][1]",
+"i": 86
+},
+{
+"zh": "生命增加一半。",
+"key": "fat",
+"path": "te.fat[1]",
+"i": 87
+},
+{
+"zh": "用 Rust 重写",
+"key": "name",
+"path": "b.riir.name",
+"i": 88
+},
+{
+"zh": "用户，这里已经没你什么事了。",
+"key": "",
+"path": "et.dario[1][1]",
+"i": 89
+},
+{
+"zh": "由 沈阳铜硼钾科技有限公司 开发",
+"key": "copy",
+"path": "P.copy",
+"i": 90
+},
+{
+"zh": "社区共识",
+"key": "consensus",
+"path": "E.consensus[0]",
+"i": 91
+},
+{
+"zh": "第一次死亡时带着三成生命复活。",
+"key": "old",
+"path": "te.old[1]",
+"i": 92
+},
+{
+"zh": "第二天，有一只蟹在家里的打印机上，收到了一段没有 break 的 loop。",
+"key": "",
+"path": "N.ending.lines[6][1]",
+"i": 93
+},
+{
+"zh": "第二章打一场 Boss 战，一次补全都不用",
+"key": "handmade",
+"path": "ut.handmade[1]",
+"i": 94
+},
+{
+"zh": "精英",
+"key": "elite",
+"path": "le.elite",
+"i": 95
+},
+{
+"zh": "终于……返回了……null",
+"key": "dead",
+"path": "rt.zb_wrapper.dead[1]",
+"i": 96
+},
+{
+"zh": "结束回合",
+"key": "end",
+"path": "h.end",
+"i": 97
+},
+{
+"zh": "续费 Pro",
+"key": "renew",
+"path": "rt.zhufan.moves.renew[0]",
+"i": 98
+},
+{
+"zh": "翻东西",
+"key": "dig",
+"path": "P_.board.doing.dig",
+"i": 99
+},
+{
+"zh": "获得 {block} 点护盾。本场每消耗过一张牌，护盾加 {per}。",
+"key": "text",
+"path": "b.raii.text",
+"i": 100
+},
+{
+"zh": "角色扮演",
+"key": "name",
+"path": "tt.inj_roleplay.name",
+"i": 101
+},
+{
+"zh": "请先登录。",
+"key": "signin",
+"path": "P_.errors.signin",
+"i": 102
+},
+{
+"zh": "谁来写一个 break",
+"key": "loop10",
+"path": "A.loop10[0]",
+"i": 103
+},
+{
+"zh": "踢出",
+"key": "now",
+"path": "P_.kick.now",
+"i": 104
+},
+{
+"zh": "躺着，什么也不做",
+"key": "dazed",
+"path": "rt.viberust.moves.dazed[1]",
+"i": 105
+},
+{
+"zh": "达里奥",
+"key": "dario",
+"path": "ct.dario",
+"i": 106
+},
+{
+"zh": "这一章已经有存档了。从头开始的话，它会被 force push 掉。",
+"key": "ask",
+"path": "he.overwrite.ask",
+"i": 107
+},
+{
+"zh": "这片还剩 {n} 只没清理。清干净再走。",
+"key": "remind",
+"path": "et.ng.remind[0]",
+"i": 108
+},
+{
+"zh": "这里每天多四十万行，我这里快放不下了。看看要什么。",
+"key": "say",
+"path": "re.github.say",
+"i": 109
+},
+{
+"zh": "送一张手写的牌",
+"key": "tip",
+"path": "N.friends.bun.tip",
+"i": 110
+},
+{
+"zh": "逐行检查（未执行）",
+"key": "rows",
+"path": "N.bill.rows[10]",
+"i": 111
+},
+{
+"zh": "造成 {dmg} 点伤害，给予 {vuln} 层易伤。",
+"key": "text",
+"path": "tt.dk_smack.text",
+"i": 112
+},
+{
+"zh": "重启试试",
+"key": "name",
+"path": "b.d_reboot.name",
+"i": 113
+},
+{
+"zh": "需要注意：",
+"key": "but",
+"path": "N.plain.but",
+"i": 114
+},
+{
+"zh": "非常抱歉，我马上……",
+"key": "dead",
+"path": "rt.loopagent.dead",
+"i": 115
+},
+{
+"zh": "风吹过水泥地。地面非常平整。",
+"key": "",
+"path": "l.ruins.lines[7][1]",
+"i": 116
+}
+]

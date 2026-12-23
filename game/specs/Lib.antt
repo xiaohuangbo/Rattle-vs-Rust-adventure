@@ -1,0 +1,97 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use
+    at_back, at_bound, at_front, at_set, at_set_other, at_set_same, at_take, drop_next, has_some,
+    swap_permutes, take_next
+from native.List use
+    elements, get_elem?, get_elem?-eq-get_or, get_elem?-eq-none, get_or, lengths, replicate, set
+from std.List use Perm, append-nil, append_assoc, map, reverse
+use std.List.Perm
+from std.Path use ap, subst, sym, ◌∙◌
+from Rattle.game.types use En, ZhHans, ZhHant, i18n-Lang, Offline, LoggingIn, Online, net-Session, net-Msg, Hello, Login, LoginOk, LoginErr, Ping, Pong, State, Move, Bye, Dev, Prod, settings-Difficulty
+
+-- 语言存进存档的编号。
+abbrev pub lang-code : i18n-Lang → ℕ
+lang-code ZhHans = 0
+lang-code ZhHant = 1
+lang-code En = 2
+
+-- 存档里的编号还原成语言。
+abbrev pub lang-from-code : ℕ → i18n-Lang
+lang-from-code c = cond (eqb (c % 3) 0) ZhHans (cond (eqb (c % 3) 1) ZhHant En)
+
+-- 一格里的数，越界当 0。
+abbrev pub slot : List ℕ → ℕ → ℕ
+slot xs i = get_or xs i 0
+
+-- 消息在线路上的编号。
+abbrev pub msg-code : net-Msg → ℕ
+msg-code Hello = 0
+msg-code Login = 1
+msg-code LoginOk = 2
+msg-code LoginErr = 3
+msg-code Ping = 4
+msg-code Pong = 5
+msg-code State = 6
+msg-code Move = 7
+msg-code Bye = 8
+
+-- 编号还原成消息。
+abbrev pub msg-of-code : ℕ → Option net-Msg
+msg-of-code c = cond (eqb c 0) (Some Hello)
+  (cond (eqb c 1) (Some Login)
+  (cond (eqb c 2) (Some LoginOk)
+  (cond (eqb c 3) (Some LoginErr)
+  (cond (eqb c 4) (Some Ping)
+  (cond (eqb c 5) (Some Pong)
+  (cond (eqb c 6) (Some State)
+  (cond (eqb c 7) (Some Move)
+  (cond (eqb c 8) (Some Bye) None))))))))
+
+-- 编号来回一趟还是它自己。
+pub msg-code-roundtrip : (m : net-Msg) → msg-of-code (msg-code m) ≡ Some m
+msg-code-roundtrip Hello = refl
+msg-code-roundtrip Login = refl
+msg-code-roundtrip LoginOk = refl
+msg-code-roundtrip LoginErr = refl
+msg-code-roundtrip Ping = refl
+msg-code-roundtrip Pong = refl
+msg-code-roundtrip State = refl
+msg-code-roundtrip Move = refl
+msg-code-roundtrip Bye = refl
+
+-- 难度的编号。
+abbrev pub difficulty-code : settings-Difficulty → ℕ
+difficulty-code Dev = 0
+difficulty-code Prod = 1
+
+-- 编号是否在表里。
+abbrev pub elem : List ℕ → ℕ → Bool
+elem [] _ = false
+elem (x ∷ xs) y = cond (eqb x y) true (elem xs y)
+
+-- 登录会话的编号。
+abbrev pub session-code : net-Session → ℕ
+session-code Offline = 0
+session-code LoggingIn = 1
+session-code Online = 2
+
+-- xorshift64* 的搅拌：三次移位异或。
+abbrev pub mix : ℕ → ℕ
+mix x = let a = bit_xor x (x / 2 ^ 12) in
+        let b = bit_xor a (a * 2 ^ 25 % 2 ^ 64) in
+        bit_xor b (b / 2 ^ 27)
+
+-- 一步之后的内部状态。
+abbrev pub next-state : ℕ → ℕ
+next-state x = mix x
+
+-- 一步吐出来的数。
+abbrev pub step : ℕ → ℕ
+step x = mix x * 0x2545F4914F6CDD1D % 2 ^ 64
+
+abbrev pub seed-of : ℕ → ℕ
+seed-of s = cond (eqb s 0) 0x9E3779B97F4A7C15 s

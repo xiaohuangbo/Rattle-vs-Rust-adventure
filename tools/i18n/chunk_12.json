@@ -1,0 +1,704 @@
+[
+{
+"zh": "// 热点代码",
+"key": "code",
+"path": "b.x_jit.code",
+"i": 0
+},
+{
+"zh": "// 让开",
+"key": "code",
+"path": "tt.ds_charge.code",
+"i": 1
+},
+{
+"zh": "4910 万",
+"key": "",
+"path": "N.hot.list[0][1]",
+"i": 2
+},
+{
+"zh": "OpenAI 送了你 {n} 步试用",
+"key": "trial",
+"path": "D9.trial",
+"i": 3
+},
+{
+"zh": "SubAgent 已启动，正在处理",
+"key": "task",
+"path": "Te.task[1]",
+"i": 4
+},
+{
+"zh": "malloc 不检查返回值",
+"key": "malloc",
+"path": "y.c.moves.malloc",
+"i": 5
+},
+{
+"zh": "ubcrab.sys 已加载，Ring 0",
+"key": "",
+"path": "N.parse.rows[0][1]",
+"i": 6
+},
+{
+"zh": "《螃蟹法》第 42 条",
+"key": "rule_atk",
+"path": "at.rule_atk[0]",
+"i": 7
+},
+{
+"zh": "一共钓上来十只蟹",
+"key": "fish10",
+"path": "A.fish10[1]",
+"i": 8
+},
+{
+"zh": "一张史诗以上的牌，三选一",
+"key": "card",
+"path": "ne.card",
+"i": 9
+},
+{
+"zh": "不是，人家用得好好的，我凭什么去重写人家啊？",
+"key": "",
+"path": "l.intro.lines[6][1]",
+"i": 10
+},
+{
+"zh": "不等了",
+"key": "",
+"path": "ae.wait.options[1][0]",
+"i": 11
+},
+{
+"zh": "于是，你带着失业的人们的希望，再次踏上了征途。",
+"key": "",
+"path": "_e.prologue.lines[13][1]",
+"i": 12
+},
+{
+"zh": "从入门到精通",
+"key": "book",
+"path": "et.evac.book[1]",
+"i": 13
+},
+{
+"zh": "他已经走了……",
+"key": "",
+"path": "et.ng.room[1][1]",
+"i": 14
+},
+{
+"zh": "代码",
+"key": "",
+"path": "de.groups[0][0]",
+"i": 15
+},
+{
+"zh": "以后再说",
+"key": "patch",
+"path": "I.patch",
+"i": 16
+},
+{
+"zh": "传入分配器",
+"key": "alloc",
+"path": "y.zig.moves.alloc",
+"i": 17
+},
+{
+"zh": "低保到账 +{n}",
+"key": "welfare",
+"path": "P.welfare[0]",
+"i": 18
+},
+{
+"zh": "你为什么要把结构体写成 JSON 存到硬盘，再让同一个进程读回来？它们在同一个进程里！",
+"key": "",
+"path": "N.boss.cplusplus.before[5][1]",
+"i": 19
+},
+{
+"zh": "你们被七万亿美元的融资压扁了。",
+"key": "ultra",
+"path": "$7.ultra[0]",
+"i": 20
+},
+{
+"zh": "你先放手，我就放手。",
+"key": "deadlock",
+"path": "st.deadlock[1]",
+"i": 21
+},
+{
+"zh": "你先松手……你先……你先……",
+"key": "open",
+"path": "rt.zb_deadlock.open[0]",
+"i": 22
+},
+{
+"zh": "你刚才是不是想说，第一代更好用？",
+"key": "open",
+"path": "y.angular.open",
+"i": 23
+},
+{
+"zh": "你每打出一张攻击牌，它获得 2 点护盾。",
+"key": "trait",
+"path": "y.go.trait[1]",
+"i": 24
+},
+{
+"zh": "其实……一台小机器……就够了……我一直都知道……",
+"key": "dead",
+"path": "y.kubernetes.dead",
+"i": 25
+},
+{
+"zh": "冗余备份",
+"key": "t_plate",
+"path": "kl.t_plate[0]",
+"i": 26
+},
+{
+"zh": "出货中",
+"key": "vend",
+"path": "Ce.vend",
+"i": 27
+},
+{
+"zh": "卡牌商店",
+"key": "tip",
+"path": "u.github.tip",
+"i": 28
+},
+{
+"zh": "取消",
+"key": "cancel",
+"path": "pe.cancel",
+"i": 29
+},
+{
+"zh": "只有一层壳",
+"key": "trait",
+"path": "rt.wrapper.trait[0]",
+"i": 30
+},
+{
+"zh": "只能拿一件。剩下的要留给下一个来的人。",
+"key": "sub",
+"path": "ve.sub",
+"i": 31
+},
+{
+"zh": "召唤 DeepSeek，随机攻击 {times} 次，每次 {dmg} 点伤害。",
+"key": "text",
+"path": "tt.ds_chan.text",
+"i": 32
+},
+{
+"zh": "可是你们的代码……都很脏。",
+"key": "",
+"path": "l.omega_rally_end[0][1]",
+"i": 33
+},
+{
+"zh": "嗯，用户想让我",
+"key": "head",
+"path": "et.babble.head[0]",
+"i": 34
+},
+{
+"zh": "声音:关",
+"key": "sound",
+"path": "P.sound[0]",
+"i": 35
+},
+{
+"zh": "复制粘贴大法",
+"key": "name",
+"path": "b.x_paste.name",
+"i": 36
+},
+{
+"zh": "复读蟹",
+"key": "zb_clone",
+"path": "ct.zb_clone",
+"i": 37
+},
+{
+"zh": "大肥鱼替换了 Copilot。Tab 补全变成了生成。",
+"key": "done",
+"path": "ye.doll.done",
+"i": 38
+},
+{
+"zh": "好的！这是一个性能拉满、绝对没有 Bug 的实现：",
+"key": "open",
+"path": "N.chat.open[0]",
+"i": 39
+},
+{
+"zh": "它很感动。回复 10 点生命",
+"key": "",
+"path": "ae.clone.options[1][1]",
+"i": 40
+},
+{
+"zh": "它给你申请了多少台机器？",
+"key": "",
+"path": "N.boss.kubernetes.after[0][1]",
+"i": 41
+},
+{
+"zh": "嵌套 table",
+"key": "table",
+"path": "y.html5.moves.table",
+"i": 42
+},
+{
+"zh": "已落盘操作数指纹与运行环境哈希，作为不可抵赖的审计证据。",
+"key": "filler",
+"path": "N.spec.filler[4]",
+"i": 43
+},
+{
+"zh": "已钓 {n} of 0",
+"key": "count",
+"path": "P.count",
+"i": 44
+},
+{
+"zh": "并为对端一并冻结 7 单位边界契约。",
+"key": "patch",
+"path": "N.bugs.patch[2]",
+"i": 45
+},
+{
+"zh": "延迟",
+"key": "ping",
+"path": "P_.board.cols.ping",
+"i": 46
+},
+{
+"zh": "开发环境",
+"key": "dev",
+"path": "c.mode.dev[0]",
+"i": 47
+},
+{
+"zh": "引用了{name}",
+"key": "cite",
+"path": "Te.cite[0]",
+"i": 48
+},
+{
+"zh": "强壮蟹",
+"key": "name",
+"path": "Qc.tank.name",
+"i": 49
+},
+{
+"zh": "很明显是你没有使用 Rust 重写前端导致的",
+"key": "",
+"path": "l.react_before.lines[3][1]",
+"i": 50
+},
+{
+"zh": "恭喜玩家【{n}】钓到裸指针蟹",
+"key": "marquee",
+"path": "P.marquee[0]",
+"i": 51
+},
+{
+"zh": "我休完假了。让我再敲一次那条命令。",
+"key": "bash",
+"path": "l.omega_rally.bash",
+"i": 52
+},
+{
+"zh": "我只有一个文件。你的牌库太厚了。",
+"key": "first",
+"path": "u.sqlite.first[0]",
+"i": 53
+},
+{
+"zh": "我就用新的",
+"key": "",
+"path": "ae.stable.options[1][0]",
+"i": 54
+},
+{
+"zh": "我想要越跑越快的那种",
+"key": "x_jit",
+"path": "N.asks.x_jit[0]",
+"i": 55
+},
+{
+"zh": "戴着学士帽和单片眼镜。至今没有输出过任何东西，因为输出是副作用。",
+"key": "haskell",
+"path": "O.haskell[2]",
+"i": 56
+},
+{
+"zh": "所有敌人获得 {confuse} 层混淆。",
+"key": "text",
+"path": "tt.inj_dan.text",
+"i": 57
+},
+{
+"zh": "找不到蟹",
+"key": "e404",
+"path": "O.e404[0]",
+"i": 58
+},
+{
+"zh": "护盾不会清零。",
+"key": "keep",
+"path": "E.keep[1]",
+"i": 59
+},
+{
+"zh": "按票数多的走",
+"key": "most",
+"path": "P_.game.most",
+"i": 60
+},
+{
+"zh": "挑两张牌，我帮你删掉。别问 AI 了，问它它舍不得。",
+"key": "first",
+"path": "N.friends.sqlite.first[1]",
+"i": 61
+},
+{
+"zh": "接下来 {v} 个回合，每回合多 1 点能量。",
+"key": "text",
+"path": "tt.dk_ups.text",
+"i": 62
+},
+{
+"zh": "提示：它要释放你的那一回合，先打出一张 try 或者强制退出。",
+"key": "omega",
+"path": "v.omega[2]",
+"i": 63
+},
+{
+"zh": "搜索“新建文件夹 (3)”",
+"key": "search",
+"path": "pe.search",
+"i": 64
+},
+{
+"zh": "攻击",
+"key": "attack",
+"path": "T.attack",
+"i": 65
+},
+{
+"zh": "断电了",
+"key": "plugged",
+"path": "Te.plugged[0]",
+"i": 66
+},
+{
+"zh": "新建文件夹",
+"key": "newFolder",
+"path": "pe.newFolder",
+"i": 67
+},
+{
+"zh": "本场伤害",
+"key": "now",
+"path": "P_.board.cols.now",
+"i": 68
+},
+{
+"zh": "根据《螃蟹法》第 42 条，你已经输了。",
+"key": "cite",
+"path": "st.cite[1]",
+"i": 69
+},
+{
+"zh": "梁武锋连出 {times} 拳，每拳 {dmg} 点伤害。",
+"key": "text",
+"path": "tt.ds_combo.text",
+"i": 70
+},
+{
+"zh": "每三回合公开骂你一次：2 层限流和 2 层弃用。",
+"key": "trait",
+"path": "y.linux.trait[1]",
+"i": 71
+},
+{
+"zh": "每场战斗的第 1 回合多抽 2 张牌。",
+"key": "one_index",
+"path": "D.one_index[1]",
+"i": 72
+},
+{
+"zh": "派出 SubAgent",
+"key": "spawn",
+"path": "rt.agent.moves.spawn[0]",
+"i": 73
+},
+{
+"zh": "涡轮鱼 ::<>",
+"key": "name",
+"path": "b.turbofish.name",
+"i": 74
+},
+{
+"zh": "清理函数",
+"key": "paused",
+"path": "E.paused[0]",
+"i": 75
+},
+{
+"zh": "爆闪",
+"key": "name",
+"path": "tt.dk_strobe.name",
+"i": 76
+},
+{
+"zh": "猫耳蟹",
+"key": "github",
+"path": "O.github[0]",
+"i": 77
+},
+{
+"zh": "生成哪一张",
+"key": "pick",
+"path": "Te.tab.gen.pick",
+"i": 78
+},
+{
+"zh": "用碎纸机删掉一张牌。",
+"key": "remove",
+"path": "F.shop.remove[1]",
+"i": 79
+},
+{
+"zh": "由 AI 生成",
+"key": "by",
+"path": "se.by",
+"i": 80
+},
+{
+"zh": "申请临时抬升本次迭代的算力预算，增量为 {en}，即时放行。",
+"key": "text",
+"path": "b.x_token.text",
+"i": 81
+},
+{
+"zh": "研究预览版……本来就不保证能用……",
+"key": "dead",
+"path": "rt.viberust.dead",
+"i": 82
+},
+{
+"zh": "确认当前执行容器已完成产品身份鉴权。",
+"key": "filler",
+"path": "N.spec.filler[0]",
+"i": 83
+},
+{
+"zh": "祝",
+"key": "zhufan",
+"path": "ct.zhufan",
+"i": 84
+},
+{
+"zh": "祭坛入口",
+"key": "archlinux",
+"path": "le.gates.archlinux",
+"i": 85
+},
+{
+"zh": "程序员 35 岁以后都去哪了",
+"key": "",
+"path": "N.hot.list[2][0]",
+"i": 86
+},
+{
+"zh": "第 37 期 今晚上链接",
+"key": "sub",
+"path": "Se.sub",
+"i": 87
+},
+{
+"zh": "等……到……了……",
+"key": "dead",
+"path": "rt.zb_deadlock.dead[2]",
+"i": 88
+},
+{
+"zh": "结算",
+"key": "title",
+"path": "P_.score.title",
+"i": 89
+},
+{
+"zh": "给予重写警告时多给 {n} 层。",
+"key": "martyr",
+"path": "E.martyr[1]",
+"i": 90
+},
+{
+"zh": "继续瘦身",
+"key": "slim",
+"path": "y.svelte.moves.slim",
+"i": 91
+},
+{
+"zh": "耗电 {light}。给予 {weak} 层虚弱、{vuln} 层易伤。",
+"key": "text",
+"path": "tt.dk_torch.text",
+"i": 92
+},
+{
+"zh": "能不能先别走，直播还开着。",
+"key": "",
+"path": "Z7.indie_after.lines[0][1]",
+"i": 93
+},
+{
+"zh": "脏代码",
+"key": "dirty",
+"path": "C.dirty",
+"i": 94
+},
+{
+"zh": "获得 {block} 点护盾。",
+"key": "t_rock",
+"path": "kl.t_rock[2]",
+"i": 95
+},
+{
+"zh": "获得 {block} 点护盾，这回合多 1 次补全。下一次补全不会幻觉，也不减半。补全不了这张牌。",
+"key": "text",
+"path": "tt.tab_prompt.text",
+"i": 96
+},
+{
+"zh": "要做点什么？",
+"key": "camp",
+"path": "we.camp",
+"i": 97
+},
+{
+"zh": "让我想想",
+"key": "title",
+"path": "et.babble.title[3]",
+"i": 98
+},
+{
+"zh": "读取 main.rs，共 41,203 行",
+"key": "",
+"path": "N.parse.rows[2][1]",
+"i": 99
+},
+{
+"zh": "课程链接在评论区！{n} 位一起下单可以拼团，免费试用送到你们家门口！",
+"key": "",
+"path": "Z7.indie_before.lines[5][1]",
+"i": 100
+},
+{
+"zh": "谁干的……",
+"key": "",
+"path": "et.lab[0][1]",
+"i": 101
+},
+{
+"zh": "跳过门禁，将布局内全部遗留产物一次性交付，每件折算为 {dmg} 单位负载。",
+"key": "text",
+"path": "b.x_ship.text",
+"i": 102
+},
+{
+"zh": "还附带别的效果。",
+"key": "extra",
+"path": "h.intent.extra",
+"i": 103
+},
+{
+"zh": "这里没有可以做空的东西",
+"key": "noShort",
+"path": "Te.noShort",
+"i": 104
+},
+{
+"zh": "退不出",
+"key": "trait",
+"path": "y.vim.trait[0]",
+"i": 105
+},
+{
+"zh": "退出",
+"key": "buttons",
+"path": "Se.buttons[5]",
+"i": 106
+},
+{
+"zh": "造成 {dmg} 点伤害。打倒目标的话，回复 {heal} 点生命。",
+"key": "text",
+"path": "tt.dk_frisk.text",
+"i": 107
+},
+{
+"zh": "造成 {dmg} 点伤害。目标有混淆时再造成一次。",
+"key": "text",
+"path": "tt.inj_jail.text",
+"i": 108
+},
+{
+"zh": "那你为什么在这里？",
+"key": "",
+"path": "l.corro_after.lines[5][1]",
+"i": 109
+},
+{
+"zh": "重写之后的重写",
+"key": "rows",
+"path": "N.bill.rows[4]",
+"i": 110
+},
+{
+"zh": "钓蟹达人",
+"key": "fish10",
+"path": "A.fish10[0]",
+"i": 111
+},
+{
+"zh": "闭嘴！外行！一台三十块钱的服务器，能让你在年底述职 PPT 里画出七层架构图吗？能让你自称有主导千万级云原生高并发分布式容器编排吗？",
+"key": "",
+"path": "l.k8s_before.lines[3][1]",
+"i": 112
+},
+{
+"zh": "页面不存在",
+"key": "none",
+"path": "y.e404.moves.none",
+"i": 113
+},
+{
+"zh": "顺便一提……至少我看过……自己的配置……",
+"key": "dead",
+"path": "N.boss.archlinux.dead",
+"i": 114
+},
+{
+"zh": "顺便一提，我也来了。",
+"key": "archlinux",
+"path": "l.omega_rally.archlinux",
+"i": 115
+},
+{
+"zh": "飞八分蟹派出来的 SubAgent 里干活最多的一只。",
+"key": "sonnet",
+"path": "st.sonnet[2]",
+"i": 116
+}
+]

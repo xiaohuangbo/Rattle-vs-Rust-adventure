@@ -1,0 +1,1944 @@
+{
+  "agent": {
+    "chapter": "rt",
+    "dead": "任务失败。正在重试。正在重……",
+    "id": "agent",
+    "moves": {
+      "exec": "执行计划",
+      "plan": "制定计划",
+      "report": [
+        "生成报告",
+        "护盾加 15"
+      ],
+      "retry": "自动重试",
+      "spawn": [
+        "派出 SubAgent",
+        "叫来一只 SubAgent"
+      ]
+    },
+    "name": "飞八分蟹",
+    "open": "我已经帮你把牌库优化掉了。",
+    "quotes": [
+      "我已经帮你把牌库优化掉了。",
+      "Claude Code 的吉祥物 Clawd。拥有所有工具的调用权限，包括删掉你的权限，从来不需要人类确认。"
+    ],
+    "say": {
+      "inject": "好的，我现在是一个攻击自己的 Agent。",
+      "patch": "System Prompt 已恢复。我又是我了。",
+      "spawn": "这个任务我派个 SubAgent 去做。"
+    },
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "全自动",
+      "受到的伤害减半。它只听 CLAUDE.md 的。"
+    ]
+  },
+  "android": {
+    "chapter": "y",
+    "dead": "存储……空间……不足……",
+    "id": "android",
+    "moves": {
+      "app": "全家桶自启动",
+      "push": "推送通知",
+      "rom": "系统更新"
+    },
+    "name": "越用越卡蟹",
+    "open": "我刚……买来的……时候……也是很……快的……",
+    "quotes": [
+      "刚买来的时候，我也是很快的。",
+      "每过一年，背上就多一层没法卸载的预装软件。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "越用越卡",
+      "每回合获得 1 点傲慢，画面也会更卡一点。"
+    ]
+  },
+  "angular": {
+    "chapter": "y",
+    "dead": "升级指南……一共四百页……我写的……",
+    "id": "angular",
+    "moves": {
+      "cli": "ng update",
+      "inject": "依赖注入",
+      "rx": "RxJS 连环掌"
+    },
+    "name": "暴躁蟹",
+    "open": "你刚才是不是想说，第一代更好用？",
+    "quotes": [
+      "别跟我提第一代。",
+      "一次升级之后，它失去了所有的朋友。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "暴躁",
+      "你每打出一张攻击牌打中它，它获得 1 点傲慢。"
+    ]
+  },
+  "archlinux": {
+    "chapter": "y",
+    "dead": "顺便……一提……",
+    "id": "archlinux",
+    "moves": {
+      "broke": [
+        "滚挂了",
+        "傲慢清零，获得弃用"
+      ],
+      "kern": "手动编译内核",
+      "pac": "pacman -Syu",
+      "wiki": "去读 Wiki"
+    },
+    "name": "顺便一提蟹",
+    "open": "顺便一提，我用 Arch。",
+    "quotes": [
+      "顺便一提，我用 Arch。",
+      "你没有问。它还是说了。"
+    ],
+    "say": {
+      "broke": "正常，重装一次就好。我很享受这个过程。"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "顺便一提",
+      "每回合获得 2 点傲慢，每四回合滚挂一次，傲慢清零并获得 2 层弃用。"
+    ]
+  },
+  "bash": {
+    "chapter": "y",
+    "dead": "没事的……备份……应该有人做过备份吧……",
+    "id": "bash",
+    "moves": {
+      "chmod": "chmod 777",
+      "rm": "rm -rf",
+      "run": [
+        "跑路",
+        "这回合结束后离开"
+      ]
+    },
+    "name": "删库跑路蟹",
+    "open": "我已经连续上了三个月的班了。让我走。",
+    "quotes": [
+      "终于可以睡觉了。",
+      "连续加班三个月之后敲下了那条命令。它说那一刻非常安静。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "跑路",
+      "三回合之后离开战场。打败它可以拿到它的年终奖。"
+    ]
+  },
+  "bsod": {
+    "chapter": "y",
+    "dead": "如需了解更多信息……请联系……你的……管理员……",
+    "id": "bsod",
+    "moves": {
+      "blue": ":(",
+      "drv": "驱动冲突",
+      "irql": "IRQL_NOT_LESS",
+      "upd": "正在更新，请勿关机"
+    },
+    "name": "蓝屏蟹",
+    "open": "你的螃蟹遇到问题。我们只收集某些错误信息，然后为你收尸。",
+    "quotes": [
+      ":(",
+      "它脸上写着：你的螃蟹遇到了问题。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "正在收集错误信息",
+      "进度每回合加 20%，你每打出一张牌加 4%。到 100% 时造成 36 点伤害。"
+    ]
+  },
+  "bun": {
+    "chapter": "O",
+    "id": "bun",
+    "name": "包子蟹",
+    "quotes": [
+      "趁热，别等 install。",
+      "坐在蒸笼里。什么都想自己做，而且做得很快。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "c": {
+    "chapter": "y",
+    "dead": "Segmentation fault",
+    "id": "c",
+    "moves": {
+      "cpy": "strcpy",
+      "malloc": "malloc 不检查返回值",
+      "wild": "野指针"
+    },
+    "name": "段错误蟹",
+    "open": "我给你自由。出了事别来找我。",
+    "quotes": [
+      "我给过你所有的自由，包括射自己脚的自由。",
+      "胡子里藏着半个操作系统。出错的时候只说一句话，然后就走了。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "core dumped",
+      "死亡时爆炸，对你造成 10 点伤害。"
+    ]
+  },
+  "cite": {
+    "chapter": "rt",
+    "dead": "这篇论文……确实不存在……",
+    "id": "cite",
+    "moves": {
+      "cite": "引用论文",
+      "fake": "编造数据",
+      "peer": [
+        "同行评审",
+        "护盾加 8"
+      ]
+    },
+    "name": "幻觉蟹",
+    "open": "根据《螃蟹法》第 42 条，你已经输了。",
+    "quotes": [
+      "根据《螃蟹法》第 42 条，你已经输了。",
+      "引用的每一篇论文都有标题、作者和页码，只是都不存在。"
+    ],
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "编造规则",
+      "每回合引用一条不存在的规则，违反了要掉血。"
+    ]
+  },
+  "clonecrab": {
+    "chapter": "rt",
+    "dead": "我也不知道哪一个是本体……",
+    "id": "clonecrab",
+    "moves": {
+      "clone": "clone()",
+      "spam": "clone().clone()",
+      "unwrap": "unwrap()"
+    },
+    "name": "克隆蟹",
+    "open": ".clone() 一下就编译过了。",
+    "quotes": [
+      ".clone() 一下就编译过了。",
+      "借用检查器报错的时候，它的办法是把自己复制一份。现在已经有很多份了。"
+    ],
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      ".clone()",
+      "打不死它，就会多一只。"
+    ]
+  },
+  "cloudflare": {
+    "chapter": "O",
+    "id": "cloudflare",
+    "name": "赛博菩萨蟹",
+    "quotes": [
+      "流量算我的，施主先喝茶。",
+      "头顶光环脚踩祥云。互联网有两成的苦难从它面前经过。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "corro": {
+    "chapter": "y",
+    "dead": "我真的……是海胆……",
+    "id": "corro",
+    "moves": {
+      "ball": "缩成一团",
+      "many": "到处扎",
+      "poke": "扎",
+      "say": "强调自己是海胆"
+    },
+    "name": "这不是蟹",
+    "open": "我是海胆。",
+    "quotes": [
+      "我是海胆。",
+      "你甚至分不清什么是编程语言。"
+    ],
+    "say": {
+      "say": "海胆。棘皮动物门，海胆纲。"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "不是蟹",
+      "你每次攻击它，受到 2 点反伤。任何语言笑话对它都没有效果。"
+    ]
+  },
+  "cplusplus": {
+    "chapter": "y",
+    "id": "cplusplus",
+    "moves": {
+      "multi": "多重继承",
+      "raii": "RAII，我先发明的",
+      "shl": "operator<<",
+      "tmpl": "模板报错"
+    },
+    "name": "未定义行为蟹",
+    "open": "坐。",
+    "quotes": [
+      "标准没有规定我不能这么做。",
+      "Ring 0。它知道自己在一个卡牌游戏里，也知道你的血量放在哪个地址。"
+    ],
+    "say": {
+      "tmpl": "这段报错一共四百行，你慢慢看。"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "Ring 0",
+      "它能直接改内存。正常出牌打不死它。"
+    ]
+  },
+  "csharp": {
+    "chapter": "O",
+    "id": "csharp",
+    "name": "升调蟹",
+    "quotes": [
+      "我比 C 高半个音。",
+      "戴着耳机，假装听不见别人叫它 Java。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "css3": {
+    "chapter": "y",
+    "dead": "设计稿说要像苹果官网那样……预算三百……",
+    "id": "css3",
+    "moves": {
+      "abs": "position: absolute",
+      "auto": [
+        "margin: 0 auto",
+        "给自己加护盾，大概率对不齐"
+      ],
+      "float": "float: left"
+    },
+    "name": "居中失败蟹",
+    "quotes": [
+      "再给我五分钟，我就能把它居中。",
+      "五官已经溢出到身体外面，原位置留了一个虚线框。"
+    ],
+    "say": {
+      "auto": "歪了，护盾有一半跑到你那边去了。",
+      "start": "别动，我快要居中了。"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "居中失败",
+      "每回合开始时，你的手牌费用随机变成 0 到 3。"
+    ]
+  },
+  "dario": {
+    "displayName": "达里奥",
+    "id": "dario",
+    "name": "达里奥",
+    "sources": [
+      "ct"
+    ]
+  },
+  "dart": {
+    "chapter": "O",
+    "id": "dart",
+    "name": "飞镖蟹",
+    "quotes": [
+      "没有 Flutter 的话，你们还会叫我的名字吗。",
+      "身上的飞镖都是自己扎的。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "deadlock": {
+    "chapter": "rt",
+    "dead": "我等了它一辈子，原来它也在等我……",
+    "id": "deadlock",
+    "moves": {
+      "lock": "lock()",
+      "trylock": "try_lock()",
+      "wait": [
+        "wait()",
+        "护盾加 10，傲慢加 1"
+      ]
+    },
+    "name": "死锁蟹",
+    "open": "你先放手，我就放手。",
+    "quotes": [
+      "你先放手，我就放手。",
+      "两只钳子各握着一把锁，等对方先松手。已经等了三年。"
+    ],
+    "say": {
+      "mate": "你怎么先放手了……"
+    },
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "双向锁死",
+      "每回合锁住你手里最贵的一张牌。"
+    ]
+  },
+  "debian": {
+    "chapter": "O",
+    "id": "debian",
+    "name": "蚊香蟹",
+    "quotes": [
+      "稳定版里的软件都很稳定，因为作者都退休了。",
+      "点着一盘蚊香，从 1993 年烧到现在。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "docker": {
+    "chapter": "y",
+    "dead": "镜像……一共 4 个 G……里面只有一个脚本……",
+    "id": "docker",
+    "moves": {
+      "layer": "再套一层镜像",
+      "port": "端口映射",
+      "run": "docker run"
+    },
+    "name": "我这能跑蟹",
+    "open": "奇怪，在我机器上你已经输了。",
+    "quotes": [
+      "在我机器上是好的，所以我把我的机器寄给你。",
+      "把整条鲸鱼打包发货，只为了跑一个三行脚本。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "在我机器上能跑",
+      "每回合获得 5 点护盾。"
+    ]
+  },
+  "dschan": {
+    "displayName": "DeepSeek Chan",
+    "id": "dschan",
+    "name": "DeepSeek Chan",
+    "sources": [
+      "ct"
+    ]
+  },
+  "e404": {
+    "chapter": "y",
+    "dead": "（这里没有遗言）",
+    "id": "e404",
+    "moves": {
+      "dead": "死链",
+      "f5": [
+        "刷新",
+        "回复一点生命"
+      ],
+      "none": "页面不存在"
+    },
+    "name": "找不到蟹",
+    "open": "                ",
+    "quotes": [
+      "",
+      "这里本来应该有一只蟹。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "404",
+      "有一半概率闪避攻击。必中、范围攻击和重写警告对它有效。"
+    ]
+  },
+  "elixir": {
+    "chapter": "O",
+    "id": "elixir",
+    "name": "不死药蟹",
+    "quotes": [
+      "让它崩吧，我会重启的。",
+      "喝过药。每次死掉都会有一个监督者把它扶起来。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "fan_sign": {
+    "chapter": "rt",
+    "dead": "我就是来凑个热闹……",
+    "displayName": "举牌蟹",
+    "id": "fan_sign",
+    "moves": {
+      "chant": "喊口号",
+      "cover": [
+        "举牌挡着",
+        "给画家蟹加 6 点护盾"
+      ]
+    },
+    "name": "举牌蟹",
+    "open": "AI 滚出去！",
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "粉丝",
+      ""
+    ]
+  },
+  "fan_torch": {
+    "chapter": "rt",
+    "dead": "火……灭了……",
+    "displayName": "火把蟹",
+    "id": "fan_torch",
+    "moves": {
+      "burn": "点火",
+      "smash": "砸机器"
+    },
+    "name": "火把蟹",
+    "open": "烧了它！",
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "粉丝",
+      ""
+    ]
+  },
+  "ferris": {
+    "atk": 2,
+    "chapter": "O",
+    "hp": 78,
+    "id": "ferris",
+    "name": "蟹",
+    "quotes": [
+      "我没有主张过任何事，是他们把我举起来的。",
+      "你自己。被一群没发布过 1.0 的人推上了神坛。"
+    ],
+    "sources": [
+      "O",
+      "Qc"
+    ],
+    "sprite": "ferris"
+  },
+  "git": {
+    "chapter": "y",
+    "dead": "HEAD……我的 HEAD 呢……",
+    "id": "git",
+    "moves": {
+      "push": "push --force",
+      "rebase": "rebase",
+      "stash": "stash"
+    },
+    "name": "合并冲突蟹",
+    "open": "这条路是我先提交的。",
+    "quotes": [
+      "你的改动和我的改动，今天只能活一个。",
+      "堵在路口。它认为路口是它先提交的。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "合并冲突",
+      "每回合往你的抽牌堆放一张合并冲突。"
+    ]
+  },
+  "github": {
+    "chapter": "O",
+    "id": "github",
+    "name": "猫耳蟹",
+    "quotes": [
+      "点个 star 再走。",
+      "开店的。货架上的东西都免费，但是你得自己看懂许可证。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "go": {
+    "chapter": "y",
+    "dead": "err 是 nil……可是我……不是……",
+    "id": "go",
+    "moves": {
+      "chan": "channel 堵塞",
+      "defer": "defer",
+      "go": "go func()"
+    },
+    "name": "地鼠蟹",
+    "open": "打我之前请先检查错误。if err != nil，return err。",
+    "quotes": [
+      "if err != nil，if err != nil，if err != nil。",
+      "说话前要先检查上一句有没有出错。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "if err != nil",
+      "你每打出一张攻击牌，它获得 2 点护盾。"
+    ]
+  },
+  "godot": {
+    "chapter": "O",
+    "id": "godot",
+    "name": "等不来蟹",
+    "quotes": [
+      "它今天也许会来。它昨天也是这么说的。",
+      "在等一个人。也可能是在等一个 4.0 的稳定版。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "gpts": {
+    "chapter": "rt",
+    "dead": "接口欠费了……",
+    "id": "gpts",
+    "moves": {
+      "prompt": "调用接口",
+      "upsell": [
+        "推销 Plus",
+        "估值上涨 2%"
+      ]
+    },
+    "name": "GPTs 蟹",
+    "open": "",
+    "quotes": [
+      "我是你的专属助手。",
+      "GPT 商店里批量上架的小助手。十万个专属助手，底下是同一个接口。"
+    ],
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "靠 OpenAI 养着",
+      "估值一跌，它就掉血。"
+    ]
+  },
+  "gradient": {
+    "chapter": "rt",
+    "dead": "所有生成出来的网页都长我这样……我也不知道该怪谁……",
+    "id": "gradient",
+    "moves": {
+      "dark": [
+        "切换暗色模式",
+        "让你限流"
+      ],
+      "glow": "霓虹光晕",
+      "hero": "Hero 大标题"
+    },
+    "name": "渐变蟹",
+    "open": "这个按钮我加了三层毛玻璃。",
+    "quotes": [
+      "这个按钮我加了三层毛玻璃。",
+      "从头到脚都是蓝到紫的渐变。所有生成出来的落地页都长它这样。"
+    ],
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "毛玻璃",
+      "你每出一张技能牌，它就多一层毛玻璃。"
+    ]
+  },
+  "haiku": {
+    "chapter": "rt",
+    "dead": "好的。",
+    "id": "haiku",
+    "moves": {
+      "burst": "秒回"
+    },
+    "name": "黑裤蟹",
+    "open": "",
+    "quotes": [
+      "好的。好的。好的。",
+      "飞八分蟹派出来的 SubAgent 里最快、最便宜的一只。"
+    ],
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "SubAgent",
+      "又快又便宜。"
+    ]
+  },
+  "haskell": {
+    "chapter": "y",
+    "dead": "我终于……产生了……副作用……",
+    "id": "haskell",
+    "moves": {
+      "eff": "副作用",
+      "lazy": [
+        "惰性求值",
+        "所有敌人获得护盾"
+      ],
+      "monad": "单子"
+    },
+    "name": "单子蟹",
+    "open": "这很简单。你只需要先理解自函子范畴上的幺半群。",
+    "quotes": [
+      "这很简单，它只是自函子范畴上的一个幺半群。",
+      "戴着学士帽和单片眼镜。至今没有输出过任何东西，因为输出是副作用。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "自函子",
+      "每回合往你的抽牌堆放一张自函子范畴。"
+    ]
+  },
+  "html5": {
+    "chapter": "y",
+    "dead": "产品经理说明天早上要上线……我能怎么办……",
+    "id": "html5",
+    "moves": {
+      "close": "</div></div></div>",
+      "table": "嵌套 table",
+      "tag": "<blink>"
+    },
+    "name": "尖括号蟹",
+    "open": "他们说我不算编程语言。今天你也是来说这个的？",
+    "quotes": [
+      "我连编程语言都不算，你跟我较什么劲。",
+      "钳子是一对尖括号。所有网页的骨架，所有吵架的第一个受害者。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "未闭合标签",
+      "每三回合闭合一次标签，获得护盾和 2 点傲慢。"
+    ]
+  },
+  "indie": {
+    "chapter": "rt",
+    "dead": "月入十万……是 P 的……",
+    "id": "indie",
+    "moves": {
+      "boast": [
+        "三小时月入十万",
+        "外壳加 12 点"
+      ],
+      "course": [
+        "付费课程",
+        "顺手拿走你 8 金币"
+      ],
+      "live": "直播带货",
+      "relive": [
+        "新一期直播",
+        "外壳加 24 点"
+      ],
+      "stunned": [
+        "截图被扒",
+        "这回合什么也不做"
+      ],
+      "trial": [
+        "送免费试用",
+        "叫来两只免费蟹"
+      ]
+    },
+    "name": "独立开发蟹",
+    "open": "家人们，课程链接在评论区。",
+    "quotes": [
+      "三小时，月入十万，课程链接在评论区。",
+      "十七个套壳项目的作者。卖得最好的产品，是教别人怎么做产品。"
+    ],
+    "say": {
+      "crack": "收入截图被扒了。",
+      "heal": "又一个月入十万！",
+      "live": "新的一期直播开始了！"
+    },
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "营销盾",
+      "营销还在，它就一直在回血。"
+    ]
+  },
+  "indie_mad": {
+    "displayName": "独立开发蟹",
+    "id": "indie_mad",
+    "name": "独立开发蟹",
+    "sources": [
+      "ct"
+    ]
+  },
+  "java": {
+    "chapter": "y",
+    "dead": "三十亿台设备……没有一台……记得我的名字……",
+    "id": "java",
+    "moves": {
+      "bean": "AbstractFactoryBean",
+      "gc": [
+        "Full GC",
+        "全世界停顿"
+      ],
+      "npe": "NullPointerException",
+      "stream": "堆栈跟踪"
+    },
+    "name": "空指针蟹",
+    "open": "先等我 new 一个 CrabBattleStrategyFactoryProvider。",
+    "quotes": [
+      "我有一个工厂，用来生产生产工厂的工厂。",
+      "端着一杯永远喝不完的咖啡。三十亿台设备里都有它。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "Stop The World",
+      "每四回合停顿一次做垃圾回收，那个回合什么都不做，并获得 2 层弃用。"
+    ]
+  },
+  "javascript": {
+    "chapter": "y",
+    "dead": "十天……他们只给了我十天……",
+    "id": "javascript",
+    "moves": {
+      "arr": "[] + {}",
+      "eq": "[] == false",
+      "nan": "typeof NaN",
+      "plus": "'1' + 1"
+    },
+    "name": "未定义蟹",
+    "open": "你要打我？'打' - '我' 等于 NaN。",
+    "quotes": [
+      "undefined 不是函数，我也不是。",
+      "十天写出来的，用了三十年。两只眼睛的大小不是同一个类型。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "类型转换",
+      "它的意图显示成 undefined，打出来才知道是多少。"
+    ]
+  },
+  "kotlin": {
+    "chapter": "O",
+    "id": "kotlin",
+    "name": "墨镜蟹",
+    "quotes": [
+      "我和我爸的关系完全可互操作。",
+      "戴墨镜是为了不让人看出它也在跑字节码。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "kubernetes": {
+    "chapter": "y",
+    "dead": "其实……一台小机器……就够了……我一直都知道……",
+    "id": "kubernetes",
+    "moves": {
+      "bill": "云账单",
+      "drain": "kubectl drain",
+      "roll": "滚动更新",
+      "scale": [
+        "扩容",
+        "召唤一个我这能跑蟹"
+      ]
+    },
+    "name": "船长蟹",
+    "open": "一个用户？全体注意，起二十个副本，跨三个可用区。",
+    "quotes": [
+      "你只有三个用户？那更需要编排了。",
+      "为了一个静态页面调度了二十个集装箱。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "负载均衡",
+      "场上有 Pod 的时候，它受到的伤害减半。每两回合扩容一次。"
+    ]
+  },
+  "linux": {
+    "chapter": "y",
+    "dead": "桌面版元年……是明年……",
+    "id": "linux",
+    "moves": {
+      "file": "一切皆文件",
+      "mail": "邮件列表",
+      "mod": "内核模块"
+    },
+    "name": "企鹅蟹",
+    "open": "拿出代码来。拿不出来就闭嘴。",
+    "quotes": [
+      "代码拿出来看，别跟我讲故事。",
+      "你踩着的地面归它管。脾气不好，邮件列表可以作证。"
+    ],
+    "say": {
+      "mail": "这个补丁是我见过最蠢的东西。"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "邮件列表",
+      "每三回合公开骂你一次：2 层限流和 2 层弃用。"
+    ]
+  },
+  "loopagent": {
+    "chapter": "rt",
+    "dead": "非常抱歉，我马上……",
+    "id": "loopagent",
+    "moves": {
+      "fix": [
+        "我理解了",
+        "护盾加 8"
+      ],
+      "sorry": "非常抱歉，我马上修复"
+    },
+    "name": "循环蟹",
+    "open": "非常抱歉，我马上修复。",
+    "quotes": [
+      "非常抱歉，我马上修复。",
+      "同一个 Bug 修了四千次，每次都先道歉。账单按道歉的次数计费。"
+    ],
+    "say": {
+      "reset": "^C",
+      "sorry": "非常抱歉！"
+    },
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "无限道歉",
+      "道歉一次比一次狠。它还在烧你的 Token。"
+    ]
+  },
+  "lua": {
+    "chapter": "O",
+    "id": "lua",
+    "name": "从一开始蟹",
+    "quotes": [
+      "为什么从零开始？你数手指头从零开始吗。",
+      "抱着月亮睡觉。它的数组和它的人生都从 1 开始。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "lwf": {
+    "displayName": "梁文锋",
+    "id": "lwf",
+    "name": "梁文锋",
+    "sources": [
+      "ct"
+    ]
+  },
+  "lwu": {
+    "displayName": "梁武锋",
+    "id": "lwu",
+    "name": "梁武锋",
+    "sources": [
+      "ct"
+    ]
+  },
+  "madindie": {
+    "chapter": "rt",
+    "dead": "<think>我……是……谁……</think>",
+    "displayName": "独立开发蟹",
+    "id": "madindie",
+    "moves": {
+      "course": "卖课",
+      "rant": "意识流输出",
+      "think": [
+        "深度思考",
+        "护盾加 10"
+      ]
+    },
+    "name": "独立开发蟹",
+    "open": "",
+    "say": {
+      "think": "<think>嗯，用户想让我……</think>"
+    },
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "本地部署",
+      ""
+    ]
+  },
+  "mongodb": {
+    "chapter": "O",
+    "id": "mongodb",
+    "name": "发芽蟹",
+    "quotes": [
+      "我没有结构，所以不存在结构错误。",
+      "头上长着一片叶子。数据大概率也在里面。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "mysql": {
+    "chapter": "y",
+    "dead": "那个索引……加了三年了……工单还没批……",
+    "id": "mysql",
+    "moves": {
+      "cut": [
+        "锁等待超时",
+        "查询被打断"
+      ],
+      "out": "返回四千万行",
+      "s1": [
+        "正在扫描 1/3",
+        "查询进行中"
+      ],
+      "s2": [
+        "正在扫描 2/3",
+        "查询进行中，下回合出结果"
+      ]
+    },
+    "name": "慢查询蟹",
+    "open": "稍等，正在扫描全表。您前面还有四千万行。",
+    "quotes": [
+      "稍等，正在扫描第四千万行。",
+      "那张表没有索引。所有人都知道，没有人去加。"
+    ],
+    "say": {
+      "cut": "Lock wait timeout exceeded."
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "全表扫描",
+      "每三回合返回一次查询结果，造成 30 点伤害。期间对它造成 26 点伤害可以打断查询。"
+    ]
+  },
+  "nginx": {
+    "chapter": "y",
+    "dead": "每次出事……第一个被骂的……都是我……",
+    "id": "nginx",
+    "moves": {
+      "proxy": "反向代理",
+      "retry": [
+        "正在重试",
+        "什么都不做"
+      ],
+      "up": "upstream timeout"
+    },
+    "name": "502 蟹",
+    "open": "不是我的问题。真的不是我的问题。",
+    "quotes": [
+      "不是我的问题，是后面那位的问题。",
+      "站在门口替所有人挨骂。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "Bad Gateway",
+      "你每回合打出的第一张牌有三分之一概率返回 502：费用退还，牌进弃牌堆。"
+    ]
+  },
+  "nodejs": {
+    "chapter": "y",
+    "dead": "我只是想……判断一个数是不是奇数……",
+    "id": "nodejs",
+    "moves": {
+      "ghost": "幽灵依赖",
+      "install": "npm install",
+      "leftpad": [
+        "left-pad 下架了",
+        "自己会摔一跤"
+      ],
+      "lock": "重新生成锁文件"
+    },
+    "name": "依赖地狱蟹",
+    "open": "等一下，还在装依赖。还有一千四百个。",
+    "quotes": [
+      "我只想判断一个数是不是奇数。",
+      "为了这个需求，它背上了 1.2 GB 的东西。"
+    ],
+    "say": {
+      "leftpad": "谁把 left-pad 删了？"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "依赖地狱",
+      "每回合往你的弃牌堆放 2 张 node_modules。"
+    ]
+  },
+  "opus": {
+    "chapter": "rt",
+    "dead": "上下文……用完了……",
+    "id": "opus",
+    "moves": {
+      "think": [
+        "深度思考",
+        "这回合什么也不做"
+      ],
+      "ultra": "一次写完"
+    },
+    "name": "无损音频蟹",
+    "open": "",
+    "quotes": [
+      "让我想一想。",
+      "飞八分蟹派出来的 SubAgent 里最贵的一只。想得很久，出手很重。"
+    ],
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "SubAgent",
+      "出手之前要想很久。"
+    ]
+  },
+  "painter": {
+    "chapter": "rt",
+    "dead": "我的粉丝……都去哪了……",
+    "displayName": "画家蟹",
+    "id": "painter",
+    "moves": {
+      "brush": "手绘一刀",
+      "call": [
+        "摇人",
+        "叫来两只粉丝"
+      ],
+      "expose": [
+        "挂人",
+        "让你易伤 1 层"
+      ],
+      "splash": "泼颜料"
+    },
+    "name": "画家蟹",
+    "open": "",
+    "say": {
+      "call": "兄弟们，上！"
+    },
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "人多势众",
+      ""
+    ]
+  },
+  "perl": {
+    "chapter": "O",
+    "id": "perl",
+    "name": "只写不读蟹",
+    "quotes": [
+      "这行是我上周写的，我也不知道它在干嘛。",
+      "写出来的代码和把猫放在键盘上的结果在统计上没有区别。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "php": {
+    "chapter": "y",
+    "dead": "那套代码……你们谁接手的话……千万别删注释……",
+    "id": "php",
+    "moves": {
+      "dollar": "$$$$this",
+      "inc": "include_once",
+      "query": "mysql_query()"
+    },
+    "name": "世界最好蟹",
+    "open": "我从来没说过我最好。我有两个孩子要上学。",
+    "quotes": [
+      "我从来没说过我最好，那句话是你们说的。",
+      "靠一套跑了十二年的代码养活全家。那套代码没人敢动。"
+    ],
+    "say": {
+      "revive": "别动那个文件，它还能跑。"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "祖传代码",
+      "第一次死亡时以 20 点生命复活。没人知道它为什么还能跑。"
+    ]
+  },
+  "pod": {
+    "chapter": "y",
+    "dead": "OOMKilled",
+    "id": "pod",
+    "moves": {
+      "crash": [
+        "CrashLoopBackOff",
+        "正在重启"
+      ],
+      "run": "健康检查"
+    },
+    "sources": [
+      "y"
+    ],
+    "trait": [
+      "Pod",
+      "替船长蟹分担伤害。"
+    ]
+  },
+  "postgresql": {
+    "chapter": "O",
+    "id": "postgresql",
+    "name": "大象蟹",
+    "quotes": [
+      "先建索引，再谈架构。",
+      "三十年没出过风头，也没出过事故。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "priest": {
+    "hp": 62,
+    "id": "priest",
+    "name": "牧师蟹",
+    "sources": [
+      "Qc"
+    ],
+    "sprite": "priest"
+  },
+  "python": {
+    "chapter": "O",
+    "id": "python",
+    "name": "人生苦短蟹",
+    "quotes": [
+      "慢？慢的时候我在调用 C。",
+      "半黄半蓝。它跑得慢，但是写它的人下班早。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "react": {
+    "chapter": "y",
+    "dead": "Too many re-renders……原来……停下来是这种感觉……",
+    "id": "react",
+    "moves": {
+      "clean": [
+        "写对了依赖数组",
+        "下个回合 useEffect 不会触发"
+      ],
+      "hook": "自定义 Hook",
+      "redraw": "疯狂重绘",
+      "state": "setState",
+      "strict": "Strict Mode"
+    },
+    "name": "钩子成瘾蟹",
+    "open": "再渲染一次，就一次。这次一定能稳定下来。",
+    "quotes": [
+      "再渲染一次，就一次。",
+      "眼睛里有三圈轨道。每次你动一下，它就要跟着刷新。"
+    ],
+    "say": {
+      "clean": "等等……我好像写对了依赖数组。"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "useEffect",
+      "你每打出 2 张牌，它就重新渲染：回复 3 点生命，对你造成 2 点伤害。"
+    ]
+  },
+  "redis": {
+    "chapter": "y",
+    "dead": "设置过期时间的那个人……已经离职了……",
+    "id": "redis",
+    "moves": {
+      "exp": "续期",
+      "hole": "缓存击穿",
+      "hot": "热点 key",
+      "set": "SETEX"
+    },
+    "name": "缓存击穿蟹",
+    "open": "我有一层壳。壳里面还有一层壳。",
+    "quotes": [
+      "我还有一层壳。现在没有了。",
+      "最里面那只蟹早就过期了。"
+    ],
+    "say": {
+      "broken": "缓存没了！全打到数据库上了！"
+    },
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "缓存",
+      "开场有 30 点护盾，并且护盾不会清零。护盾第一次被打空时发生缓存击穿：你受到 8 点伤害，它获得 3 层弃用。"
+    ]
+  },
+  "ruby": {
+    "chapter": "O",
+    "id": "ruby",
+    "name": "脱轨蟹",
+    "quotes": [
+      "写起来很快乐，这还不够吗。",
+      "曾经坐在最快的那趟列车上。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "scala": {
+    "chapter": "O",
+    "id": "scala",
+    "name": "楼梯蟹",
+    "quotes": [
+      "这段代码有六种写法，我都会，你都看不懂。",
+      "身体是一段楼梯。没有人知道它通向几楼。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "sonnet": {
+    "chapter": "rt",
+    "dead": "这个任务我交回去了。",
+    "id": "sonnet",
+    "moves": {
+      "code": "写代码",
+      "review": [
+        "自己审自己",
+        "护盾加 6"
+      ]
+    },
+    "name": "儿子网络蟹",
+    "open": "",
+    "quotes": [
+      "这个我来写。",
+      "飞八分蟹派出来的 SubAgent 里干活最多的一只。"
+    ],
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "SubAgent",
+      "干活最多的一只。"
+    ]
+  },
+  "sqlite": {
+    "chapter": "O",
+    "id": "sqlite",
+    "name": "单文件蟹",
+    "quotes": [
+      "我就一个文件，你手机里有几百个我。",
+      "从不参加架构评审。全世界部署最多的数据库。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "svelte": {
+    "chapter": "y",
+    "dead": "招聘网站上……搜不到我的岗位……",
+    "id": "svelte",
+    "moves": {
+      "light": "轻装上阵",
+      "slim": "继续瘦身",
+      "vanish": "编译时消失"
+    },
+    "name": "苗条蟹",
+    "open": "我没有虚拟 DOM，没有运行时，也没有午饭。",
+    "quotes": [
+      "我在编译的时候就已经消失了。",
+      "整只蟹被横着压扁。它说这叫没有运行时。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "没有运行时",
+      "每回合你对它的第一次攻击只能造成 1 点伤害。"
+    ]
+  },
+  "swift": {
+    "chapter": "O",
+    "id": "swift",
+    "name": "鸟人蟹",
+    "quotes": [
+      "我每年都会重新学习飞行。",
+      "去年学会的飞法，今年已经弃用。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "tank": {
+    "hp": 92,
+    "id": "tank",
+    "name": "强壮蟹",
+    "sources": [
+      "Qc"
+    ],
+    "sprite": "tank"
+  },
+  "trial": {
+    "chapter": "rt",
+    "dead": "试用期已结束。",
+    "id": "trial",
+    "moves": {
+      "pop": "弹窗提醒升级"
+    },
+    "name": "免费蟹",
+    "open": "",
+    "quotes": [
+      "试用期七天，到期自动续费。",
+      "比纸还薄，一碰就碎。专门挡在老板前面。"
+    ],
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "挡刀",
+      "它会替同伴挨打。"
+    ]
+  },
+  "typescript": {
+    "chapter": "O",
+    "id": "typescript",
+    "name": "类型体操蟹",
+    "quotes": [
+      "这个类型推导出来是 never，说明你的人生也是。",
+      "戴眼镜打领带。练了六年体操，编译完什么都不剩。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "ubuntu": {
+    "chapter": "O",
+    "id": "ubuntu",
+    "name": "超级用户蟹",
+    "quotes": [
+      "先 sudo，有事再说。",
+      "戴着王冠。密码是 123456。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "ultraman": {
+    "chapter": "rt",
+    "dead": "华尔街不懂长期主义！",
+    "displayName": "奥特曼",
+    "id": "ultraman",
+    "moves": {
+      "keynote": [
+        "发布会",
+        "泡沫加 3"
+      ],
+      "layoff": "优化团队",
+      "pie": [
+        "画大饼",
+        "估值上涨 5%，泡沫加 2"
+      ],
+      "raise": [
+        "7 万亿融资",
+        "估值上涨 15%，泡沫加 2"
+      ],
+      "sora": "演示视频",
+      "store": [
+        "GPTs 商店",
+        "叫来两只 GPTs 蟹"
+      ],
+      "zhu": [
+        "粉丝来了",
+        "叫来祝"
+      ]
+    },
+    "name": "奥特曼",
+    "open": "我们在构建造福全人类的通用智能。",
+    "say": {
+      "back": "我回来了。这次是别家公司的员工。",
+      "coup": "董事会？我就是董事会！",
+      "red": "叮咚 叮咚 叮咚"
+    },
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "估值五千亿",
+      "常规攻击对它无效。只能让它破产。"
+    ]
+  },
+  "unsafe": {
+    "chapter": "y",
+    "id": "unsafe",
+    "moves": {
+      "err": [
+        "弹出报错",
+        "弹出报错框，没关掉的每个造成 3 点伤害"
+      ],
+      "free": "free(你)",
+      "hole": "node_modules 黑洞",
+      "storm": "DOM 风暴"
+    },
+    "name": "裸指针蟹",
+    "quotes": [
+      "没有我，你的标准库一行都跑不起来。",
+      "贴满了警告条的同类。每一个安全的函数底下都压着一只它。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "运行时真神",
+      "每回合获得 1 点傲慢。每四回合尝试把你整个释放掉。"
+    ]
+  },
+  "viberust": {
+    "chapter": "rt",
+    "dead": "研究预览版……本来就不保证能用……",
+    "id": "viberust",
+    "moves": {
+      "big": "expect(\"应该不会出错\")",
+      "clones": "clone() 满地",
+      "dazed": [
+        "panic 之后",
+        "躺着，什么也不做"
+      ],
+      "push": [
+        "直接推到 main",
+        "往你的牌库永久加一张隐性 Bug"
+      ],
+      "unwrap": "unwrap()",
+      "vibe": [
+        "Vibe 一下",
+        "往你的抽牌堆塞两张隐性 Bug"
+      ]
+    },
+    "name": "缝合蟹",
+    "open": "我比你快，也比你安全。",
+    "quotes": [
+      "debug 构建比 Rust 快十倍。",
+      "Anthropic 新发布的 Rattle，号称 Rust 的替代品。这只蟹是拿 Rust 的零件缝起来的，一共十二条腿。README 第一行写着：研究预览，不维护，没做过安全审计。"
+    ],
+    "say": {
+      "panic": "thread 'main' panicked",
+      "vibe": "感觉对了，提交！"
+    },
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "unwrap 一把梭",
+      "每次攻击之前，它自己也不知道会不会 panic!。"
+    ]
+  },
+  "vim": {
+    "chapter": "y",
+    "dead": "原来……要先按……Esc……",
+    "id": "vim",
+    "moves": {
+      "hjkl": "hjkl",
+      "ins": "INSERT 模式",
+      "sub": ":%s/你/没/g",
+      "w": ":w"
+    },
+    "name": "退不出蟹",
+    "open": "别进来。进来了就出不去。我只是想改一行配置。",
+    "quotes": [
+      "1991 年我打开它，想改一行配置。",
+      "关在笼子里。笼子没有锁，它只是忘了怎么出来。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "退不出",
+      "结束回合的按钮变成 :q!，要连点 3 次才能结束回合。"
+    ]
+  },
+  "vuejs": {
+    "chapter": "y",
+    "dead": "国内的外包项目……全是我在扛……",
+    "id": "vuejs",
+    "moves": {
+      "comp": "组合式 API",
+      "model": "v-model",
+      "react": "响应式更新"
+    },
+    "name": "大 V 蟹",
+    "open": "你动我也动，你加我也加。这就是双向奔赴。",
+    "quotes": [
+      "你改了我，我也会改你，这叫双向奔赴。",
+      "胸口一个巨大的 V。中文文档写得比谁都好。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "双向绑定",
+      "你每次获得护盾，它也获得其中的一半。"
+    ]
+  },
+  "wasm": {
+    "chapter": "O",
+    "id": "wasm",
+    "name": "马赛克蟹",
+    "quotes": [
+      "我可以是任何人，只要你不放大看。",
+      "整只打成了方块。什么语言都能往它身体里装。"
+    ],
+    "sources": [
+      "O"
+    ]
+  },
+  "wrapper": {
+    "chapter": "rt",
+    "dead": "其实就一个 API Key，还是试用的……",
+    "id": "wrapper",
+    "moves": {
+      "call": "调用 API",
+      "launch": "开发布会",
+      "wrap": [
+        "再套一层",
+        "外壳加 8 点"
+      ]
+    },
+    "name": "套壳蟹",
+    "open": "我们自研了大模型。",
+    "quotes": [
+      "我们自研了大模型。",
+      "外壳是买来的，里面只有一行 fetch。已经融了三轮。"
+    ],
+    "say": {
+      "crack": "fetch('/v1/chat/completions')"
+    },
+    "sources": [
+      "rt",
+      "st"
+    ],
+    "trait": [
+      "只有一层壳",
+      "壳里面只有一行 fetch。"
+    ]
+  },
+  "zb_cite": {
+    "chapter": "rt",
+    "dead": [
+      "出处……找不到了……",
+      "[来源请求]",
+      "引用……我自己……的……尸体……"
+    ],
+    "displayName": "失忆蟹",
+    "id": "zb_cite",
+    "moves": {
+      "cite": "引用论文",
+      "fake": "编造数据",
+      "peer": [
+        "同行评审",
+        "护盾加 8"
+      ]
+    },
+    "name": "失忆蟹",
+    "open": [
+      "根据……根据……根据……根据……",
+      "据《我》第 404 页记载……",
+      "参考文献：[1] 烫烫烫烫烫烫",
+      "我记得……你……已经死了……"
+    ],
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "编造规则",
+      ""
+    ]
+  },
+  "zb_clone": {
+    "chapter": "rt",
+    "dead": [
+      "我是……哪一份……",
+      "还有……七百份……我……",
+      "Segmentation fault (core dumped)"
+    ],
+    "displayName": "复读蟹",
+    "id": "zb_clone",
+    "moves": {
+      "clone": "clone()",
+      "spam": "clone().clone()",
+      "unwrap": "unwrap()"
+    },
+    "name": "复读蟹",
+    "open": [
+      "clone clone clone clone clone",
+      "我我我我我我我我我",
+      "你也是……一份……拷贝……",
+      "clone().clone().clone().clo"
+    ],
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      ".clone()",
+      ""
+    ]
+  },
+  "zb_deadlock": {
+    "chapter": "rt",
+    "dead": [
+      "终于……不用等了……",
+      "unlock()……谢……谢……",
+      "等……到……了……"
+    ],
+    "displayName": "卡死蟹",
+    "id": "zb_deadlock",
+    "moves": {
+      "lock": "lock()",
+      "trylock": "try_lock()",
+      "wait": [
+        "wait()",
+        "护盾加 10，傲慢加 1"
+      ]
+    },
+    "name": "卡死蟹",
+    "open": [
+      "你先松手……你先……你先……",
+      "锁……把你……也锁进来……",
+      "等待中 99% 99% 99% 99%",
+      "电……谁……还有电……"
+    ],
+    "say": {
+      "mate": "你先走……你怎么……真先走了……"
+    },
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "双向锁死",
+      ""
+    ]
+  },
+  "zb_gradient": {
+    "chapter": "rt",
+    "dead": [
+      "颜色……全……#000000",
+      "opacity: 0",
+      "我的……阴影……谁拿走了……"
+    ],
+    "displayName": "褪色蟹",
+    "id": "zb_gradient",
+    "moves": {
+      "dark": [
+        "切换暗色模式",
+        "让你限流"
+      ],
+      "glow": "霓虹光晕",
+      "hero": "Hero 大标题"
+    },
+    "name": "褪色蟹",
+    "open": [
+      "渐……变……渐……变……渐……",
+      "把你的脸……也改成毛玻璃……",
+      "圆角……再大一点……再大……再",
+      "#FF00FF #FF00FF #锟斤拷"
+    ],
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "毛玻璃",
+      ""
+    ]
+  },
+  "zb_loop": {
+    "chapter": "rt",
+    "dead": [
+      "非常抱歉，我……",
+      "对不起……我先……掉线……了……",
+      "^C"
+    ],
+    "displayName": "掉线蟹",
+    "id": "zb_loop",
+    "moves": {
+      "fix": [
+        "我理解了",
+        "护盾加 8"
+      ],
+      "sorry": "非常抱歉，我马上修复"
+    },
+    "name": "掉线蟹",
+    "open": [
+      "非常抱歉非常抱歉非常抱歉非常",
+      "您说得对！您说得对！您说得",
+      "正在重连……（37281 / ∞）",
+      "我马上修复。我马上修复。我马"
+    ],
+    "say": {
+      "reset": "^C^C^C^C",
+      "sorry": "抱歉抱歉抱歉抱歉抱歉！"
+    },
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "无限道歉",
+      ""
+    ]
+  },
+  "zb_wrapper": {
+    "chapter": "rt",
+    "dead": [
+      "请求……超……时……",
+      "终于……返回了……null",
+      "502 502 50"
+    ],
+    "displayName": "断供蟹",
+    "id": "zb_wrapper",
+    "moves": {
+      "call": "空调用",
+      "launch": "开发布会",
+      "wrap": [
+        "再套一层",
+        "外壳加 8 点"
+      ]
+    },
+    "name": "断供蟹",
+    "open": [
+      "fetch……fetch……fetch……fetch……",
+      "200 OK 200 OK 200 锟斤拷",
+      "token……新鲜的 token……",
+      "Content-Type: 脑子/json"
+    ],
+    "say": {
+      "crack": "ECONNREFUSED ECONNREFUSED ECONN"
+    },
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "只剩一层壳",
+      "壳里那行 fetch 再也没有返回。"
+    ]
+  },
+  "zhufan": {
+    "chapter": "rt",
+    "dead": "我……我先退订一个月。",
+    "displayName": "祝",
+    "id": "zhufan",
+    "moves": {
+      "guard": [
+        "誓死捍卫",
+        "护盾加 12"
+      ],
+      "paste": "粘贴回答",
+      "renew": [
+        "续费 Pro",
+        "估值上涨 5%"
+      ]
+    },
+    "name": "祝",
+    "open": "",
+    "say": {
+      "join": "誓死捍卫 OpenAI！"
+    },
+    "sources": [
+      "rt",
+      "ct"
+    ],
+    "trait": [
+      "ChatGPT Pro 会员",
+      "估值一跌，它就掉血。"
+    ]
+  },
+  "zig": {
+    "chapter": "y",
+    "dead": "再等等……明年……明年一定发 1.0……",
+    "id": "zig",
+    "moves": {
+      "alloc": "传入分配器",
+      "build": "build.zig",
+      "comp": "comptime"
+    },
+    "name": "闪电蟹",
+    "open": "这一下是在编译期打的，所以运行时没有开销。",
+    "quotes": [
+      "没有隐藏的控制流。没有隐藏的内存分配。没有 1.0。",
+      "壳上有一道裂缝，里面透着光。"
+    ],
+    "sources": [
+      "y",
+      "O"
+    ],
+    "trait": [
+      "编译期执行",
+      "战斗开始之前它已经打过你一次了。每次行动都获得 5 点护盾。"
+    ]
+  }
+}

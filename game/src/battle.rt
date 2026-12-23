@@ -1,0 +1,138 @@
+//! 卡牌战斗：能量、格挡、伤害与回合。
+
+/// 一个角色：血、血上限、格挡。
+#[derive(Drop, Copy, Clone)]
+pub struct Fighter {
+    pub hp: u8,
+    pub max_hp: u8,
+    pub block: u8,
+}
+
+/// 一场战斗。
+#[derive(Drop, Copy, Clone)]
+pub struct Battle {
+    pub player: Fighter,
+    pub enemy: Fighter,
+    pub energy: u8,
+    pub max_energy: u8,
+    pub turn: u16,
+    pub won: bool,
+    pub lost: bool,
+}
+
+impl Battle {
+    /// 开打。玩家 3 点能量，双方都没有格挡。
+    #[total]
+    pub fn new(player_hp: u8, enemy_hp: u8) -> Battle
+        ensures { result.player.hp ≡ player_hp }
+        ensures { result.player.max_hp ≡ player_hp }
+        ensures { result.enemy.hp ≡ enemy_hp }
+        ensures { result.energy ≡ 3 }
+        ensures { result.max_energy ≡ 3 }
+        ensures { result.turn ≡ 1 }
+        ensures { result.won ≡ false }
+        ensures { result.lost ≡ false }
+    {
+        Battle {
+            player: Fighter { hp: player_hp, max_hp: player_hp, block: 0 },
+            enemy: Fighter { hp: enemy_hp, max_hp: enemy_hp, block: 0 },
+            energy: 3,
+            max_energy: 3,
+            turn: 1,
+            won: false,
+            lost: false,
+        }
+    }
+
+    /// 这张牌打得起吗？
+    #[total]
+    pub fn can_play(&self, cost: u8) -> bool
+        ensures { result ≡ leb cost self.now.energy }
+    {
+        cost <= self.energy
+    }
+
+    /// 打一张攻击牌：伤害先被格挡吃掉，剩下的才扣血。
+    #[total]
+    pub fn strike(&mut self, cost: u8, damage: u8)
+        requires { cost ≤ self.old.energy }
+        ensures { self.new.energy ≡ self.old.energy - cost }
+        ensures { self.new.enemy.hp ≡ self.old.enemy.hp - (damage - self.old.enemy.block) }
+        ensures { self.new.enemy.block ≡ self.old.enemy.block - damage }
+        ensures { self.new.player ≡ self.old.player }
+    {
+        self.energy -= cost;
+        let absorbed = if self.enemy.block < damage { self.enemy.block } else { damage };
+        self.enemy.block -= absorbed;
+        self.enemy.hp = self.enemy.hp.saturating_sub(damage - absorbed);
+        if self.enemy.hp == 0 {
+            self.won = true;
+        }
+    }
+
+    /// 打一张防御牌：给自己加格挡。
+    #[total]
+    pub fn defend(&mut self, cost: u8, block: u8)
+        requires { cost ≤ self.old.energy }
+        ensures { self.new.energy ≡ self.old.energy - cost }
+        ensures { self.new.player.block ≡ min (self.old.player.block + block) 255 }
+        ensures { self.new.player.hp ≡ self.old.player.hp }
+    {
+        self.energy -= cost;
+        self.player.block = self.player.block.saturating_add(block);
+    }
+
+    /// 打一张攻击牌；能量不够就什么都不做，返回 `false`。
+    #[total]
+    pub fn try_strike(&mut self, cost: u8, damage: u8) -> bool
+        ensures { result ≡ leb cost self.old.energy }
+        ensures { result ≡ true → self.new.energy ≡ self.old.energy - cost }
+        ensures { result ≡ true → self.new.enemy.hp ≡ self.old.enemy.hp - (damage - self.old.enemy.block) }
+        ensures { result ≡ false → self.new.energy ≡ self.old.energy }
+        ensures { result ≡ false → self.new.enemy ≡ self.old.enemy }
+    {
+        if self.can_play(cost) {
+            self.strike(cost, damage);
+            true
+        } else {
+            false
+        }
+    }
+
+    /// 打一张防御牌；能量不够就什么都不做，返回 `false`。
+    #[total]
+    pub fn try_defend(&mut self, cost: u8, block: u8) -> bool
+        ensures { result ≡ leb cost self.old.energy }
+        ensures { result ≡ true → self.new.energy ≡ self.old.energy - cost }
+        ensures { result ≡ true → self.new.player.block ≡ min (self.old.player.block + block) 255 }
+        ensures { result ≡ false → self.new.energy ≡ self.old.energy }
+        ensures { result ≡ false → self.new.player ≡ self.old.player }
+    {
+        if self.can_play(cost) {
+            self.defend(cost, block);
+            true
+        } else {
+            false
+        }
+    }
+
+    /// 结束回合：敌人打过来，然后格挡清零、能量回满、回合数加一。
+    #[total]
+    pub fn end_turn(&mut self, incoming: u8)
+        ensures { self.new.player.hp ≡ self.old.player.hp - (incoming - self.old.player.block) }
+        ensures { self.new.player.block ≡ 0 }
+        ensures { self.new.energy ≡ self.new.max_energy }
+        ensures { self.new.turn ≡ (self.old.turn + 1) % 2 ^ 16 }
+        ensures { self.new.lost ≡ self.old.lost || eqb self.new.player.hp 0 }
+    {
+        let absorbed = if self.player.block < incoming { self.player.block } else { incoming };
+        self.player.block -= absorbed;
+        self.player.hp = self.player.hp.saturating_sub(incoming - absorbed);
+        self.player.block = 0;
+        self.energy = self.max_energy;
+        self.turn = self.turn.wrapping_add(1);
+        if self.player.hp == 0 {
+            self.lost = true;
+        }
+    }
+}

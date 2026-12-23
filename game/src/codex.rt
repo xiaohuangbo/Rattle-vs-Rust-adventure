@@ -1,0 +1,85 @@
+//! 螃蟹图鉴：见过哪些、钓上来哪些。
+//!
+//! 256 只蟹，一只一个格子：0 没见过，1 见过，2 钓上来过。
+
+ghost { from native.List use get_elem? };
+
+/// 图鉴。`slots` 一只蟹一个格子，`seen_n`/`caught_n` 是数好的个数。
+#[derive(Drop)]
+pub struct Codex {
+    slots: [u8; 256],
+    seen_n: u16,
+    caught_n: u16,
+}
+
+impl Codex {
+    /// 空图鉴。
+    #[total]
+    pub fn new() -> Codex
+        ensures { result.seen_n ≡ 0 }
+        ensures { result.caught_n ≡ 0 }
+    {
+        Codex { slots: [0; 256], seen_n: 0, caught_n: 0 }
+    }
+
+    /// 见过这只蟹吗？
+    #[total]
+    pub fn has_seen(&self, id: u8) -> bool {
+        self.slots[id as usize] != 0
+    }
+
+    /// 钓上来过这只蟹吗？
+    #[total]
+    pub fn has_caught(&self, id: u8) -> bool {
+        self.slots[id as usize] > 1
+    }
+
+    /// 记下「见过」。已经见过过的不会再记一遍。
+    #[total]
+    pub fn see(&mut self, id: u8)
+        ensures { get_elem? self.new.slots id ≢ Some 0 }
+        ensures { get_elem? self.old.slots id ≡ Some 2 → get_elem? self.new.slots id ≡ Some 2 }
+        ensures { get_elem? self.old.slots id ≡ Some 0 → self.new.seen_n ≡ min (self.old.seen_n + 1) 65535 }
+        ensures { get_elem? self.old.slots id ≡ Some 1 ⊎ get_elem? self.old.slots id ≡ Some 2 → self.new.seen_n ≡ self.old.seen_n }
+    {
+        if self.slots[id as usize] == 0 {
+            self.slots[id as usize] = 1;
+            self.seen_n = self.seen_n.saturating_add(1);
+        }
+    }
+
+    /// 记下「钓上来」，顺手也记上「见过」。
+    #[total]
+    pub fn catch(&mut self, id: u8)
+        ensures { get_elem? self.old.slots id ≡ Some 0 → get_elem? self.new.slots id ≡ Some 2 }
+        ensures { get_elem? self.old.slots id ≡ Some 1 → get_elem? self.new.slots id ≡ Some 2 }
+        ensures { get_elem? self.old.slots id ≡ Some 2 → self.new.caught_n ≡ self.old.caught_n }
+        ensures { get_elem? self.old.slots id ≡ Some 0 → self.new.caught_n ≡ min (self.old.caught_n + 1) 65535 }
+        ensures { get_elem? self.old.slots id ≡ Some 0 → self.new.seen_n ≡ min (self.old.seen_n + 1) 65535 }
+    {
+        if self.slots[id as usize] == 0 {
+            self.slots[id as usize] = 2;
+            self.seen_n = self.seen_n.saturating_add(1);
+            self.caught_n = self.caught_n.saturating_add(1);
+        } else if self.slots[id as usize] < 2 {
+            self.slots[id as usize] = 2;
+            self.caught_n = self.caught_n.saturating_add(1);
+        }
+    }
+
+    /// 见过多少只。
+    #[total]
+    pub fn seen_count(&self) -> u16
+        ensures { result ≡ self.now.seen_n }
+    {
+        self.seen_n
+    }
+
+    /// 钓上来多少只。
+    #[total]
+    pub fn caught_count(&self) -> u16
+        ensures { result ≡ self.now.caught_n }
+    {
+        self.caught_n
+    }
+}

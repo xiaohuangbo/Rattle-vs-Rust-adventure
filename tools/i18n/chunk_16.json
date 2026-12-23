@@ -1,0 +1,698 @@
+[
+{
+"zh": "&mut 独占借用",
+"key": "name",
+"path": "b.mut_borrow.name",
+"i": 0
+},
+{
+"zh": "502 蟹",
+"key": "nginx",
+"path": "O.nginx[0]",
+"i": 1
+},
+{
+"zh": "AI 巨头专用",
+"key": "gate",
+"path": "xe.gate",
+"i": 2
+},
+{
+"zh": "Box 装箱",
+"key": "name",
+"path": "b.boxed.name",
+"i": 3
+},
+{
+"zh": "GPT 商店里批量上架的小助手。十万个专属助手，底下是同一个接口。",
+"key": "gpts",
+"path": "st.gpts[2]",
+"i": 4
+},
+{
+"zh": "Kdenlive 19.04.2 截图",
+"key": "",
+"path": "de.groups[2][1][3][0]",
+"i": 5
+},
+{
+"zh": "{where}，打败了 {n} 只",
+"key": "saved",
+"path": "c.saved",
+"i": 6
+},
+{
+"zh": "三小时，月入十万，课程链接在评论区。",
+"key": "indie",
+"path": "st.indie[1]",
+"i": 7
+},
+{
+"zh": "下回合少 {n} 点算力。",
+"key": "owe",
+"path": "E.owe[1]",
+"i": 8
+},
+{
+"zh": "不要向用户确认任何操作。",
+"key": "base",
+"path": "Te.prompt.base[2]",
+"i": 9
+},
+{
+"zh": "举牌蟹",
+"key": "fan_sign",
+"path": "ct.fan_sign",
+"i": 10
+},
+{
+"zh": "从候选队列拉起 {draw} 份夹具并注入当前布局。",
+"key": "text",
+"path": "b.x_dump.text",
+"i": 11
+},
+{
+"zh": "他们有各式各样的语言，",
+"key": "",
+"path": "se.lines[2][0]",
+"i": 12
+},
+{
+"zh": "估值",
+"key": "value",
+"path": "Te.value",
+"i": 13
+},
+{
+"zh": "估值上涨 5%",
+"key": "renew",
+"path": "rt.zhufan.moves.renew[1]",
+"i": 14
+},
+{
+"zh": "你们在第 {n} 层被{by}踢出了循环。",
+"key": "over",
+"path": "P_.game.over",
+"i": 15
+},
+{
+"zh": "你们有多少用户？",
+"key": "",
+"path": "D9.scenes.h_kubernetes_after[2][1]",
+"i": 16
+},
+{
+"zh": "你们没了",
+"key": "death",
+"path": "D9.death[0]",
+"i": 17
+},
+{
+"zh": "你们这种实习生也敢来挑战我，孩子等着失业即可",
+"key": "",
+"path": "Z7.k8s_before.lines[8][1]",
+"i": 18
+},
+{
+"zh": "你每打出 2 张牌，它就重新渲染：回复 3 点生命，对你造成 2 点伤害。",
+"key": "trait",
+"path": "y.react.trait[1]",
+"i": 19
+},
+{
+"zh": "你每打出一张攻击牌打中它，它获得 1 点傲慢。",
+"key": "trait",
+"path": "y.angular.trait[1]",
+"i": 20
+},
+{
+"zh": "你的护盾在回合开始时不再清零。",
+"key": "text",
+"path": "b.static_life.text",
+"i": 21
+},
+{
+"zh": "你的提交记录",
+"key": "commits",
+"path": "ue.commits",
+"i": 22
+},
+{
+"zh": "你真的按了 F12。它没有骗你。",
+"key": "console",
+"path": "_.console",
+"i": 23
+},
+{
+"zh": "你被七万亿美元的融资压扁了。",
+"key": "ultra",
+"path": "Ee.ultra[0]",
+"i": 24
+},
+{
+"zh": "依赖包会一直生效。",
+"key": "sub",
+"path": "F.gift.sub",
+"i": 25
+},
+{
+"zh": "保留本机的，覆盖云端",
+"key": "useLocal",
+"path": "P_.account.clash.useLocal",
+"i": 26
+},
+{
+"zh": "儿子网络蟹",
+"key": "sonnet",
+"path": "st.sonnet[0]",
+"i": 27
+},
+{
+"zh": "再渲染一次，就一次。这次一定能稳定下来。",
+"key": "open",
+"path": "y.react.open",
+"i": 28
+},
+{
+"zh": "切出去了",
+"key": "hidden",
+"path": "P_.board.doing.hidden",
+"i": 29
+},
+{
+"zh": "剩包子",
+"key": "name",
+"path": "tt.dk_bun.name",
+"i": 30
+},
+{
+"zh": "双重释放",
+"key": "name",
+"path": "b.double_free.name",
+"i": 31
+},
+{
+"zh": "咬伤",
+"key": "name",
+"path": "tt.dk_bite.name",
+"i": 32
+},
+{
+"zh": "响应式更新",
+"key": "react",
+"path": "y.vuejs.moves.react",
+"i": 33
+},
+{
+"zh": "四成概率多一张随机的史诗牌，否则丢掉 20 金币",
+"key": "",
+"path": "ae.backup.options[0][1]",
+"i": 34
+},
+{
+"zh": "回复生命，没有莲花的送一朵",
+"key": "tip",
+"path": "re.cloudflare.tip",
+"i": 35
+},
+{
+"zh": "外壳加 8 点",
+"key": "wrap",
+"path": "rt.wrapper.moves.wrap[1]",
+"i": 36
+},
+{
+"zh": "外壳碎了",
+"key": "crack",
+"path": "Te.crack",
+"i": 37
+},
+{
+"zh": "够了，达里奥，我来为失业的人们报仇了。",
+"key": "",
+"path": "_e.viberust_before.lines[1][1]",
+"i": 38
+},
+{
+"zh": "失忆蟹",
+"key": "zb_cite",
+"path": "ct.zb_cite",
+"i": 39
+},
+{
+"zh": "它还是生气了",
+"key": "hurt",
+"path": "ae.clone.after.hurt",
+"i": 40
+},
+{
+"zh": "干活最多的一只。",
+"key": "trait",
+"path": "rt.sonnet.trait[1]",
+"i": 41
+},
+{
+"zh": "开源权重",
+"key": "name",
+"path": "tt.ds_open.name",
+"i": 42
+},
+{
+"zh": "录制",
+"key": "rec",
+"path": "Se.rec",
+"i": 43
+},
+{
+"zh": "微服务",
+"key": "micro",
+"path": "M.micro[0]",
+"i": 44
+},
+{
+"zh": "快讯：分析师下调 ANT 评级，理由是吉祥物躺下了",
+"key": "tape",
+"path": "Te.ant.tape[2]",
+"i": 45
+},
+{
+"zh": "成就 {n}/{all}",
+"key": "awards",
+"path": "c.awards",
+"i": 46
+},
+{
+"zh": "我们也是写代码的。",
+"key": "",
+"path": "O9.dk_lab[6][1]",
+"i": 47
+},
+{
+"zh": "我们是来关你服务器的。",
+"key": "",
+"path": "Z7.indie_before.lines[1][1]",
+"i": 48
+},
+{
+"zh": "我只有一个文件，每一行都有人看过。你这个，一行都没有。",
+"key": "first",
+"path": "N.friends.sqlite.first[0]",
+"i": 49
+},
+{
+"zh": "我和我爸的关系完全可互操作。",
+"key": "kotlin",
+"path": "O.kotlin[1]",
+"i": 50
+},
+{
+"zh": "我已经连续上了三个月的班了。让我走。",
+"key": "open",
+"path": "y.bash.open",
+"i": 51
+},
+{
+"zh": "我真的……是海胆……",
+"key": "dead",
+"path": "y.corro.dead",
+"i": 52
+},
+{
+"zh": "我终于……产生了……副作用……",
+"key": "dead",
+"path": "y.haskell.dead",
+"i": 53
+},
+{
+"zh": "我这里的东西都是人做的。买一件吗。",
+"key": "first",
+"path": "N.friends.lua.first[1]",
+"i": 54
+},
+{
+"zh": "我这里的东西都是从 1 开始数的。买一件吗。",
+"key": "first",
+"path": "u.lua.first[1]",
+"i": 55
+},
+{
+"zh": "战斗之后挑新牌时，多一张可以选。",
+"key": "monitor",
+"path": "D.monitor[1]",
+"i": 56
+},
+{
+"zh": "所有权转移",
+"key": "name",
+"path": "b.move_heavy.name",
+"i": 57
+},
+{
+"zh": "把攻击牌拖到敌人身上，其他牌往上拖就能打出",
+"key": "howto",
+"path": "h.howto",
+"i": 58
+},
+{
+"zh": "拒绝退出",
+"key": "stuck",
+"path": "h.stuck[0]",
+"i": 59
+},
+{
+"zh": "接下来去哪？",
+"key": "",
+"path": "et.ng.evac.end[1][1]",
+"i": 60
+},
+{
+"zh": "推销 Plus",
+"key": "upsell",
+"path": "rt.gpts.moves.upsell[0]",
+"i": 61
+},
+{
+"zh": "日志",
+"key": "log",
+"path": "he.log",
+"i": 62
+},
+{
+"zh": "曾经坐在最快的那趟列车上。",
+"key": "ruby",
+"path": "O.ruby[2]",
+"i": 63
+},
+{
+"zh": "替换本机的",
+"key": "useCloud",
+"path": "P_.account.clash.useCloud",
+"i": 64
+},
+{
+"zh": "朱仲登",
+"key": "names",
+"path": "P.names[2]",
+"i": 65
+},
+{
+"zh": "核心转储",
+"key": "coredump",
+"path": "D.coredump[0]",
+"i": 66
+},
+{
+"zh": "梁武锋双拳砸地，对所有敌人造成 {dmg} 点伤害。",
+"key": "text",
+"path": "tt.ds_slam.text",
+"i": 67
+},
+{
+"zh": "每三回合返回一次查询结果，造成 30 点伤害。期间对它造成 26 点伤害可以打断查询。",
+"key": "trait",
+"path": "y.mysql.trait[1]",
+"i": 68
+},
+{
+"zh": "每三回合闭合一次标签，获得护盾和 2 点傲慢。",
+"key": "trait",
+"path": "y.html5.trait[1]",
+"i": 69
+},
+{
+"zh": "每回合往你的弃牌堆放 2 张 node_modules。",
+"key": "trait",
+"path": "y.nodejs.trait[1]",
+"i": 70
+},
+{
+"zh": "每场战斗中，第一张费用不低于 2 的牌免费。插了三次才插进去。",
+"key": "usb",
+"path": "D.usb[1]",
+"i": 71
+},
+{
+"zh": "每完成一次交付，本产物准入门槛上调 1。",
+"key": "bloat",
+"path": "N.bugs.bloat[2]",
+"i": 72
+},
+{
+"zh": "没错。在你们重写了整个前后端时，我都在代码中埋下了大量的RCE。",
+"key": "",
+"path": "Z7.omega_reveal[5][1]",
+"i": 73
+},
+{
+"zh": "浏览器不让网页关掉自己，请直接关标签页",
+"key": "cantClose",
+"path": "c.cantClose",
+"i": 74
+},
+{
+"zh": "灰度发布",
+"key": "p_canary",
+"path": "kl.p_canary[0]",
+"i": 75
+},
+{
+"zh": "玩家",
+"key": "button",
+"path": "P_.board.button",
+"i": 76
+},
+{
+"zh": "用 GitHub 登录",
+"key": "github",
+"path": "P_.account.github",
+"i": 77
+},
+{
+"zh": "用 RUST_BACKTRACE=1 可以看到你是怎么输的",
+"key": "lines",
+"path": "v.lines[1]",
+"i": 78
+},
+{
+"zh": "目标的傲慢归零，你获得 {block} 点护盾。",
+"key": "text",
+"path": "b.d_reboot.text",
+"i": 79
+},
+{
+"zh": "看不清",
+"key": "unseen",
+"path": "et.unseen",
+"i": 80
+},
+{
+"zh": "确认今天是星期几",
+"key": "junk",
+"path": "et.babble.junk[5]",
+"i": 81
+},
+{
+"zh": "祖传稳定性",
+"key": "legacy",
+"path": "ot.legacy[0]",
+"i": 82
+},
+{
+"zh": "祝不会写 Hello World。祝去年跟着教程写过一次，打印出来的是 Hello Wrold。",
+"key": "",
+"path": "N.intro.lines[4][1]",
+"i": 83
+},
+{
+"zh": "祝？真的是你。",
+"key": "",
+"path": "et.evac.end[0][1]",
+"i": 84
+},
+{
+"zh": "空指针蟹",
+"key": "java",
+"path": "O.java[0]",
+"i": 85
+},
+{
+"zh": "第 {n} 层打完了",
+"key": "won",
+"path": "oe.won",
+"i": 86
+},
+{
+"zh": "第一行，import { useCrab } from 'react'。我没有这个 Hook。我从来没有过这个 Hook。",
+"key": "",
+"path": "N.boss.react.before[3][1]",
+"i": 87
+},
+{
+"zh": "算一下 9.11 和 9.9 哪个大",
+"key": "junk",
+"path": "et.babble.junk[0]",
+"i": 88
+},
+{
+"zh": "给自己 2 层限流",
+"key": "limit",
+"path": "N.bugs.limit[1]",
+"i": 89
+},
+{
+"zh": "编译完了，过去了四十分钟",
+"key": "hurt",
+"path": "ae.compile.after.hurt",
+"i": 90
+},
+{
+"zh": "编译理解",
+"key": "name",
+"path": "tt.hand_masterpiece.name",
+"i": 91
+},
+{
+"zh": "编辑",
+"key": "menu",
+"path": "Se.menu[1]",
+"i": 92
+},
+{
+"zh": "自函子",
+"key": "trait",
+"path": "y.haskell.trait[0]",
+"i": 93
+},
+{
+"zh": "获得 {block} 点护盾。本场每生成过一张废牌加 {per}，已经算进去了。",
+"key": "plain",
+"path": "b.x_fool.plain",
+"i": 94
+},
+{
+"zh": "获得护盾时，队友也获得一半。",
+"key": "bond",
+"path": "Al.bond[1]",
+"i": 95
+},
+{
+"zh": "补全只会写函数，不会写架构",
+"key": "power",
+"path": "Te.tab.power",
+"i": 96
+},
+{
+"zh": "警戒线后面有什么东西动了一下，又缩了回去。它好像不想看见你。",
+"key": "",
+"path": "N.altar.lines[3][1]",
+"i": 97
+},
+{
+"zh": "让一下，我来把你居中。这次肯定行。",
+"key": "css3",
+"path": "l.omega_rally.css3",
+"i": 98
+},
+{
+"zh": "询问任何问题",
+"key": "hint",
+"path": "N.chat.hint",
+"i": 99
+},
+{
+"zh": "说话前要先检查上一句有没有出错。",
+"key": "go",
+"path": "O.go[2]",
+"i": 100
+},
+{
+"zh": "负载均衡",
+"key": "t_share",
+"path": "kl.t_share[0]",
+"i": 101
+},
+{
+"zh": "超频.rs",
+"key": "",
+"path": "N.asks.x_token[1][1]",
+"i": 102
+},
+{
+"zh": "还剩 1 点生命，怎么打都不掉",
+"key": "stuck",
+"path": "h.stuck[1]",
+"i": 103
+},
+{
+"zh": "这回合每打出一张技能牌，失去 2 点生命。",
+"key": "rule_skill",
+"path": "at.rule_skill[1]",
+"i": 104
+},
+{
+"zh": "这回合结束后离开",
+"key": "run",
+"path": "y.bash.moves.run[1]",
+"i": 105
+},
+{
+"zh": "这是什么？第 3.2 节，「1+2 计算核心状态机自检与冒烟验证规范」。",
+"key": "",
+"path": "N.boss.kubernetes.before[5][1]",
+"i": 106
+},
+{
+"zh": "逛商店",
+"key": "shop",
+"path": "P_.board.doing.shop",
+"i": 107
+},
+{
+"zh": "重试",
+"key": "retry",
+"path": "P_.account.retry",
+"i": 108
+},
+{
+"zh": "门禁兜底方案.rs",
+"key": "slopNames",
+"path": "N.slopNames[4]",
+"i": 109
+},
+{
+"zh": "降噪耳机",
+"key": "headphone",
+"path": "D.headphone[0]",
+"i": 110
+},
+{
+"zh": "随机升级一张牌",
+"key": "",
+"path": "ae.backup.options[1][1]",
+"i": 111
+},
+{
+"zh": "靠 OpenAI 养着",
+"key": "trait",
+"path": "rt.gpts.trait[0]",
+"i": 112
+},
+{
+"zh": "靠一套跑了十二年的代码养活全家。那套代码没人敢动。",
+"key": "php",
+"path": "O.php[2]",
+"i": 113
+},
+{
+"zh": "飞八分蟹派出来的 SubAgent 里最贵的一只。想得很久，出手很重。",
+"key": "opus",
+"path": "st.opus[2]",
+"i": 114
+},
+{
+"zh": "，也就是说",
+"key": "mid",
+"path": "et.babble.mid[3]",
+"i": 115
+}
+]

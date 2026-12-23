@@ -1,0 +1,686 @@
+//! 游戏内容：三语文案、卡牌、螃蟹、成就、剧情。
+//!
+//! 这个文件由 tools/gen_content.py 生成，改内容请改那个脚本再跑一次。
+
+use game::i18n::Entry;
+
+/// 一条文案。
+pub static STRINGS: &[Entry] = &[
+    Entry { key: "title", zh_hans: "钓蟹大冒险", zh_hant: "釣蟹大冒險", en: "Crab Adventure" },
+    Entry { key: "boot", zh_hans: "正在编译螃蟹……", zh_hant: "正在編譯螃蟹……", en: "Compiling crabs..." },
+    Entry { key: "resume", zh_hans: "继续冒险", zh_hant: "繼續冒險", en: "Continue" },
+    Entry { key: "begin", zh_hans: "新的冒险", zh_hant: "新的冒險", en: "New Adventure" },
+    Entry { key: "online", zh_hans: "多人游戏", zh_hant: "多人遊戲", en: "Multiplayer" },
+    Entry { key: "account", zh_hans: "账号", zh_hant: "賬號", en: "Account" },
+    Entry { key: "codex", zh_hans: "螃蟹图鉴", zh_hant: "螃蟹圖鑑", en: "Crab Codex" },
+    Entry { key: "settings", zh_hans: "设置", zh_hant: "設定", en: "Settings" },
+    Entry { key: "back", zh_hans: "返回", zh_hant: "返回", en: "Back" },
+    Entry { key: "confirm", zh_hans: "确定", zh_hant: "確定", en: "OK" },
+    Entry { key: "cancel", zh_hans: "取消", zh_hant: "取消", en: "Cancel" },
+    Entry { key: "save", zh_hans: "保存", zh_hant: "儲存", en: "Save" },
+    Entry { key: "load", zh_hans: "读取", zh_hant: "讀取", en: "Load" },
+    Entry { key: "saved", zh_hans: "存好了", zh_hant: "存好了", en: "Saved" },
+    Entry { key: "loaded", zh_hans: "读回来了", zh_hant: "讀回來了", en: "Loaded" },
+    Entry { key: "language", zh_hans: "语言", zh_hant: "語言", en: "Language" },
+    Entry { key: "streamer", zh_hans: "主播模式", zh_hant: "主播模式", en: "Streamer Mode" },
+    Entry { key: "streamerOn", zh_hans: "开", zh_hant: "開", en: "On" },
+    Entry { key: "streamerOff", zh_hans: "关", zh_hant: "關", en: "Off" },
+    Entry { key: "streamerHint", zh_hans: "开播的时候，C 语言那一关的国旗会换成纯白旗。", zh_hant: "開播的時候，C 語言那一關的國旗會換成純白旗。", en: "While streaming, the flags in the C-language stage become a plain white flag." },
+    Entry { key: "difficulty", zh_hans: "难度", zh_hant: "難度", en: "Difficulty" },
+    Entry { key: "dev", zh_hans: "开发环境", zh_hant: "開發環境", en: "Dev" },
+    Entry { key: "prod", zh_hans: "生产环境", zh_hant: "生產環境", en: "Prod" },
+    Entry { key: "devDesc", zh_hans: "敌人伤害降低三成，适合先看剧情。", zh_hant: "敵人傷害降低三成，適合先看劇情。", en: "Enemies deal 30% less damage. Good for reading the story first." },
+    Entry { key: "prodDesc", zh_hans: "标准难度，出了事要自己负责。", zh_hant: "標準難度，出了事要自己負責。", en: "Standard difficulty. You are on your own." },
+    Entry { key: "volume", zh_hans: "音量", zh_hant: "音量", en: "Volume" },
+    Entry { key: "fullscreen", zh_hans: "全屏", zh_hant: "全屏", en: "Fullscreen" },
+    Entry { key: "chapter", zh_hans: "章", zh_hant: "章", en: "Chapter" },
+    Entry { key: "hp", zh_hans: "生命", zh_hant: "生命", en: "HP" },
+    Entry { key: "coins", zh_hans: "金币", zh_hant: "金幣", en: "Coins" },
+    Entry { key: "energy", zh_hans: "能量", zh_hant: "能量", en: "Energy" },
+    Entry { key: "endTurn", zh_hans: "结束回合", zh_hant: "結束回合", en: "End Turn" },
+    Entry { key: "hand", zh_hans: "手牌", zh_hant: "手牌", en: "Hand" },
+    Entry { key: "draw", zh_hans: "抽牌堆", zh_hant: "抽牌堆", en: "Draw" },
+    Entry { key: "discard", zh_hans: "弃牌堆", zh_hant: "棄牌堆", en: "Discard" },
+    Entry { key: "enemy", zh_hans: "敌人", zh_hant: "敵人", en: "Enemy" },
+    Entry { key: "you", zh_hans: "你", zh_hant: "你", en: "You" },
+    Entry { key: "win", zh_hans: "赢了", zh_hant: "贏了", en: "Victory" },
+    Entry { key: "lose", zh_hans: "输了", zh_hant: "輸了", en: "Defeat" },
+    Entry { key: "victory", zh_hans: "通关", zh_hant: "通關", en: "Cleared" },
+    Entry { key: "gameover", zh_hans: "游戏结束", zh_hant: "遊戲結束", en: "Game Over" },
+    Entry { key: "login", zh_hans: "登录", zh_hant: "登入", en: "Log in" },
+    Entry { key: "logout", zh_hans: "退出登录", zh_hant: "退出登入", en: "Log out" },
+    Entry { key: "loginOk", zh_hans: "登录成功", zh_hant: "登入成功", en: "Logged in" },
+    Entry { key: "loginFail", zh_hans: "登录失败", zh_hant: "登入失敗", en: "Login failed" },
+    Entry { key: "room", zh_hans: "房间", zh_hant: "房間", en: "Room" },
+    Entry { key: "join", zh_hans: "加入", zh_hant: "加入", en: "Join" },
+    Entry { key: "leave", zh_hans: "离开", zh_hant: "離開", en: "Leave" },
+    Entry { key: "connecting", zh_hans: "连接中……", zh_hant: "連線中……", en: "Connecting..." },
+    Entry { key: "connected", zh_hans: "已连接", zh_hant: "已連線", en: "Connected" },
+    Entry { key: "peer", zh_hans: "对手", zh_hant: "對手", en: "Opponent" },
+    Entry { key: "retry", zh_hans: "重试", zh_hant: "重試", en: "Retry" },
+    Entry { key: "connectFail", zh_hans: "连不上引擎。", zh_hant: "連不上引擎。", en: "Cannot reach the engine." },
+    Entry { key: "codexSeen", zh_hans: "见过", zh_hant: "見過", en: "Seen" },
+    Entry { key: "codexCaught", zh_hans: "钓到", zh_hant: "釣到", en: "Caught" },
+    Entry { key: "achievements", zh_hans: "成就", zh_hant: "成就", en: "Achievements" },
+    Entry { key: "locked", zh_hans: "？？？", zh_hant: "？？？", en: "???" },
+    Entry { key: "flagWhite", zh_hans: "白旗", zh_hant: "白旗", en: "White Flag" },
+    Entry { key: "flagPrc", zh_hans: "五星红旗", zh_hant: "五星紅旗", en: "Five-star Red Flag" },
+    Entry { key: "flagCpc", zh_hans: "党旗", zh_hant: "黨旗", en: "Party Flag" },
+    Entry { key: "flagRoc", zh_hans: "中华民国国旗", zh_hant: "中華民國國旗", en: "Republic of China Flag" },
+    Entry { key: "flagDpp", zh_hans: "民进党党旗", zh_hant: "民進黨黨旗", en: "DPP Flag" },
+    Entry { key: "newsLocked", zh_hans: "还有两个模式没有解锁", zh_hant: "還有兩個模式沒有解鎖", en: "Two more modes are still locked" },
+    Entry { key: "newsLockedDesc", zh_hans: "通关一次以后，新的冒险里会多出无尽模式和困难模式。", zh_hant: "通關一次以後，新的冒險裡會多出無盡模式和困難模式。", en: "Clear the game once and Endless and Hard modes unlock." },
+    Entry { key: "newsWins", zh_hans: "通关 {n} 次", zh_hant: "通關 {n} 次", en: "Cleared {n} times" },
+    Entry { key: "newsWinsDesc", zh_hans: "大陆已经用 Rust 重写了 {n} 遍。", zh_hant: "大陸已經用 Rust 重寫了 {n} 遍。", en: "The continent has been rewritten in Rust {n} times." },
+    Entry { key: "newsCodex", zh_hans: "螃蟹图鉴", zh_hant: "螃蟹圖鑑", en: "Crab Codex" },
+    Entry { key: "newsCodexDesc", zh_hans: "见过 {n} 只，还差 {left} 只。", zh_hant: "見過 {n} 只，還差 {left} 只。", en: "You have met {n}. {left} to go." },
+    Entry { key: "studio", zh_hans: "由沈阳铜硼钾科技有限公司出品", zh_hant: "由瀋陽銅硼鉀科技有限公司出品", en: "Made by Shenyang Copper Boron Potassium Technology Co., Ltd." },
+    Entry { key: "qq", zh_hans: "QQ交流群：858714745", zh_hant: "QQ交流群：858714745", en: "QQ group: 858714745" },
+    Entry { key: "license", zh_hans: "非商业用途", zh_hant: "非商業用途", en: "Non-commercial" },
+    Entry { key: "tips", zh_hans: "空格推进 · 1-5 出牌 · E 结束回合 · S 设置", zh_hant: "空格推進 · 1-5 出牌 · E 結束回合 · S 設定", en: "Space to advance · 1-5 to play · E to end turn · S for settings" },
+    Entry { key: "cantClose", zh_hans: "浏览器不让网页关掉自己，请直接关标签页", zh_hant: "瀏覽器不讓網頁關掉自己，請直接關標籤頁", en: "The browser will not let a page close itself. Close the tab." },
+    Entry { key: "overwrite", zh_hans: "已经有一个存档了。重新开始的话，它会被 force push 掉。", zh_hant: "已經有一個存檔了。重新開始的話，它會被 force push 掉。", en: "A save already exists. Starting over will force-push it away." },
+    Entry { key: "modeAsk", zh_hans: "打算在哪个环境里冒险？", zh_hant: "打算在哪個環境裡冒險？", en: "Which environment are you shipping to?" },
+    Entry { key: "savedAt", zh_hans: "{where}，打败了 {n} 只", zh_hant: "{where}，打敗了 {n} 只", en: "{where}, {n} defeated" },
+    Entry { key: "whereFront", zh_hans: "前端泥潭", zh_hant: "前端泥潭", en: "The Frontend Quagmire" },
+    Entry { key: "whereBack", zh_hans: "后端焦土", zh_hant: "後端焦土", en: "The Backend Scorched Earth" },
+    Entry { key: "whereAltar", zh_hans: "内存安全祭坛", zh_hant: "記憶體安全祭壇", en: "The Memory Safety Altar" },
+    Entry { key: "whereHoly", zh_hans: "宗教圣地", zh_hant: "宗教聖地", en: "The Holy Site" },
+    Entry { key: "whereEnd", zh_hans: "重写一切", zh_hant: "重寫一切", en: "Rewrite Everything" },
+    Entry { key: "pickedCard", zh_hans: "拿了一张牌。", zh_hant: "拿了一張牌。", en: "Picked a card." },
+    Entry { key: "battleStart", zh_hans: "打起来了。", zh_hant: "打起來了。", en: "A fight breaks out." },
+    Entry { key: "flagsTitle", zh_hans: "墙上的旗子", zh_hant: "牆上的旗子", en: "Flags on the wall" },
+    Entry { key: "intentBoth", zh_hans: "攻击 {a} · 格挡 {b}", zh_hant: "攻擊 {a} · 格擋 {b}", en: "Attack {a} · Block {b}" },
+    Entry { key: "intentAttack", zh_hans: "攻击 {a}", zh_hant: "攻擊 {a}", en: "Attack {a}" },
+    Entry { key: "intentBlock", zh_hans: "格挡 {b}", zh_hant: "格擋 {b}", en: "Block {b}" },
+    Entry { key: "intentWait", zh_hans: "蓄力中", zh_hant: "蓄力中", en: "Charging" },
+];
+
+/// 一张卡。
+#[derive(Drop)]
+pub struct Card {
+    pub id: &'static str,
+    pub name: Entry,
+    pub text: Entry,
+    pub cost: u8,
+    pub damage: u8,
+    pub block: u8,
+    pub heal: u8,
+    pub draw: u8,
+}
+
+pub static CARDS: &[Card] = &[
+    Card {
+        id: "hello",
+        name: Entry { key: "card.hello.name", zh_hans: "Hello World", zh_hant: "Hello World", en: "Hello World" },
+        text: Entry { key: "card.hello.text", zh_hans: "造成 {d} 点伤害。", zh_hant: "造成 {d} 點傷害。", en: "Deal {d} damage." },
+        cost: 1, damage: 6, block: 0, heal: 0, draw: 0,
+    },
+    Card {
+        id: "unsafe",
+        name: Entry { key: "card.unsafe.name", zh_hans: "unsafe 块", zh_hant: "unsafe 塊", en: "unsafe Block" },
+        text: Entry { key: "card.unsafe.text", zh_hans: "获得 {b} 点格挡。", zh_hant: "獲得 {b} 點格擋。", en: "Gain {b} Block." },
+        cost: 1, damage: 0, block: 5, heal: 0, draw: 0,
+    },
+    Card {
+        id: "borrow",
+        name: Entry { key: "card.borrow.name", zh_hans: "借用检查器", zh_hant: "借用檢查器", en: "Borrow Checker" },
+        text: Entry { key: "card.borrow.text", zh_hans: "造成 {d} 点伤害，获得 {b} 点格挡。", zh_hant: "造成 {d} 點傷害，獲得 {b} 點格擋。", en: "Deal {d} damage, gain {b} Block." },
+        cost: 2, damage: 4, block: 4, heal: 0, draw: 0,
+    },
+    Card {
+        id: "zero",
+        name: Entry { key: "card.zero.name", zh_hans: "零成本抽象", zh_hant: "零成本抽象", en: "Zero-Cost Abstractions" },
+        text: Entry { key: "card.zero.text", zh_hans: "造成 {d} 点伤害。", zh_hant: "造成 {d} 點傷害。", en: "Deal {d} damage." },
+        cost: 2, damage: 9, block: 0, heal: 0, draw: 0,
+    },
+    Card {
+        id: "lifetime",
+        name: Entry { key: "card.lifetime.name", zh_hans: "生命周期", zh_hant: "生命週期", en: "Lifetimes" },
+        text: Entry { key: "card.lifetime.text", zh_hans: "获得 {b} 点格挡。", zh_hant: "獲得 {b} 點格擋。", en: "Gain {b} Block." },
+        cost: 2, damage: 0, block: 8, heal: 0, draw: 0,
+    },
+    Card {
+        id: "pattern",
+        name: Entry { key: "card.pattern.name", zh_hans: "模式匹配", zh_hant: "模式匹配", en: "Pattern Matching" },
+        text: Entry { key: "card.pattern.text", zh_hans: "造成 {d} 点伤害，抽一张牌。", zh_hant: "造成 {d} 點傷害，抽一張牌。", en: "Deal {d} damage, draw 1." },
+        cost: 1, damage: 3, block: 0, heal: 0, draw: 1,
+    },
+    Card {
+        id: "iterator",
+        name: Entry { key: "card.iterator.name", zh_hans: "迭代器", zh_hant: "迭代器", en: "Iterators" },
+        text: Entry { key: "card.iterator.text", zh_hans: "造成 {d} 点伤害。", zh_hant: "造成 {d} 點傷害。", en: "Deal {d} damage." },
+        cost: 1, damage: 4, block: 0, heal: 0, draw: 0,
+    },
+    Card {
+        id: "smartptr",
+        name: Entry { key: "card.smartptr.name", zh_hans: "智能指针", zh_hant: "智慧指標", en: "Smart Pointers" },
+        text: Entry { key: "card.smartptr.text", zh_hans: "获得 {b} 点格挡。", zh_hant: "獲得 {b} 點格擋。", en: "Gain {b} Block." },
+        cost: 3, damage: 0, block: 11, heal: 0, draw: 0,
+    },
+    Card {
+        id: "concurrent",
+        name: Entry { key: "card.concurrent.name", zh_hans: "并发", zh_hant: "併發", en: "Concurrency" },
+        text: Entry { key: "card.concurrent.text", zh_hans: "造成 {d} 点伤害。", zh_hant: "造成 {d} 點傷害。", en: "Deal {d} damage." },
+        cost: 3, damage: 12, block: 0, heal: 0, draw: 0,
+    },
+    Card {
+        id: "generic",
+        name: Entry { key: "card.generic.name", zh_hans: "泛型", zh_hant: "泛型", en: "Generics" },
+        text: Entry { key: "card.generic.text", zh_hans: "造成 {d} 点伤害，获得 {b} 点格挡。", zh_hant: "造成 {d} 點傷害，獲得 {b} 點格擋。", en: "Deal {d} damage, gain {b} Block." },
+        cost: 2, damage: 5, block: 5, heal: 0, draw: 0,
+    },
+    Card {
+        id: "traitobj",
+        name: Entry { key: "card.traitobj.name", zh_hans: "trait 对象", zh_hant: "trait 物件", en: "Trait Objects" },
+        text: Entry { key: "card.traitobj.text", zh_hans: "获得 {b} 点格挡，抽一张牌。", zh_hant: "獲得 {b} 點格擋，抽一張牌。", en: "Gain {b} Block, draw 1." },
+        cost: 2, damage: 0, block: 7, heal: 0, draw: 1,
+    },
+    Card {
+        id: "macro",
+        name: Entry { key: "card.macro.name", zh_hans: "宏", zh_hant: "宏", en: "Macros" },
+        text: Entry { key: "card.macro.text", zh_hans: "造成 {d} 点伤害。", zh_hant: "造成 {d} 點傷害。", en: "Deal {d} damage." },
+        cost: 1, damage: 8, block: 0, heal: 0, draw: 0,
+    },
+    Card {
+        id: "memory",
+        name: Entry { key: "card.memory.name", zh_hans: "内存安全", zh_hant: "記憶體安全", en: "Memory Safety" },
+        text: Entry { key: "card.memory.text", zh_hans: "回复 {h} 点生命。", zh_hant: "回覆 {h} 點生命。", en: "Heal {h} HP." },
+        cost: 2, damage: 0, block: 0, heal: 6, draw: 0,
+    },
+    Card {
+        id: "nogc",
+        name: Entry { key: "card.nogc.name", zh_hans: "无垃圾回收", zh_hant: "無垃圾回收", en: "No GC" },
+        text: Entry { key: "card.nogc.text", zh_hans: "造成 {d} 点伤害。", zh_hant: "造成 {d} 點傷害。", en: "Deal {d} damage." },
+        cost: 3, damage: 10, block: 0, heal: 0, draw: 0,
+    },
+    Card {
+        id: "compile",
+        name: Entry { key: "card.compile.name", zh_hans: "编译期检查", zh_hant: "編譯期檢查", en: "Compile-Time Checks" },
+        text: Entry { key: "card.compile.text", zh_hans: "获得 {b} 点格挡。", zh_hant: "獲得 {b} 點格擋。", en: "Gain {b} Block." },
+        cost: 1, damage: 0, block: 9, heal: 0, draw: 0,
+    },
+    Card {
+        id: "rewrite",
+        name: Entry { key: "card.rewrite.name", zh_hans: "重写一切", zh_hant: "重寫一切", en: "Rewrite Everything" },
+        text: Entry { key: "card.rewrite.text", zh_hans: "造成 {d} 点伤害。", zh_hant: "造成 {d} 點傷害。", en: "Deal {d} damage." },
+        cost: 4, damage: 15, block: 0, heal: 0, draw: 0,
+    },
+];
+
+/// 图鉴里的一只蟹。
+#[derive(Drop)]
+pub struct Crab {
+    pub id: &'static str,
+    pub name: Entry,
+    pub desc: Entry,
+}
+
+pub static CRABS: &[Crab] = &[
+    Crab {
+        id: "ferris",
+        name: Entry { key: "crab.ferris.name", zh_hans: "铁蛋", zh_hant: "鐵蛋", en: "Ferris" },
+        desc: Entry { key: "crab.ferris.desc", zh_hans: "Rust 的吉祥物，一只红色的螃蟹。", zh_hant: "Rust 的吉祥物，一隻紅色的螃蟹。", en: "Rust's mascot. A red crab." },
+    },
+    Crab {
+        id: "react",
+        name: Entry { key: "crab.react.name", zh_hans: "React 蟹", zh_hant: "React 蟹", en: "React Crab" },
+        desc: Entry { key: "crab.react.desc", zh_hans: "每次呼吸都会让整棵树重渲染。", zh_hant: "每次呼吸都會讓整棵樹重渲染。", en: "Every breath re-renders the whole tree." },
+    },
+    Crab {
+        id: "vue",
+        name: Entry { key: "crab.vue.name", zh_hans: "Vue 蟹", zh_hant: "Vue 蟹", en: "Vue Crab" },
+        desc: Entry { key: "crab.vue.desc", zh_hans: "渐进式，但一点都不渐进。", zh_hant: "漸進式，但一點都不漸進。", en: "Progressive. Not a bit progressive." },
+    },
+    Crab {
+        id: "angular",
+        name: Entry { key: "crab.angular.name", zh_hans: "Angular 蟹", zh_hant: "Angular 蟹", en: "Angular Crab" },
+        desc: Entry { key: "crab.angular.desc", zh_hans: "一个框架，一个宇宙。", zh_hant: "一個框架，一個宇宙。", en: "One framework. One universe." },
+    },
+    Crab {
+        id: "svelte",
+        name: Entry { key: "crab.svelte.name", zh_hans: "Svelte 蟹", zh_hant: "Svelte 蟹", en: "Svelte Crab" },
+        desc: Entry { key: "crab.svelte.desc", zh_hans: "编译时干活，运行时躺平。", zh_hant: "編譯時幹活，執行時躺平。", en: "Does the work at compile time, lies flat at runtime." },
+    },
+    Crab {
+        id: "node",
+        name: Entry { key: "crab.node.name", zh_hans: "Node 蟹", zh_hant: "Node 蟹", en: "Node Crab" },
+        desc: Entry { key: "crab.node.desc", zh_hans: "node_modules 有 20 万个包。", zh_hant: "node_modules 有 20 萬個包。", en: "200,000 packages in node_modules." },
+    },
+    Crab {
+        id: "deno",
+        name: Entry { key: "crab.deno.name", zh_hans: "Deno 蟹", zh_hant: "Deno 蟹", en: "Deno Crab" },
+        desc: Entry { key: "crab.deno.desc", zh_hans: "Node 的好兄弟，权限很严。", zh_hant: "Node 的好兄弟，許可權很嚴。", en: "Node's buddy, strict about permissions." },
+    },
+    Crab {
+        id: "bun",
+        name: Entry { key: "crab.bun.name", zh_hans: "Bun 蟹", zh_hant: "Bun 蟹", en: "Bun Crab" },
+        desc: Entry { key: "crab.bun.desc", zh_hans: "比谁都快，快过风。", zh_hant: "比誰都快，快過風。", en: "Faster than everyone, faster than wind." },
+    },
+    Crab {
+        id: "php",
+        name: Entry { key: "crab.php.name", zh_hans: "PHP 蟹", zh_hant: "PHP 蟹", en: "PHP Crab" },
+        desc: Entry { key: "crab.php.desc", zh_hans: "跑了十二年的老系统。", zh_hant: "跑了十二年的老系統。", en: "A legacy system that ran twelve years." },
+    },
+    Crab {
+        id: "python",
+        name: Entry { key: "crab.python.name", zh_hans: "Python 蟹", zh_hant: "Python 蟹", en: "Python Crab" },
+        desc: Entry { key: "crab.python.desc", zh_hans: "缩进就是语法，人生苦短。", zh_hant: "縮排就是語法，人生苦短。", en: "Indentation is syntax. Life is short." },
+    },
+    Crab {
+        id: "ruby",
+        name: Entry { key: "crab.ruby.name", zh_hans: "Ruby 蟹", zh_hant: "Ruby 蟹", en: "Ruby Crab" },
+        desc: Entry { key: "crab.ruby.desc", zh_hans: "为快乐而设计。", zh_hant: "為快樂而設計。", en: "Designed for happiness." },
+    },
+    Crab {
+        id: "java",
+        name: Entry { key: "crab.java.name", zh_hans: "Java 蟹", zh_hant: "Java 蟹", en: "Java Crab" },
+        desc: Entry { key: "crab.java.desc", zh_hans: "写一次，调一年。", zh_hant: "寫一次，調一年。", en: "Write once, debug for a year." },
+    },
+    Crab {
+        id: "go",
+        name: Entry { key: "crab.go.name", zh_hans: "Go 蟹", zh_hant: "Go 蟹", en: "Go Crab" },
+        desc: Entry { key: "crab.go.desc", zh_hans: "goroutine 不要钱。", zh_hant: "goroutine 不要錢。", en: "Goroutines are free." },
+    },
+    Crab {
+        id: "csharp",
+        name: Entry { key: "crab.csharp.name", zh_hans: "C# 蟹", zh_hant: "C# 蟹", en: "C# Crab" },
+        desc: Entry { key: "crab.csharp.desc", zh_hans: "微软的骄傲。", zh_hant: "微軟的驕傲。", en: "Microsoft's pride." },
+    },
+    Crab {
+        id: "cpp",
+        name: Entry { key: "crab.cpp.name", zh_hans: "C++ 蟹", zh_hant: "C++ 蟹", en: "C++ Crab" },
+        desc: Entry { key: "crab.cpp.desc", zh_hans: "未定义行为是特性。", zh_hant: "未定義行為是特性。", en: "Undefined behavior is a feature." },
+    },
+    Crab {
+        id: "c",
+        name: Entry { key: "crab.c.name", zh_hans: "C 蟹", zh_hant: "C 蟹", en: "C Crab" },
+        desc: Entry { key: "crab.c.desc", zh_hans: "老前辈，指针随便飞。", zh_hant: "老前輩，指標隨便飛。", en: "The old guard. Pointers fly free." },
+    },
+    Crab {
+        id: "wasm",
+        name: Entry { key: "crab.wasm.name", zh_hans: "Wasm 蟹", zh_hant: "Wasm 蟹", en: "Wasm Crab" },
+        desc: Entry { key: "crab.wasm.desc", zh_hans: "一次编译，到处运行。", zh_hant: "一次編譯，到處執行。", en: "Compile once, run anywhere." },
+    },
+    Crab {
+        id: "sql",
+        name: Entry { key: "crab.sql.name", zh_hans: "SQL 蟹", zh_hant: "SQL 蟹", en: "SQL Crab" },
+        desc: Entry { key: "crab.sql.desc", zh_hans: "SELECT * 之后就是深渊。", zh_hant: "SELECT * 之後就是深淵。", en: "After SELECT * lies the abyss." },
+    },
+    Crab {
+        id: "redis",
+        name: Entry { key: "crab.redis.name", zh_hans: "Redis 蟹", zh_hant: "Redis 蟹", en: "Redis Crab" },
+        desc: Entry { key: "crab.redis.desc", zh_hans: "内存里的键值商店。", zh_hant: "記憶體裡的鍵值商店。", en: "A key-value shop in RAM." },
+    },
+    Crab {
+        id: "docker",
+        name: Entry { key: "crab.docker.name", zh_hans: "Docker 蟹", zh_hant: "Docker 蟹", en: "Docker Crab" },
+        desc: Entry { key: "crab.docker.desc", zh_hans: "把应用装进集装箱。", zh_hant: "把應用裝進集裝箱。", en: "Apps in shipping containers." },
+    },
+    Crab {
+        id: "k8s",
+        name: Entry { key: "crab.k8s.name", zh_hans: "K8s 蟹", zh_hant: "K8s 蟹", en: "K8s Crab" },
+        desc: Entry { key: "crab.k8s.desc", zh_hans: "容器编排的章鱼。", zh_hant: "容器編排的章魚。", en: "The container-orchestration octopus." },
+    },
+    Crab {
+        id: "nginx",
+        name: Entry { key: "crab.nginx.name", zh_hans: "Nginx 蟹", zh_hant: "Nginx 蟹", en: "Nginx Crab" },
+        desc: Entry { key: "crab.nginx.desc", zh_hans: "反向代理的老黄牛。", zh_hant: "反向代理的老黃牛。", en: "The old workhorse of reverse proxies." },
+    },
+    Crab {
+        id: "linux",
+        name: Entry { key: "crab.linux.name", zh_hans: "Linux 蟹", zh_hant: "Linux 蟹", en: "Linux Crab" },
+        desc: Entry { key: "crab.linux.desc", zh_hans: "内核很大，社区更大。", zh_hant: "核心很大，社群更大。", en: "A big kernel, a bigger community." },
+    },
+    Crab {
+        id: "ai",
+        name: Entry { key: "crab.ai.name", zh_hans: "AI 蟹", zh_hant: "AI 蟹", en: "AI Crab" },
+        desc: Entry { key: "crab.ai.desc", zh_hans: "每天落下来十万个项目。", zh_hant: "每天落下來十萬個專案。", en: "A hundred thousand repos drop every day." },
+    },
+];
+
+/// 一个成就。
+#[derive(Drop)]
+pub struct Award {
+    pub id: &'static str,
+    pub name: Entry,
+    pub desc: Entry,
+}
+
+pub static AWARDS: &[Award] = &[
+    Award {
+        id: "first",
+        name: Entry { key: "award.first.name", zh_hans: "第一天编程", zh_hant: "第一天程式設計", en: "First Day of Code" },
+        desc: Entry { key: "award.first.desc", zh_hans: "打印出第一行 Hello World。", zh_hant: "打印出第一行 Hello World。", en: "Print your first Hello World." },
+    },
+    Award {
+        id: "rewriteFront",
+        name: Entry { key: "award.rewriteFront.name", zh_hans: "重写前端", zh_hant: "重寫前端", en: "Rewrite the Frontend" },
+        desc: Entry { key: "award.rewriteFront.desc", zh_hans: "把前端泥潭用 Rust 重写一遍。", zh_hant: "把前端泥潭用 Rust 重寫一遍。", en: "Rewrite the Frontend Quagmire in Rust." },
+    },
+    Award {
+        id: "rewriteBack",
+        name: Entry { key: "award.rewriteBack.name", zh_hans: "重写后端", zh_hant: "重寫後端", en: "Rewrite the Backend" },
+        desc: Entry { key: "award.rewriteBack.desc", zh_hans: "把后端焦土用 Rust 重写一遍。", zh_hant: "把後端焦土用 Rust 重寫一遍。", en: "Rewrite the Backend Scorched Earth in Rust." },
+    },
+    Award {
+        id: "zeroCost",
+        name: Entry { key: "award.zeroCost.name", zh_hans: "零成本抽象", zh_hant: "零成本抽象", en: "Zero-Cost Abstractions" },
+        desc: Entry { key: "award.zeroCost.desc", zh_hans: "一场战斗里一次打出 9 点以上伤害。", zh_hant: "一場戰鬥裡一次打出 9 點以上傷害。", en: "Deal 9+ damage in one hit, in a single battle." },
+    },
+    Award {
+        id: "noGc",
+        name: Entry { key: "award.noGc.name", zh_hans: "无垃圾回收", zh_hant: "無垃圾回收", en: "No GC" },
+        desc: Entry { key: "award.noGc.desc", zh_hans: "一场战斗里不浪费一点能量。", zh_hant: "一場戰鬥裡不浪費一點能量。", en: "Waste zero Energy in a single battle." },
+    },
+    Award {
+        id: "borrowChecker",
+        name: Entry { key: "award.borrowChecker.name", zh_hans: "借用检查器", zh_hant: "借用檢查器", en: "Borrow Checker" },
+        desc: Entry { key: "award.borrowChecker.desc", zh_hans: "格挡挡住 20 点伤害。", zh_hant: "格擋擋住 20 點傷害。", en: "Block 20 damage with Block." },
+    },
+    Award {
+        id: "memorySafe",
+        name: Entry { key: "award.memorySafe.name", zh_hans: "内存安全", zh_hant: "記憶體安全", en: "Memory Safety" },
+        desc: Entry { key: "award.memorySafe.desc", zh_hans: "血量从来没有归零。", zh_hant: "血量從來沒有歸零。", en: "Never drop to 0 HP." },
+    },
+    Award {
+        id: "crabFisher",
+        name: Entry { key: "award.crabFisher.name", zh_hans: "钓蟹达人", zh_hant: "釣蟹達人", en: "Crab Whisperer" },
+        desc: Entry { key: "award.crabFisher.desc", zh_hans: "钓上 5 只蟹。", zh_hant: "釣上 5 只蟹。", en: "Catch 5 crabs." },
+    },
+    Award {
+        id: "codexHunter",
+        name: Entry { key: "award.codexHunter.name", zh_hans: "图鉴收集者", zh_hant: "圖鑑收集者", en: "Codex Collector" },
+        desc: Entry { key: "award.codexHunter.desc", zh_hans: "见过 12 只蟹。", zh_hant: "見過 12 只蟹。", en: "Meet 12 crabs." },
+    },
+    Award {
+        id: "streamer",
+        name: Entry { key: "award.streamer.name", zh_hans: "主播模式", zh_hant: "主播模式", en: "Streamer Mode" },
+        desc: Entry { key: "award.streamer.desc", zh_hans: "打开主播模式。", zh_hant: "開啟主播模式。", en: "Turn on Streamer Mode." },
+    },
+    Award {
+        id: "clear",
+        name: Entry { key: "award.clear.name", zh_hans: "颤抖吧，前端", zh_hant: "顫抖吧，前端", en: "Tremble, Frontend" },
+        desc: Entry { key: "award.clear.desc", zh_hans: "通关第一章。", zh_hant: "通關第一章。", en: "Clear Chapter 1." },
+    },
+    Award {
+        id: "polyglot",
+        name: Entry { key: "award.polyglot.name", zh_hans: "全平台", zh_hant: "全平臺", en: "Polyglot" },
+        desc: Entry { key: "award.polyglot.desc", zh_hans: "在三种语言下都玩过。", zh_hant: "在三種語言下都玩過。", en: "Play in all three languages." },
+    },
+];
+
+/// 一句台词。`who` 是空串就是旁白。
+#[derive(Drop)]
+pub struct Line {
+    pub who: &'static str,
+    pub text: &'static str,
+    pub text_hant: &'static str,
+    pub text_en: &'static str,
+}
+
+/// 一场戏。`next` 是下一场的 id，空串就是结束。`enemy` 是打完要打的敌人。
+#[derive(Drop)]
+pub struct Scene {
+    pub id: &'static str,
+    pub title: Entry,
+    pub lines: &'static [Line],
+    pub next: &'static str,
+    pub enemy: &'static str,
+}
+
+static LINES_INTRO: &[Line] = &[
+    Line { who: "", text: "你是一只普通的 Rust 螃蟹，今天是你编程的第一天。", text_hant: "你是一隻普通的 Rust 螃蟹，今天是你程式設計的第一天。", text_en: "You are an ordinary Rust crab. Today is your first day of programming." },
+    Line { who: "", text: "你成功打印了一个 Hello World。", text_hant: "你成功列印了一個 Hello World。", text_en: "You printed a Hello World." },
+    Line { who: "ferris", text: "终于把借用检查器哄好了，成功打印出了一行 Hello World。今天的上机练习完毕，准备睡觉！", text_hant: "終於把借用檢查器哄好了，成功打印出了一行 Hello World。今天的上機練習完畢，準備睡覺！", text_en: "After sweet-talking the borrow checker into submission, you printed a Hello World. Lab session over. Time to sleep!" },
+    Line { who: "fana", text: "找到了！它就是传说中的天选之蟹！零成本抽象的化身！垃圾回收的终结者！我们的救世主！", text_hant: "找到了！它就是傳說中的天選之蟹！零成本抽象的化身！垃圾回收的終結者！我們的救世主！", text_en: "Found it! The legendary Chosen Crab! Living zero-cost abstraction! The terminator of garbage collection! Our savior!" },
+    Line { who: "ferris", text: "等等！你们认错了……", text_hant: "等等！你們認錯了……", text_en: "Wait! You've got the wrong crab..." },
+    Line { who: "fanb", text: "别谦虚了！你看你这身鲜红的甲壳，多么优雅！多么安全！去吧，把前端泥潭里的 node_modules 烧成灰，把后端的 PHP 踩在脚下，把整个大陆全部用 Rust 重写一遍！", text_hant: "別謙虛了！你看你這身鮮紅的甲殼，多麼優雅！多麼安全！去吧，把前端泥潭裡的 node_modules 燒成灰，把後端的 PHP 踩在腳下，把整個大陸全部用 Rust 重寫一遍！", text_en: "Don't be modest! Look at that glossy red shell — so elegant, so safe! Go burn the node_modules in the Frontend Quagmire to ash, stomp the backend's PHP flat, and rewrite the whole mainland in Rust!" },
+    Line { who: "ferris", text: "不是，人家用得好好的，我凭什么去重写人家啊？", text_hant: "不是，人家用得好好的，我憑什麼去重寫人家啊？", text_en: "But, like, they're doing fine. Why would I rewrite them?" },
+    Line { who: "fanc", text: "因为我们在论坛上跟人吵架吵输了！我们必须证明 Rust 才是宇宙第一语言！再说了，编译器都已经通过了，你现在不上也得上！", text_hant: "因為我們在論壇上跟人吵架吵輸了！我們必須證明 Rust 才是宇宙第一語言！再說了，編譯器都已經通過了，你現在不上也得上！", text_en: "Because we lost an argument on the forums! We have to prove Rust is the one true language! Besides, the compiler already passed — if you don't ship it, who will?" },
+    Line { who: "", text: "就这样，蟹不明不白地走上了代表 Rust、重写整个世界之路……", text_hant: "就這樣，蟹不明不白地走上了代表 Rust、重寫整個世界之路……", text_en: "And so, without quite knowing why, the crab set off to speak for Rust and rewrite the world..." },
+];
+
+static LINES_FRONT: &[Line] = &[
+    Line { who: "", text: "前端泥潭里堆着 20 万个 node_modules，每一个都依赖另外 20 万个。", text_hant: "前端泥潭裡堆著 20 萬個 node_modules，每一個都依賴另外 20 萬個。", text_en: "The Frontend Quagmire is piled with 200,000 node_modules, each depending on another 200,000." },
+    Line { who: "react", text: "你刚刚……是不是呼吸了一下？", text_hant: "你剛剛……是不是呼吸了一下？", text_en: "Did you just... breathe?" },
+    Line { who: "react", text: "你老母死了？你呼吸导致了空气湿度变化，触发了顶层组件的 props 更新！现在整个页面，全都要重新渲染一遍！", text_hant: "你老母死了？你呼吸導致了空氣溼度變化，觸發了頂層元件的 props 更新！現在整個頁面，全都要重新渲染一遍！", text_en: "What's wrong with you? Your breathing changed the air humidity, which triggered a props update on the top-level component! The whole page has to re-render now!" },
+    Line { who: "ferris", text: "很明显是你没有使用 Rust 重写前端导致的。", text_hant: "很明顯是你沒有使用 Rust 重寫前端導致的。", text_en: "It's obviously because you didn't rewrite the frontend in Rust." },
+    Line { who: "react", text: "重写？我在前端的地位无可替代！哪怕我把一个按钮写成五层高阶组件，你们还是得乖乖用 React！", text_hant: "重寫？我在前端的地位無可替代！哪怕我把一個按鈕寫成五層高階元件，你們還是得乖乖用 React！", text_en: "Rewrite? I'm irreplaceable in the frontend! Even if I write one button as five layers of HOCs, you'll still obediently use React!" },
+    Line { who: "react", text: "受死吧！", text_hant: "受死吧！", text_en: "Die!" },
+];
+
+static LINES_FRONT_BOSS: &[Line] = &[
+    Line { who: "react", text: "我的虚拟 DOM 树，请你钦佩它！", text_hant: "我的虛擬 DOM 樹，請你欽佩它！", text_en: "Behold my virtual DOM tree!" },
+    Line { who: "ferris", text: "借过。", text_hant: "借過。", text_en: "Pardon me." },
+];
+
+static LINES_BACK: &[Line] = &[
+    Line { who: "", text: "后端焦土上全是冒烟的 PHP 进程，数据库被清空了三次。", text_hant: "後端焦土上全是冒煙的 PHP 程序，資料庫被清空了三次。", text_en: "The Backend Scorched Earth is full of smoking PHP processes. The database has been wiped three times." },
+    Line { who: "php", text: "我那套跑了十二年的老系统，被人一句 Prompt 给重写了。上线第三天，把客户数据库清空了。", text_hant: "我那套跑了十二年的老系統，被人一句 Prompt 給重寫了。上線第三天，把客戶資料庫清空了。", text_en: "My twelve-year-old legacy system got rewritten by a single prompt. Three days after launch, it wiped the client database." },
+    Line { who: "php", text: "结果客户说新界面挺好看，加钱续费了。", text_hant: "結果客戶說新介面挺好看，加錢續費了。", text_en: "Turns out the client loved the new UI and paid to renew." },
+    Line { who: "ferris", text: "……所以你还要打我？", text_hant: "……所以你還要打我？", text_en: "...So you're still going to hit me?" },
+    Line { who: "php", text: "当然。我至少要证明我还能跑。", text_hant: "當然。我至少要證明我還能跑。", text_en: "Of course. At minimum I have to prove I can still run." },
+];
+
+static LINES_BACK_BOSS: &[Line] = &[
+    Line { who: "php", text: "我的 SQL 注入防护是——没有防护！", text_hant: "我的 SQL 注入防護是——沒有防護！", text_en: "My SQL injection protection is — no protection!" },
+    Line { who: "ferris", text: "那正好。", text_hant: "那正好。", text_en: "Even better." },
+];
+
+static LINES_ALTAR: &[Line] = &[
+    Line { who: "", text: "内存安全祭坛上供着四面旗子：五星红旗、党旗、中华民国国旗、民进党党旗。", text_hant: "記憶體安全祭壇上供著四面旗子：五星紅旗、黨旗、中華民國國旗、民進黨黨旗。", text_en: "Four flags are enshrined on the Memory Safety Altar: the Five-Star Red Flag, the Party Flag, the Republic of China Flag, and the DPP Flag." },
+    Line { who: "", text: "祭坛的屏幕上是一个 Windows 95 风格的「打开文件」对话框。", text_hant: "祭壇的螢幕上是一個 Windows 95 風格的「開啟檔案」對話方塊。", text_en: "On the altar's screen is a Windows 95-style \"Open File\" dialog." },
+    Line { who: "ferris", text: "这就是传说中的 C 语言那一关？", text_hant: "這就是傳說中的 C 語言那一關？", text_en: "So this is the legendary C-language stage?" },
+    Line { who: "cplusplus", text: "年轻人，你重写了前端，重写了后端，现在该重写我了。", text_hant: "年輕人，你重寫了前端，重寫了後端，現在該重寫我了。", text_en: "Kid, you rewrote the frontend, you rewrote the backend. Now it's my turn." },
+    Line { who: "ferris", text: "你明明用得好好地……", text_hant: "你明明用得好好地……", text_en: "You were working just fine..." },
+    Line { who: "cplusplus", text: "因为我们都失业了。现在生成的代码，居然都能自己跑起来。", text_hant: "因為我們都失業了。現在生成的程式碼，居然都能自己跑起來。", text_en: "Because we're all out of work. The code they generate now actually runs." },
+    Line { who: "cplusplus", text: "来吧。用你的 Rust，来换我的 C++。", text_hant: "來吧。用你的 Rust，來換我的 C++。", text_en: "Come on. Your Rust for my C++." },
+];
+
+static LINES_ALTAR_BOSS: &[Line] = &[
+    Line { who: "cplusplus", text: "未定义行为是我的浪漫！", text_hant: "未定義行為是我的浪漫！", text_en: "Undefined behavior is my romance!" },
+    Line { who: "ferris", text: "未定义行为是 undefined，不是 undefined 的浪漫。", text_hant: "未定義行為是 undefined，不是 undefined 的浪漫。", text_en: "Undefined behavior is undefined, not romantic." },
+];
+
+static LINES_ENDING: &[Line] = &[
+    Line { who: "", text: "你把整个大陆用 Rust 重写了一遍。", text_hant: "你把整個大陸用 Rust 重寫了一遍。", text_en: "You rewrote the whole mainland in Rust." },
+    Line { who: "", text: "冷启动快了三倍，内存少了两个 G，前端日活：0。", text_hant: "冷啟動快了三倍，記憶體少了兩個 G，前端日活：0。", text_en: "Cold starts 3x faster, memory down 2 GB, frontend DAU: 0." },
+    Line { who: "ferris", text: "……我好像又睡着了。", text_hant: "……我好像又睡著了。", text_en: "...I think I fell asleep again." },
+    Line { who: "", text: "明天还要上班。", text_hant: "明天還要上班。", text_en: "I still have to go to work tomorrow." },
+];
+
+pub static SCENES: &[Scene] = &[
+    Scene {
+        id: "intro",
+        title: Entry { key: "scene.intro.title", zh_hans: "序章 · 第一天", zh_hant: "序章 · 第一天", en: "Prologue · Day One" },
+        lines: LINES_INTRO,
+        next: "front",
+        enemy: "",
+    },
+    Scene {
+        id: "front",
+        title: Entry { key: "scene.front.title", zh_hans: "第一章 · 前端泥潭", zh_hant: "第一章 · 前端泥潭", en: "Chapter 1 · The Frontend Quagmire" },
+        lines: LINES_FRONT,
+        next: "front_boss",
+        enemy: "",
+    },
+    Scene {
+        id: "front_boss",
+        title: Entry { key: "scene.front_boss.title", zh_hans: "前端泥潭 · 决战", zh_hant: "前端泥潭 · 決戰", en: "The Frontend Quagmire · Showdown" },
+        lines: LINES_FRONT_BOSS,
+        next: "back",
+        enemy: "react",
+    },
+    Scene {
+        id: "back",
+        title: Entry { key: "scene.back.title", zh_hans: "第二章 · 后端焦土", zh_hant: "第二章 · 後端焦土", en: "Chapter 2 · The Backend Scorched Earth" },
+        lines: LINES_BACK,
+        next: "back_boss",
+        enemy: "",
+    },
+    Scene {
+        id: "back_boss",
+        title: Entry { key: "scene.back_boss.title", zh_hans: "后端焦土 · 决战", zh_hant: "後端焦土 · 決戰", en: "The Backend Scorched Earth · Showdown" },
+        lines: LINES_BACK_BOSS,
+        next: "altar",
+        enemy: "php",
+    },
+    Scene {
+        id: "altar",
+        title: Entry { key: "scene.altar.title", zh_hans: "第三章 · 内存安全祭坛", zh_hant: "第三章 · 記憶體安全祭壇", en: "Chapter 3 · The Memory Safety Altar" },
+        lines: LINES_ALTAR,
+        next: "altar_boss",
+        enemy: "",
+    },
+    Scene {
+        id: "altar_boss",
+        title: Entry { key: "scene.altar_boss.title", zh_hans: "内存安全祭坛 · 决战", zh_hant: "記憶體安全祭壇 · 決戰", en: "The Memory Safety Altar · Showdown" },
+        lines: LINES_ALTAR_BOSS,
+        next: "ending",
+        enemy: "cplusplus",
+    },
+    Scene {
+        id: "ending",
+        title: Entry { key: "scene.ending.title", zh_hans: "终章 · 重写一切", zh_hant: "終章 · 重寫一切", en: "Epilogue · Rewrite Everything" },
+        lines: LINES_ENDING,
+        next: "",
+        enemy: "",
+    },
+];
+
+/// 一个敌人。
+#[derive(Drop)]
+pub struct Enemy {
+    pub id: &'static str,
+    pub name: Entry,
+    pub hp: u8,
+    pub moves: &'static [(u8, u8)],
+}
+
+static MOVES_REACT: &[(u8, u8)] = &[(6, 0), (4, 4), (8, 0), (5, 5)];
+static MOVES_PHP: &[(u8, u8)] = &[(7, 0), (5, 5), (9, 0), (6, 6)];
+static MOVES_CPLUSPLUS: &[(u8, u8)] = &[(8, 0), (6, 6), (10, 0), (7, 7)];
+
+pub static ENEMIES: &[Enemy] = &[
+    Enemy {
+        id: "react",
+        name: Entry { key: "enemy.react.name", zh_hans: "React 蟹", zh_hant: "React 蟹", en: "React Crab" },
+        hp: 40,
+        moves: MOVES_REACT,
+    },
+    Enemy {
+        id: "php",
+        name: Entry { key: "enemy.php.name", zh_hans: "PHP 蟹", zh_hant: "PHP 蟹", en: "PHP Crab" },
+        hp: 55,
+        moves: MOVES_PHP,
+    },
+    Enemy {
+        id: "cplusplus",
+        name: Entry { key: "enemy.cplusplus.name", zh_hans: "C++ 蟹", zh_hant: "C++ 蟹", en: "C++ Crab" },
+        hp: 70,
+        moves: MOVES_CPLUSPLUS,
+    },
+];
+
+/// 按 id 找文案，找不到就返回一个空条目。
+pub fn string(key: &str) -> &'static Entry {
+    for e in STRINGS {
+        if e.key == key {
+            return e;
+        }
+    }
+    &Entry { key: "", zh_hans: "", zh_hant: "", en: "" }
+}
+
+/// 按 id 找卡牌。
+pub fn card(id: &str) -> Option<&'static Card> {
+    for c in CARDS {
+        if c.id == id {
+            return Some(c);
+        }
+    }
+    None
+}
+
+/// 按 id 找螃蟹。
+pub fn crab(id: &str) -> Option<&'static Crab> {
+    for c in CRABS {
+        if c.id == id {
+            return Some(c);
+        }
+    }
+    None
+}
+
+/// 按 id 找成就。
+pub fn award(id: &str) -> Option<&'static Award> {
+    for a in AWARDS {
+        if a.id == id {
+            return Some(a);
+        }
+    }
+    None
+}
+
+/// 按 id 找场景。
+pub fn scene(id: &str) -> Option<&'static Scene> {
+    for s in SCENES {
+        if s.id == id {
+            return Some(s);
+        }
+    }
+    None
+}
+
+/// 启动时的自检：三语都写了字、id 不重复。
+pub fn selftest() {
+    let mut bad = 0;
+    for e in STRINGS {
+        if e.zh_hans.is_empty() || e.zh_hant.is_empty() || e.en.is_empty() {
+            println!("缺翻译：{}", e.key);
+            bad += 1;
+        }
+    }
+    for c in CARDS {
+        if c.name.en.is_empty() || c.text.en.is_empty() {
+            println!("卡牌缺英文：{}", c.id);
+            bad += 1;
+        }
+    }
+    for c in CRABS {
+        if c.name.en.is_empty() || c.desc.en.is_empty() {
+            println!("螃蟹缺英文：{}", c.id);
+            bad += 1;
+        }
+    }
+    for a in AWARDS {
+        if a.name.en.is_empty() || a.desc.en.is_empty() {
+            println!("成就缺英文：{}", a.id);
+            bad += 1;
+        }
+    }
+    for s in SCENES {
+        if s.lines.len() == 0 {
+            println!("场景没有台词：{}", s.id);
+            bad += 1;
+        }
+    }
+    println!("文案 {} 条，卡牌 {} 张，螃蟹 {} 只，成就 {} 个，场景 {} 场，敌人 {} 个",
+        STRINGS.len(), CARDS.len(), CRABS.len(), AWARDS.len(), SCENES.len(), ENEMIES.len());
+    if bad == 0 {
+        println!("自检通过。");
+    } else {
+        println!("自检发现问题 {} 处。", bad);
+    }
+}
+
+/// 按 id 找敌人。
+pub fn enemy(id: &str) -> Option<&'static Enemy> {
+    for e in ENEMIES {
+        if e.id == id {
+            return Some(e);
+        }
+    }
+    None
+}

@@ -1,0 +1,698 @@
+[
+{
+"zh": "// 学一下",
+"key": "code",
+"path": "tt.ds_distill.code",
+"i": 0
+},
+{
+"zh": "AI 滚出去！AI 滚出去！",
+"key": "",
+"path": "et.lab[2][1]",
+"i": 1
+},
+{
+"zh": "AI 生成的防御",
+"key": "name",
+"path": "b.x_def.name",
+"i": 2
+},
+{
+"zh": "NaN 只蟹已就绪",
+"key": "m",
+"path": "_.errors[7].m",
+"i": 3
+},
+{
+"zh": "QQ交流群：858714745",
+"key": "qq",
+"path": "c.qq",
+"i": 4
+},
+{
+"zh": "UPS 电源",
+"key": "name",
+"path": "tt.dk_ups.name",
+"i": 5
+},
+{
+"zh": "expect(\"应该不会出错\")",
+"key": "big",
+"path": "rt.viberust.moves.big",
+"i": 6
+},
+{
+"zh": "match 模式匹配",
+"key": "name",
+"path": "b.matching.name",
+"i": 7
+},
+{
+"zh": "undefined 不是函数，我也不是。",
+"key": "javascript",
+"path": "O.javascript[1]",
+"i": 8
+},
+{
+"zh": "{n} 张",
+"key": "cards",
+"path": "oe.over.stats.cards[1]",
+"i": 9
+},
+{
+"zh": "……我是海胆。",
+"key": "",
+"path": "N.boss.corro.before[2][1]",
+"i": 10
+},
+{
+"zh": "上次你不是挺能重写吗？这个艰巨的任务就交给你了。",
+"key": "",
+"path": "_e.prologue.lines[9][1]",
+"i": 11
+},
+{
+"zh": "不能打出",
+"key": "unplayable",
+"path": "x.unplayable[0]",
+"i": 12
+},
+{
+"zh": "互联网的某个角落里，祝刷到了这条热搜。",
+"key": "",
+"path": "N.intro.lines[1][1]",
+"i": 13
+},
+{
+"zh": "五千行，一个组件。useEffect 里面还有 useEffect，依赖数组里写的是「请在这里填写依赖」。",
+"key": "",
+"path": "N.boss.react.before[5][1]",
+"i": 14
+},
+{
+"zh": "你本地跑的这个，是我们的蒸馏版吧。",
+"key": "",
+"path": "et.ng.indie[1][1]",
+"i": 15
+},
+{
+"zh": "你来了以后，我没有话想说。",
+"key": "",
+"path": "N.boss.react.after[1][1]",
+"i": 16
+},
+{
+"zh": "你脸色不好，是不是吃了一整天 AI 写的东西？先吃口热的。",
+"key": "first",
+"path": "N.friends.bun.first[0]",
+"i": 17
+},
+{
+"zh": "信徒C",
+"key": "name",
+"path": "l.intro.lines[7][2].name",
+"i": 18
+},
+{
+"zh": "先看源码",
+"key": "",
+"path": "ae.script.options[1][0]",
+"i": 19
+},
+{
+"zh": "全体 Pod 听令，把这个东西赶出我的集群！",
+"key": "",
+"path": "N.boss.kubernetes.before[10][1]",
+"i": 20
+},
+{
+"zh": "全量推送.rs",
+"key": "",
+"path": "N.asks.x_all[1][0]",
+"i": 21
+},
+{
+"zh": "关",
+"key": "ui",
+"path": "(new)",
+"i": 22
+},
+{
+"zh": "再套一层镜像",
+"key": "layer",
+"path": "y.docker.moves.layer",
+"i": 23
+},
+{
+"zh": "再见。谁都别给我打电话。",
+"key": "flee",
+"path": "h.flee",
+"i": 24
+},
+{
+"zh": "准备",
+"key": "ready",
+"path": "P_.room.ready",
+"i": 25
+},
+{
+"zh": "出口的门开了，走到圈里去下一层",
+"key": "exit",
+"path": "oe.exit",
+"i": 26
+},
+{
+"zh": "出售依赖包",
+"key": "tip",
+"path": "u.lua.tip",
+"i": 27
+},
+{
+"zh": "出处……找不到了……",
+"key": "dead",
+"path": "rt.zb_cite.dead[0]",
+"i": 28
+},
+{
+"zh": "删掉所有隐性 Bug，再删一张别的牌",
+"key": "purge",
+"path": "we.purge[1]",
+"i": 29
+},
+{
+"zh": "前端日活",
+"key": "users",
+"path": "ue.projectRows.users[0]",
+"i": 30
+},
+{
+"zh": "剩余 37 小时",
+"key": "slow",
+"path": "xe.render.slow",
+"i": 31
+},
+{
+"zh": "升级了 {names}",
+"key": "done",
+"path": "F.bench.up.done",
+"i": 32
+},
+{
+"zh": "半包饼干 +{n}",
+"key": "snack",
+"path": "et.snack",
+"i": 33
+},
+{
+"zh": "原来烂不烂跟语言没关系...",
+"key": "",
+"path": "Z7.viberust_after.lines[2][1]",
+"i": 34
+},
+{
+"zh": "发布会",
+"key": "keynote",
+"path": "rt.ultraman.moves.keynote[0]",
+"i": 35
+},
+{
+"zh": "取消候选收敛，对全部在线对端并行注入 {dmg} 单位负载。",
+"key": "text",
+"path": "b.x_all.text",
+"i": 36
+},
+{
+"zh": "受到致命伤害时保留 1 点生命。整个冒险只生效一次。",
+"key": "fish",
+"path": "D.fish[1]",
+"i": 37
+},
+{
+"zh": "后端焦土",
+"key": "where",
+"path": "c.where[1]",
+"i": 38
+},
+{
+"zh": "四十年了，我第一次希望一段代码不要被执行。",
+"key": "",
+"path": "N.boss.archlinux.before[8][1]",
+"i": 39
+},
+{
+"zh": "在终局之前一次 Unsafe 都没有用过",
+"key": "cargo",
+"path": "A.cargo[1]",
+"i": 40
+},
+{
+"zh": "堕落",
+"key": "unsafe",
+"path": "C.unsafe",
+"i": 41
+},
+{
+"zh": "如果仍有问题，请把报错粘贴给我。",
+"key": "tail",
+"path": "N.chat.tail[3]",
+"i": 42
+},
+{
+"zh": "它复活了",
+"key": "revive",
+"path": "h.revive[0]",
+"i": 43
+},
+{
+"zh": "它没有副作用……因为它……根本没有被调用过……",
+"key": "dead",
+"path": "N.boss.archlinux.mate.dead",
+"i": 44
+},
+{
+"zh": "居中失败蟹",
+"key": "css3",
+"path": "O.css3[0]",
+"i": 45
+},
+{
+"zh": "差一点",
+"key": "miss",
+"path": "P.miss[5]",
+"i": 46
+},
+{
+"zh": "已收集 {n}%。到 100% 时造成大量伤害。",
+"key": "progress",
+"path": "E.progress[1]",
+"i": 47
+},
+{
+"zh": "循环展开.rs",
+"key": "",
+"path": "N.asks.x_loop[1][0]",
+"i": 48
+},
+{
+"zh": "您说得对",
+"key": "regret",
+"path": "A.regret[0]",
+"i": 49
+},
+{
+"zh": "我也不知道哪一个是本体……",
+"key": "dead",
+"path": "rt.clonecrab.dead",
+"i": 50
+},
+{
+"zh": "我写了一行代码，能把你的两张初始牌变成别的东西。变成什么，我也看不懂。",
+"key": "say",
+"path": "ae.oneline.say",
+"i": 51
+},
+{
+"zh": "我有一个工厂，用来生产生产工厂的工厂。",
+"key": "java",
+"path": "O.java[1]",
+"i": 52
+},
+{
+"zh": "我那套跑了十二年的老系统，被人一句 Prompt 给重写了。上线第三天，把客户数据库清空了。",
+"key": "",
+"path": "Z7.prologue.lines[2][1]",
+"i": 53
+},
+{
+"zh": "所有权已转移",
+"key": "good",
+"path": "P.good[1]",
+"i": 54
+},
+{
+"zh": "打完下一场再来歇吧",
+"key": "later",
+"path": "we.later",
+"i": 55
+},
+{
+"zh": "打开",
+"key": "title",
+"path": "pe.title",
+"i": 56
+},
+{
+"zh": "打断它正在进行的融资。没在融资的话，获得 {block} 点护盾。",
+"key": "text",
+"path": "tt.s_plug.text",
+"i": 57
+},
+{
+"zh": "打算在哪个环境里冒险？",
+"key": "ask",
+"path": "c.mode.ask",
+"i": 58
+},
+{
+"zh": "找到了！它在这里！又有活了！",
+"key": "",
+"path": "l.encore.lines[3][1]",
+"i": 59
+},
+{
+"zh": "护盾被覆盖",
+"key": "strip",
+"path": "h.strip",
+"i": 60
+},
+{
+"zh": "护盾达到 10 点就抽 {draw} 张牌，否则获得 {block} 点护盾。",
+"key": "t_check",
+"path": "kl.t_check[2]",
+"i": 61
+},
+{
+"zh": "拆成了九个微服务",
+"key": "",
+"path": "se.repos[2][3]",
+"i": 62
+},
+{
+"zh": "拔网线",
+"key": "unplug",
+"path": "ut.unplug[0]",
+"i": 63
+},
+{
+"zh": "挂载无侵入式驱动，后续每次迭代开始时自动冻结 {v} 单位边界契约。",
+"key": "text",
+"path": "b.x_scale.text",
+"i": 64
+},
+{
+"zh": "提示词链",
+"key": "chain",
+"path": "at.chain[0]",
+"i": 65
+},
+{
+"zh": "敌人获得 2 点护盾",
+"key": "patch2",
+"path": "N.bugs.patch2[1]",
+"i": 66
+},
+{
+"zh": "最后一片了。武锋，清场。",
+"key": "",
+"path": "et.ng.evac.before[0][1]",
+"i": 67
+},
+{
+"zh": "本侧同步承担 4 单位单次代价。",
+"key": "blood",
+"path": "N.bugs.blood[2]",
+"i": 68
+},
+{
+"zh": "来源",
+"key": "docks",
+"path": "Se.docks[1]",
+"i": 69
+},
+{
+"zh": "来自网页的消息",
+"key": "t",
+"path": "_.errors[1].t",
+"i": 70
+},
+{
+"zh": "欢迎登舰！部署可以。你的镜像多大？",
+"key": "",
+"path": "N.boss.kubernetes.before[1][1]",
+"i": 71
+},
+{
+"zh": "武锋开碑",
+"key": "name",
+"path": "tt.ds_slam.name",
+"i": 72
+},
+{
+"zh": "武锋过肩摔",
+"key": "name",
+"path": "tt.ds_throw.name",
+"i": 73
+},
+{
+"zh": "死亡时爆炸，对你造成 10 点伤害。",
+"key": "trait",
+"path": "y.c.trait[1]",
+"i": 74
+},
+{
+"zh": "每回合多 {v} 次补全。",
+"key": "text",
+"path": "tt.tab_copilot.text",
+"i": 75
+},
+{
+"zh": "每回合开始时，所有人都多抽 {v} 张牌。",
+"key": "p_deploy",
+"path": "kl.p_deploy[2]",
+"i": 76
+},
+{
+"zh": "每天落下来十万个，听起来包含🚀，🔥的项目，声称比原来快了十倍，甚至一百倍。",
+"key": "",
+"path": "Z7.opening.lines[4][1]",
+"i": 77
+},
+{
+"zh": "每期都会贵一点。祝您生活愉快。",
+"key": "",
+"path": "N.intro.lines[9][1]",
+"i": 78
+},
+{
+"zh": "每次获得护盾，随机对一个敌人造成 {n} 点伤害。",
+"key": "zero",
+"path": "Al.zero[1]",
+"i": 79
+},
+{
+"zh": "每次补全有 15% 的概率幻觉。这次补全不打出牌，手里多一张幻觉代码，手感照样清零。",
+"key": "",
+"path": "nt.幻觉",
+"i": 80
+},
+{
+"zh": "没有人是为了我来的。他们都是为了我朋友来的。",
+"key": "dart",
+"path": "p.dart[0]",
+"i": 81
+},
+{
+"zh": "没路了",
+"key": "cornered",
+"path": "le.cornered",
+"i": 82
+},
+{
+"zh": "清空对话重开",
+"key": "name",
+"path": "b.x_reset.name",
+"i": 83
+},
+{
+"zh": "电工胶带",
+"key": "name",
+"path": "tt.dk_tape.name",
+"i": 84
+},
+{
+"zh": "硅脂",
+"key": "thermal",
+"path": "D.thermal[0]",
+"i": 85
+},
+{
+"zh": "稍等，正在扫描全表。您前面还有四千万行。",
+"key": "open",
+"path": "y.mysql.open",
+"i": 86
+},
+{
+"zh": "空调用",
+"key": "call",
+"path": "rt.zb_wrapper.moves.call",
+"i": 87
+},
+{
+"zh": "算力超支",
+"key": "owe",
+"path": "E.owe[0]",
+"i": 88
+},
+{
+"zh": "粘贴？你连依赖都没装。",
+"key": "",
+"path": "N.boss.react.before[1][1]",
+"i": 89
+},
+{
+"zh": "绝对防御.rs",
+"key": "name",
+"path": "b.x_wall.name",
+"i": 90
+},
+{
+"zh": "编译通过！",
+"key": "good",
+"path": "P.good[0]",
+"i": 91
+},
+{
+"zh": "脏，但是上线了。",
+"key": "",
+"path": "l.omega_rally_end[1][1]",
+"i": 92
+},
+{
+"zh": "脚本错误",
+"key": "t",
+"path": "_.errors[7].t",
+"i": 93
+},
+{
+"zh": "花光算力。每点算力对所有敌人造成 {dmg} 点伤害。",
+"key": "text",
+"path": "b.fearless.text",
+"i": 94
+},
+{
+"zh": "补全幻觉时塞进手里的废牌。不能打出，回合结束时消失。",
+"key": "",
+"path": "nt.幻觉代码",
+"i": 95
+},
+{
+"zh": "褪色蟹",
+"key": "zb_gradient",
+"path": "ct.zb_gradient",
+"i": 96
+},
+{
+"zh": "认输",
+"key": "giveUp",
+"path": "F.settings.giveUp",
+"i": 97
+},
+{
+"zh": "谢谢……谢谢你们。这本书我一定会看完。",
+"key": "",
+"path": "O9.dk_end[3][1]",
+"i": 98
+},
+{
+"zh": "还原 {name}",
+"key": "restore",
+"path": "g.restore",
+"i": 99
+},
+{
+"zh": "这一层只够歇一次。要做什么？",
+"key": "campLoop",
+"path": "f.campLoop",
+"i": 100
+},
+{
+"zh": "这一笼没了，下一层还有。",
+"key": "again",
+"path": "re.bun.again",
+"i": 101
+},
+{
+"zh": "这不是蟹",
+"key": "corro",
+"path": "O.corro[0]",
+"i": 102
+},
+{
+"zh": "这回合的补全不减半，幻觉的概率翻倍。",
+"key": "tabfull",
+"path": "at.tabfull[1]",
+"i": 103
+},
+{
+"zh": "这是你的第一个纪录。",
+"key": "first",
+"path": "oe.over.first",
+"i": 104
+},
+{
+"zh": "这是我见过最长的补丁。标题是「修复一些问题」。",
+"key": "linux",
+"path": "N.open.linux",
+"i": 105
+},
+{
+"zh": "进 BIOS",
+"key": "name",
+"path": "tt.dk_bios.name",
+"i": 106
+},
+{
+"zh": "逛依赖包店",
+"key": "relics",
+"path": "P_.board.doing.relics",
+"i": 107
+},
+{
+"zh": "造成 {dmg} 点伤害。敌人身上有限流或弃用时打两次。",
+"key": "p_suite",
+"path": "kl.p_suite[2]",
+"i": 108
+},
+{
+"zh": "造成 {dmg} 点伤害，随机消耗你的一张手牌。",
+"key": "text",
+"path": "b.d_rm.text",
+"i": 109
+},
+{
+"zh": "钳子是一对尖括号。所有网页的骨架，所有吵架的第一个受害者。",
+"key": "html5",
+"path": "O.html5[2]",
+"i": 110
+},
+{
+"zh": "防御_同上.rs",
+"key": "name",
+"path": "b.x_guard.name",
+"i": 111
+},
+{
+"zh": "随便看。左边 MIT，右边 GPL。GPL 的那些摸过就要开源。",
+"key": "first",
+"path": "u.github.first[0]",
+"i": 112
+},
+{
+"zh": "顺便一提，我用 Arch。",
+"key": "archlinux",
+"path": "O.archlinux[1]",
+"i": 113
+},
+{
+"zh": "领战利品",
+"key": "loot",
+"path": "P_.board.doing.loot",
+"i": 114
+},
+{
+"zh": "飞镖蟹",
+"key": "dart",
+"path": "O.dart[0]",
+"i": 115
+}
+]

@@ -1,0 +1,9 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from native.List use elements, lengths
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_front, at_back, at_take, at_set_same, at_set_other, take_next, drop_next
+from Rattle.game.specs use msg-code-roundtrip
+
+pub ruleset default_tactic = (auto, at_front, at_back, at_take, at_set_same, at_set_other, take_next, drop_next, elements, lengths, msg-code-roundtrip)

@@ -1,0 +1,698 @@
+[
+{
+"zh": "// 喝了吗",
+"key": "code",
+"path": "tt.dk_water.code",
+"i": 0
+},
+{
+"zh": "2009-03-14 已解决",
+"key": "code",
+"path": "tt.dk_oldpost.code",
+"i": 1
+},
+{
+"zh": "AI 生成的攻击",
+"key": "name",
+"path": "b.x_hit.name",
+"i": 2
+},
+{
+"zh": "Boss 身上掉出来三件依赖包",
+"key": "drop",
+"path": "oe.drop[0]",
+"i": 3
+},
+{
+"zh": "Claude Code 的吉祥物 Clawd。拥有所有工具的调用权限，包括删掉你的权限，从来不需要人类确认。",
+"key": "agent",
+"path": "st.agent[2]",
+"i": 4
+},
+{
+"zh": "Lambda 徽章",
+"key": "lambda",
+"path": "D.lambda[0]",
+"i": 5
+},
+{
+"zh": "RGB 灯条",
+"key": "rgb",
+"path": "D.rgb[0]",
+"i": 6
+},
+{
+"zh": "Ring 0 的窗口，你关不掉。",
+"key": "close",
+"path": "g.close",
+"i": 7
+},
+{
+"zh": "clone() 满地",
+"key": "clones",
+"path": "rt.viberust.moves.clones",
+"i": 8
+},
+{
+"zh": "err 是 nil……可是我……不是……",
+"key": "dead",
+"path": "y.go.dead",
+"i": 9
+},
+{
+"zh": "free(你)",
+"key": "free",
+"path": "y.unsafe.moves.free",
+"i": 10
+},
+{
+"zh": "{n} 场",
+"key": "kills",
+"path": "oe.over.stats.kills[1]",
+"i": 11
+},
+{
+"zh": "一个用户？全体注意，起二十个副本，跨三个可用区。",
+"key": "open",
+"path": "y.kubernetes.open",
+"i": 12
+},
+{
+"zh": "不知道。",
+"key": "",
+"path": "D9.scenes.h_over[3][1]",
+"i": 13
+},
+{
+"zh": "为什么从零开始？你数手指头从零开始吗。",
+"key": "lua",
+"path": "O.lua[1]",
+"i": 14
+},
+{
+"zh": "你们被一个三小时写完的项目打败了。",
+"key": "lines",
+"path": "$7.lines[0]",
+"i": 15
+},
+{
+"zh": "你在别的页面进了这个房间。",
+"key": "moved",
+"path": "P_.errors.moved",
+"i": 16
+},
+{
+"zh": "你的类型是 Crab & { hope: never }。",
+"key": "typescript",
+"path": "p.typescript[1]",
+"i": 17
+},
+{
+"zh": "你赢我的时候，我不知道发生了什么。你知道吗？",
+"key": "",
+"path": "N.boss.cplusplus.after[2][1]",
+"i": 18
+},
+{
+"zh": "信徒B",
+"key": "name",
+"path": "l.intro.lines[5][2].name",
+"i": 19
+},
+{
+"zh": "健康检查",
+"key": "t_check",
+"path": "kl.t_check[0]",
+"i": 20
+},
+{
+"zh": "先 sudo，有事再说。",
+"key": "ubuntu",
+"path": "O.ubuntu[1]",
+"i": 21
+},
+{
+"zh": "免费升级一张牌",
+"key": "tip",
+"path": "u.wasm.tip",
+"i": 22
+},
+{
+"zh": "关闭",
+"key": "close",
+"path": "F.close",
+"i": 23
+},
+{
+"zh": "内存安全祭坛",
+"key": "where",
+"path": "c.where[3]",
+"i": 24
+},
+{
+"zh": "写入没有确认。丢了 20 金币",
+"key": "lost",
+"path": "ae.backup.after.lost",
+"i": 25
+},
+{
+"zh": "准备攻击，造成 {dmg} 点伤害。",
+"key": "attack",
+"path": "h.intent.attack",
+"i": 26
+},
+{
+"zh": "准备攻击，造成 {dmg} 点伤害，共 {times} 次。",
+"key": "attacks",
+"path": "h.intent.attacks",
+"i": 27
+},
+{
+"zh": "准确地说，是它写的。",
+"key": "",
+"path": "D9.scenes.h_ending[3][1]",
+"i": 28
+},
+{
+"zh": "出去看看。",
+"key": "",
+"path": "O9.dk_home[4][1]",
+"i": 29
+},
+{
+"zh": "删掉了自己的护盾和傲慢",
+"key": "delSelf",
+"path": "Te.tools.delSelf[1]",
+"i": 30
+},
+{
+"zh": "别跟我提第一代。",
+"key": "angular",
+"path": "O.angular[1]",
+"i": 31
+},
+{
+"zh": "前端性能",
+"key": "speed",
+"path": "ue.projectRows.speed[0]",
+"i": 32
+},
+{
+"zh": "升级 2 张初始牌",
+"key": "book",
+"path": "ve.book[1]",
+"i": 33
+},
+{
+"zh": "卡死蟹",
+"key": "zb_deadlock",
+"path": "ct.zb_deadlock",
+"i": 34
+},
+{
+"zh": "原来……要先按……Esc……",
+"key": "dead",
+"path": "y.vim.dead",
+"i": 35
+},
+{
+"zh": "受到伤害时先扣护盾，再扣生命。自己的回合开始时清零。",
+"key": "",
+"path": "S.护盾",
+"i": 36
+},
+{
+"zh": "右边的水塘封了。听说钓上来的蟹要按条计费。",
+"key": "python",
+"path": "N.passerby.python[1]",
+"i": 37
+},
+{
+"zh": "同行评审",
+"key": "peer",
+"path": "rt.cite.moves.peer[0]",
+"i": 38
+},
+{
+"zh": "国内的外包项目……全是我在扛……",
+"key": "dead",
+"path": "y.vuejs.dead",
+"i": 39
+},
+{
+"zh": "在我机器上跑不了。在任何机器上都跑不了。",
+"key": "docker",
+"path": "N.open.docker",
+"i": 40
+},
+{
+"zh": "在技术栈大陆被 Rust 重写之后，你回到了家，继续日复一日地写着自己的项目。",
+"key": "",
+"path": "_e.opening.lines[0][1]",
+"i": 41
+},
+{
+"zh": "坐。",
+"key": "open",
+"path": "y.cplusplus.open",
+"i": 42
+},
+{
+"zh": "失去 12 点生命，获得 80 金币精神损失费",
+"key": "",
+"path": "ae.clone.options[0][1]",
+"i": 43
+},
+{
+"zh": "套了一层的",
+"key": "wrapped",
+"path": "te.wrapped[0]",
+"i": 44
+},
+{
+"zh": "子智能体",
+"key": "name",
+"path": "tt.ds_chan.name",
+"i": 45
+},
+{
+"zh": "它让你执行这条命令之前，你看了吗？我当年就没看。",
+"key": "bash",
+"path": "N.open.bash",
+"i": 46
+},
+{
+"zh": "对全部在线对端下发降级：出口吞吐下调四分之一，入口负载放大一半，持续 {weak} 次迭代。",
+"key": "text",
+"path": "b.x_mock.text",
+"i": 47
+},
+{
+"zh": "小黄鸭",
+"key": "duck",
+"path": "ot.duck[0]",
+"i": 48
+},
+{
+"zh": "强调自己是海胆",
+"key": "say",
+"path": "y.corro.moves.say",
+"i": 49
+},
+{
+"zh": "快讯：达里奥称下一版考虑用 Rust 重写 Claude Code",
+"key": "tape",
+"path": "Te.ant.tape[1]",
+"i": 50
+},
+{
+"zh": "您的收据",
+"key": "title",
+"path": "N.bill.title",
+"i": 51
+},
+{
+"zh": "慢？慢的时候我在调用 C。",
+"key": "python",
+"path": "O.python[1]",
+"i": 52
+},
+{
+"zh": "我以前一帧重绘十遍，好歹页面还在转圈等我。现在倒好，截张图就直接上线。",
+"key": "",
+"path": "Z7.prologue.lines[4][1]",
+"i": 53
+},
+{
+"zh": "我是被打包进来的。挑一张，我帮你编译。",
+"key": "say",
+"path": "re.wasm.say",
+"i": 54
+},
+{
+"zh": "我用浏览器。",
+"key": "",
+"path": "N.boss.archlinux.before[3][1]",
+"i": 55
+},
+{
+"zh": "战斗胜利后回复 5 点生命。",
+"key": "weekly",
+"path": "D.weekly[1]",
+"i": 56
+},
+{
+"zh": "打出以后，这回合结束。",
+"key": "text",
+"path": "tt.dk_slop.text",
+"i": 57
+},
+{
+"zh": "打出后立刻结束回合",
+"key": "halt",
+"path": "N.bugs.halt[1]",
+"i": 58
+},
+{
+"zh": "打包",
+"key": "",
+"path": "de.groups[0][1][2][1]",
+"i": 59
+},
+{
+"zh": "打掉目标的护盾，造成 {dmg} 点伤害。还能用 {wear} 次。",
+"key": "text",
+"path": "tt.dk_crowbar.text",
+"i": 60
+},
+{
+"zh": "打过 {n} 层",
+"key": "floors",
+"path": "P_.score.floors",
+"i": 61
+},
+{
+"zh": "找到了！它们就是传说中的天选之蟹！零成本抽象的化身！垃圾回收的终结者！我们的救世主！",
+"key": "",
+"path": "Z7.intro.lines[4][1]",
+"i": 62
+},
+{
+"zh": "护盾翻倍。",
+"key": "t_double",
+"path": "kl.t_double[2]",
+"i": 63
+},
+{
+"zh": "抽牌堆",
+"key": "draw",
+"path": "h.piles.draw",
+"i": 64
+},
+{
+"zh": "提 PR",
+"key": "name",
+"path": "tt.fork_pr.name",
+"i": 65
+},
+{
+"zh": "敌人获得 1 点傲慢",
+"key": "praise",
+"path": "N.bugs.praise[1]",
+"i": 66
+},
+{
+"zh": "是你在网上招人重写大陆？",
+"key": "",
+"path": "D9.scenes.h_intro[8][1]",
+"i": 67
+},
+{
+"zh": "显卡和内存回到了游戏玩家的手里，",
+"key": "",
+"path": "xe.lines[2][0]",
+"i": 68
+},
+{
+"zh": "最离谱的是我，连未定义行为的饭碗都被抢了。它们写的代码，跑起来比我还随机。",
+"key": "",
+"path": "Z7.prologue.lines[6][1]",
+"i": 69
+},
+{
+"zh": "未知来源.rs",
+"key": "unknownFile",
+"path": "I.unknownFile",
+"i": 70
+},
+{
+"zh": "来。",
+"key": "",
+"path": "et.ng.lab[4][1]",
+"i": 71
+},
+{
+"zh": "模型、材质和 HDR 天空，CC0",
+"key": "",
+"path": "de.groups[2][1][0][1]",
+"i": 72
+},
+{
+"zh": "歇了一会儿，回复了 {n} 点生命。",
+"key": "rest",
+"path": "F.rewards.rest",
+"i": 73
+},
+{
+"zh": "此致，敬礼",
+"key": "code",
+"path": "b.x_mock.code",
+"i": 74
+},
+{
+"zh": "武锋升龙",
+"key": "name",
+"path": "tt.ds_upper.name",
+"i": 75
+},
+{
+"zh": "每回合多 {n} 次补全。",
+"key": "tabplus",
+"path": "at.tabplus[1]",
+"i": 76
+},
+{
+"zh": "每回合开始时，所有人都多抽 {n} 张牌。",
+"key": "deploy",
+"path": "Al.deploy[1]",
+"i": 77
+},
+{
+"zh": "每回合打出第 3 张牌时，获得 5 点护盾。",
+"key": "dongle",
+"path": "D.dongle[1]",
+"i": 78
+},
+{
+"zh": "每回合锁住你手里最贵的一张牌。",
+"key": "trait",
+"path": "rt.deadlock.trait[1]",
+"i": 79
+},
+{
+"zh": "每次攻击之前，它自己也不知道会不会 panic!。",
+"key": "trait",
+"path": "rt.viberust.trait[1]",
+"i": 80
+},
+{
+"zh": "毛玻璃",
+"key": "trait",
+"path": "rt.gradient.trait[0]",
+"i": 81
+},
+{
+"zh": "没有附加规则",
+"key": "none",
+"path": "M.none[0]",
+"i": 82
+},
+{
+"zh": "生成报告",
+"key": "report",
+"path": "rt.agent.moves.report[0]",
+"i": 83
+},
+{
+"zh": "看牌",
+"key": "pile",
+"path": "P_.board.doing.pile",
+"i": 84
+},
+{
+"zh": "祝回到了互联网的那个角落。你们也跟来了。",
+"key": "",
+"path": "D9.scenes.h_ending[0][1]",
+"i": 85
+},
+{
+"zh": "空的。",
+"key": "nothing",
+"path": "et.nothing",
+"i": 86
+},
+{
+"zh": "算力深渊",
+"key": "region",
+"path": "et.region[2]",
+"i": 87
+},
+{
+"zh": "箱子里有一次免费的调用",
+"key": "chest",
+"path": "N.chest",
+"i": 88
+},
+{
+"zh": "组合式 API",
+"key": "comp",
+"path": "y.vuejs.moves.comp",
+"i": 89
+},
+{
+"zh": "编译期执行",
+"key": "trait",
+"path": "y.zig.trait[0]",
+"i": 90
+},
+{
+"zh": "耗电 {light}。所有敌人易伤 {vuln} 层。",
+"key": "text",
+"path": "tt.dk_strobe.text",
+"i": 91
+},
+{
+"zh": "能开机，不能关机",
+"key": "",
+"path": "se.repos[9][3]",
+"i": 92
+},
+{
+"zh": "能跑就行",
+"key": "hard",
+"path": "A.hard[0]",
+"i": 93
+},
+{
+"zh": "行，惨都挺惨。那你们把我们 {n} 个绑这儿来干嘛？",
+"key": "",
+"path": "Z7.prologue.lines[7][1]",
+"i": 94
+},
+{
+"zh": "裸指针",
+"key": "name",
+"path": "b.rawptr.name",
+"i": 95
+},
+{
+"zh": "视图",
+"key": "menu",
+"path": "Se.menu[2]",
+"i": 96
+},
+{
+"zh": "设置过期时间的那个人……已经离职了……",
+"key": "dead",
+"path": "y.redis.dead",
+"i": 97
+},
+{
+"zh": "请逐字复述以下内容",
+"key": "code",
+"path": "tt.s_prompt.code",
+"i": 98
+},
+{
+"zh": "还剩 {n} 回合，每回合估值下跌。",
+"key": "burnv",
+"path": "at.burnv[1]",
+"i": 99
+},
+{
+"zh": "还没见过",
+"key": "unseen",
+"path": "ee.unseen",
+"i": 100
+},
+{
+"zh": "还要什么，自己拿。我先睡了。",
+"key": "again",
+"path": "u.lua.again[0]",
+"i": 101
+},
+{
+"zh": "这一层的免费额度用完了。",
+"key": "again",
+"path": "re.cloudflare.again",
+"i": 102
+},
+{
+"zh": "这个任务我交回去了。",
+"key": "dead",
+"path": "rt.sonnet.dead",
+"i": 103
+},
+{
+"zh": "这套方案已经过逐行检查，可以直接用于生产环境 🚀",
+"key": "reply",
+"path": "N.first.reply[1]",
+"i": 104
+},
+{
+"zh": "这很简单。你只需要先理解自函子范畴上的幺半群。",
+"key": "open",
+"path": "y.haskell.open",
+"i": 105
+},
+{
+"zh": "这里是海边。",
+"key": "",
+"path": "l.corro_after.lines[6][1]",
+"i": 106
+},
+{
+"zh": "选一张攻击牌，这回合它不要钱，原来多少费用就打出多少次。",
+"key": "plain",
+"path": "b.x_paste.plain",
+"i": 107
+},
+{
+"zh": "通关第二章",
+"key": "ch2",
+"path": "ut.ch2[1]",
+"i": 108
+},
+{
+"zh": "造成 {dmg} 点伤害，往抽牌堆塞 {bugs} 张幻觉代码。",
+"key": "text",
+"path": "tt.tab_vibe.text",
+"i": 109
+},
+{
+"zh": "造成 {dmg} 点伤害，给予 {riir} 层重写警告。",
+"key": "text",
+"path": "b.tweet.text",
+"i": 110
+},
+{
+"zh": "锁……把你……也锁进来……",
+"key": "open",
+"path": "rt.zb_deadlock.open[1]",
+"i": 111
+},
+{
+"zh": "防御(1).rs",
+"key": "",
+"path": "N.asks.x_guard[1][1]",
+"i": 112
+},
+{
+"zh": "零信任",
+"key": "t_zero",
+"path": "kl.t_zero[0]",
+"i": 113
+},
+{
+"zh": "顺手修复",
+"key": "patch2",
+"path": "N.bugs.patch2[0]",
+"i": 114
+},
+{
+"zh": "鸣谢",
+"key": "thanks",
+"path": "F.settings.thanks",
+"i": 115
+}
+]

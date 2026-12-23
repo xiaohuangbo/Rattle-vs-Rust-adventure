@@ -1,0 +1,14 @@
+//! 钓蟹大冒险 · Rattle 版：可验证的游戏核心。
+//!
+//! 这里放的每一条规则都有合约；带 `#[total]` 的函数都不做 IO、不会 panic，
+//! 也会在构建时把证明检查完。做 IO 的部分（读文件、开端口、连服务器）
+//! 在 `host` 那个 crate 里，它们调用这里的东西。
+
+pub mod battle;
+pub mod codex;
+pub mod i18n;
+pub mod net;
+pub mod rng;
+pub mod save;
+pub mod settings;
+pub mod streamer;

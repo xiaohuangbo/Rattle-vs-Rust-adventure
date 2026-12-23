@@ -1,0 +1,71 @@
+//! 语言与文案：简体中文、繁体中文、English。
+
+/// 界面语言。
+#[derive(Drop, Copy, Clone)]
+pub enum Lang {
+    ZhHans,
+    ZhHant,
+    En,
+}
+
+/// 一条文案：同一个键在三种语言下的写法。
+#[derive(Drop)]
+pub struct Entry {
+    pub key: &'static str,
+    pub zh_hans: &'static str,
+    pub zh_hant: &'static str,
+    pub en: &'static str,
+}
+
+/// 取出这条文案在指定语言下的写法。
+#[total]
+pub fn pick(entry: &Entry, lang: Lang) -> &'static str
+    ensures hans { lang ≡ types.ZhHans → result ≡ entry.now.zh_hans }
+    ensures hant { lang ≡ types.ZhHant → result ≡ entry.now.zh_hant }
+    ensures en { lang ≡ types.En → result ≡ entry.now.en }
+{
+    match lang {
+        Lang::ZhHans => entry.zh_hans,
+        Lang::ZhHant => entry.zh_hant,
+        Lang::En => entry.en,
+    }
+}
+
+/// 语言在设置里显示的名字。
+#[total]
+pub fn lang_name(lang: Lang) -> &'static str {
+    match lang {
+        Lang::ZhHans => "简体中文",
+        Lang::ZhHant => "繁體中文",
+        Lang::En => "English",
+    }
+}
+
+/// 语言存进存档时的编号。
+#[total]
+pub fn lang_code(lang: Lang) -> u8
+    ensures { result ≡ specs.lang-code lang }
+    ensures { result < 3 }
+{
+    match lang {
+        Lang::ZhHans => 0,
+        Lang::ZhHant => 1,
+        Lang::En => 2,
+    }
+}
+
+/// 把存档里的编号还原成语言，越界的编号落到简体中文。
+#[total]
+pub fn lang_from_code(code: u8) -> Lang
+    ensures { result ≡ specs.lang-from-code code }
+    ensures { specs.lang-code result ≡ code % 3 }
+{
+    let c = code % 3;
+    if c == 0 {
+        Lang::ZhHans
+    } else if c == 1 {
+        Lang::ZhHant
+    } else {
+        Lang::En
+    }
+}

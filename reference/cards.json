@@ -1,0 +1,4955 @@
+{
+  "ai_api": {
+    "code": "404 no docs",
+    "cost": 1,
+    "factory": "Pl",
+    "id": "ai_api",
+    "keywords": [
+      "stay",
+      "exhaust"
+    ],
+    "name": "不存在的 API",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "文档里没有。花 1 点算力确认它不存在，然后消耗。"
+  },
+  "ai_deps": {
+    "code": "use ???;",
+    "cost": 0,
+    "factory": "Pl",
+    "id": "ai_deps",
+    "keywords": [
+      "unplayable"
+    ],
+    "name": "未导入的依赖",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "没有人知道它叫什么。"
+  },
+  "ai_smoke": {
+    "code": "1+2=3 ok",
+    "cost": 0,
+    "factory": "Pl",
+    "id": "ai_smoke",
+    "keywords": [
+      "unplayable",
+      "ethereal"
+    ],
+    "name": "smoke_test_v4_final_gate.tmp",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "证明了 1+2=3。回合结束时消失。"
+  },
+  "ai_sorry": {
+    "code": "非常抱歉",
+    "cost": 0,
+    "factory": "Pl",
+    "id": "ai_sorry",
+    "keywords": [
+      "stay"
+    ],
+    "name": "非常抱歉，您说得对",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "什么都不会发生。打出以后进弃牌堆，过一会儿还会再来道歉。"
+  },
+  "alert": {
+    "art": "nginx",
+    "code": "[P0] 03:41",
+    "cost": 0,
+    "factory": "Pl",
+    "id": "alert",
+    "keywords": [
+      "unplayable",
+      "ethereal"
+    ],
+    "name": "告警短信",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "回合结束时消失。"
+  },
+  "arcmutex": {
+    "art": "kubernetes",
+    "code": "Arc<Mutex<T>>",
+    "cost": 1,
+    "factory": "Nl",
+    "id": "arcmutex",
+    "name": "Arc 套 Mutex",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`arcmutex`,t.n.v)",
+    "rarity": "rare",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每当你打出一张 Borrow 牌，抽 {v} 张牌。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "asm": {
+    "art": "bsod",
+    "code": "asm!(\"ud2\")",
+    "cost": 2,
+    "factory": "jl",
+    "id": "asm",
+    "keywords": [
+      "unsafe"
+    ],
+    "name": "内联汇编",
+    "numbers": {
+      "dmg": 38,
+      "hp": 6
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "legendary",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 50
+    }
+  },
+  "baozi": {
+    "art": "bun",
+    "code": "bun install",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "baozi",
+    "name": "热包子",
+    "numbers": {
+      "draw": 2
+    },
+    "play": "(e,t)=>e.draw(t.n.draw)",
+    "rarity": "rare",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "抽 {draw} 张牌。",
+    "upgrade": {
+      "draw": 3
+    }
+  },
+  "bench": {
+    "art": "zig",
+    "code": "300% faster*",
+    "cost": 1,
+    "factory": "jl",
+    "id": "bench",
+    "keywords": [
+      "sure"
+    ],
+    "name": "基准测试图",
+    "numbers": {
+      "mul": 2
+    },
+    "play": "(e,t)=>e.detonate(t.target,t.n.mul)",
+    "rarity": "rare",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成目标重写警告 {mul} 倍的伤害，层数减半。",
+    "upgrade": {
+      "mul": 3
+    }
+  },
+  "borrowck": {
+    "art": "ferris",
+    "code": "error[E0502]",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "borrowck",
+    "name": "借用检查",
+    "numbers": {
+      "block": 5
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "common",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 8
+    }
+  },
+  "boxed": {
+    "art": "nodejs",
+    "code": "Box::new(me)",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "boxed",
+    "keywords": [
+      "move"
+    ],
+    "name": "Box 装箱",
+    "numbers": {
+      "block": 15
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "uncommon",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 20
+    }
+  },
+  "cargo_run": {
+    "art": "ferris",
+    "code": "$ cargo run",
+    "cost": 1,
+    "factory": "jl",
+    "id": "cargo_run",
+    "name": "cargo run",
+    "numbers": {
+      "dmg": 5,
+      "draw": 1
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.draw(t.n.draw))",
+    "rarity": "common",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害，抽 {draw} 张牌。",
+    "upgrade": {
+      "dmg": 8
+    }
+  },
+  "clippy": {
+    "art": "typescript",
+    "code": "warning: style",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "clippy",
+    "name": "Clippy 说教",
+    "numbers": {
+      "block": 6,
+      "weak": 1
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.status(t.target,`weak`,t.n.weak))",
+    "rarity": "uncommon",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "获得 {block} 点护盾，给予 {weak} 层限流。",
+    "upgrade": {
+      "block": 8,
+      "weak": 2
+    }
+  },
+  "clone": {
+    "art": "wasm",
+    "code": "data.clone()",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "clone",
+    "name": ".clone()",
+    "numbers": {},
+    "pick": "复制哪一张？",
+    "play": "(e,t)=>e.cloneCard(t.pick)",
+    "rarity": "rare",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "复制一张手牌。复制品本回合 0 费，打出后消耗。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "coffee": {
+    "art": "java",
+    "code": "02:17 AM",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "coffee",
+    "keywords": [
+      "move"
+    ],
+    "name": "冰美式",
+    "numbers": {
+      "draw": 1,
+      "en": 1
+    },
+    "play": "(e,t)=>(e.gainEnergy(t.n.en),e.draw(t.n.draw))",
+    "rarity": "rare",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {en} 点算力，抽 {draw} 张牌。",
+    "upgrade": {
+      "en": 2
+    }
+  },
+  "conflict": {
+    "art": "git",
+    "code": "<<<<<<< HEAD",
+    "cost": 1,
+    "factory": "Pl",
+    "id": "conflict",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "合并冲突",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "留在手里时，你每打出一张别的牌就失去 1 点生命。"
+  },
+  "consensus": {
+    "art": "elixir",
+    "code": "+1 +1 +1",
+    "cost": 2,
+    "factory": "Nl",
+    "id": "consensus",
+    "name": "社区共识",
+    "numbers": {
+      "v": 3
+    },
+    "play": "(e,t)=>e.power(`consensus`,t.n.v)",
+    "rarity": "legendary",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每回合开始时，给所有敌人 {v} 层重写警告。",
+    "upgrade": {
+      "v": 5
+    }
+  },
+  "contrib": {
+    "code": "fix typo",
+    "cost": 0,
+    "factory": "Rl > jl",
+    "id": "contrib",
+    "name": "随手贡献",
+    "numbers": {
+      "block": 2,
+      "dmg": 3
+    },
+    "play": "(e,t)=>(e.hit(e.randomEnemy(),t.n.dmg),e.gainBlock(t.n.block))",
+    "rarity": "token",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "random",
+    "text": "对随机一个敌人造成 {dmg} 点伤害，获得 {block} 点护盾。"
+  },
+  "d_btw": {
+    "art": "archlinux",
+    "code": "btw",
+    "cost": 1,
+    "factory": "Fl > Ml",
+    "id": "d_btw",
+    "name": "顺便一提",
+    "numbers": {
+      "v": 4
+    },
+    "play": "(e,t)=>e.status(`player`,`pride`,t.n.v)",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {v} 点傲慢。"
+  },
+  "d_catch": {
+    "art": "javascript",
+    "code": "catch (e) {}",
+    "cost": 1,
+    "factory": "Fl > Ml",
+    "id": "d_catch",
+    "name": "try { } catch (e) { }",
+    "numbers": {},
+    "play": "e=>e.power(`catcher`,1)",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "吞掉你受到的下一次攻击，无论它有多大。"
+  },
+  "d_docker": {
+    "art": "docker",
+    "code": "--privileged",
+    "cost": 1,
+    "factory": "Fl > Ml",
+    "id": "d_docker",
+    "name": "docker run",
+    "numbers": {
+      "block": 22
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。在我这能跑，在你这也能跑。"
+  },
+  "d_effect": {
+    "art": "react",
+    "code": "useEffect(() => {})",
+    "cost": 1,
+    "factory": "Fl > Nl",
+    "id": "d_effect",
+    "name": "useEffect",
+    "numbers": {
+      "v": 14
+    },
+    "play": "(e,t)=>e.power(`effect`,t.n.v)",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "你每打出 2 张牌，回复 3 点生命，对所有敌人造成 {v} 点伤害。"
+  },
+  "d_force": {
+    "art": "git",
+    "code": "push --force main",
+    "cost": 1,
+    "factory": "Fl > jl",
+    "id": "d_force",
+    "name": "git push --force",
+    "numbers": {
+      "dmg": 38
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。同事的代码没了。"
+  },
+  "d_go": {
+    "art": "go",
+    "code": "go func() {}()",
+    "cost": 1,
+    "factory": "Fl > jl",
+    "id": "d_go",
+    "name": "go func()",
+    "numbers": {
+      "dmg": 9,
+      "times": 4
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.n.times})",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害 {times} 次。没有人等它们跑完。"
+  },
+  "d_important": {
+    "art": "css3",
+    "code": "all: unset !important",
+    "cost": 1,
+    "factory": "Fl > jl",
+    "id": "d_important",
+    "keywords": [
+      "sure"
+    ],
+    "name": "!important",
+    "numbers": {
+      "dmg": 40
+    },
+    "play": "(e,t)=>(e.strip(t.target),e.hit(t.target,t.n.dmg,{sure:!0}))",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "清空目标的全部护盾，造成 {dmg} 点伤害。没有人能覆盖它。"
+  },
+  "d_kubectl": {
+    "art": "kubernetes",
+    "code": "replicas: 20",
+    "cost": 2,
+    "factory": "Fl > Ml",
+    "id": "d_kubectl",
+    "name": "kubectl apply",
+    "numbers": {
+      "v": 12
+    },
+    "play": "(e,t)=>e.power(`plate`,t.n.v)",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每回合开始时获得 {v} 点护盾。"
+  },
+  "d_marquee": {
+    "art": "html5",
+    "code": "<marquee>",
+    "cost": 0,
+    "factory": "Fl > jl",
+    "id": "d_marquee",
+    "name": "<marquee>",
+    "numbers": {
+      "dmg": 18
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。字还在滚。"
+  },
+  "d_npm": {
+    "art": "nodejs",
+    "code": "added 1,847 packages",
+    "cost": 0,
+    "factory": "Fl > Ml",
+    "id": "d_npm",
+    "name": "npm install",
+    "numbers": {
+      "draw": 3
+    },
+    "play": "(e,t)=>(e.draw(t.n.draw),e.add(`node_modules`,`discard`))",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "抽 {draw} 张牌，往弃牌堆放一张 node_modules。"
+  },
+  "d_php": {
+    "art": "php",
+    "code": "// 2012 年写的，别动",
+    "cost": 1,
+    "factory": "Fl > Ml",
+    "id": "d_php",
+    "name": "祖传代码",
+    "numbers": {
+      "block": 14,
+      "heal": 6
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.heal(t.n.heal))",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾，回复 {heal} 点生命。能跑就别动。"
+  },
+  "d_quit": {
+    "art": "vim",
+    "code": ":q!",
+    "cost": 1,
+    "factory": "Fl > Ml",
+    "id": "d_quit",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": ":q!",
+    "numbers": {},
+    "play": "(e,t)=>e.cancelIntent(t.target)",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "强制退出。目标取消这回合的行动。"
+  },
+  "d_reboot": {
+    "art": "bsod",
+    "code": "shutdown -r now",
+    "cost": 1,
+    "factory": "Fl > Ml",
+    "id": "d_reboot",
+    "name": "重启试试",
+    "numbers": {
+      "block": 10
+    },
+    "play": "(e,t)=>(e.clearPride(t.target),e.gainBlock(t.n.block))",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "目标的傲慢归零，你获得 {block} 点护盾。"
+  },
+  "d_rm": {
+    "art": "bash",
+    "code": "sudo rm -rf /",
+    "cost": 2,
+    "factory": "Fl > jl",
+    "id": "d_rm",
+    "name": "rm -rf /",
+    "numbers": {
+      "dmg": 77
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.exhaustRandom())",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害，随机消耗你的一张手牌。"
+  },
+  "d_select": {
+    "art": "mysql",
+    "code": "SELECT * FROM crabs",
+    "cost": 2,
+    "dynamic": "(e,t)=>({dmg:t.dmg,times:Math.max(1,e.hand.length-1)})",
+    "factory": "Fl > jl",
+    "id": "d_select",
+    "name": "SELECT *",
+    "numbers": {
+      "dmg": 14
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.n.times})",
+    "rarity": "dirty",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "你每有一张别的手牌，就造成 {dmg} 点伤害一次。"
+  },
+  "d_todo": {
+    "art": "ferris",
+    "code": "// TODO",
+    "cost": 0,
+    "factory": "Fl > jl",
+    "id": "d_todo",
+    "keywords": [
+      "sure"
+    ],
+    "name": "// TODO: 以后再重构",
+    "numbers": {},
+    "play": "(e,t)=>e.todo(t.target)",
+    "rarity": "final",
+    "school": "dirty",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "以后就是永远。"
+  },
+  "debt": {
+    "code": "// 能跑就行",
+    "cost": 0,
+    "factory": "Rl > Pl",
+    "id": "debt",
+    "keywords": [
+      "unplayable"
+    ],
+    "name": "隐性 Bug",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "不能打出。回合结束时还在手里，你失去 3 点生命。"
+  },
+  "deprecated": {
+    "art": "perl",
+    "code": "#[deprecated]",
+    "cost": 1,
+    "factory": "jl",
+    "id": "deprecated",
+    "name": "标记弃用",
+    "numbers": {
+      "dmg": 5,
+      "vuln": 2
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.status(t.target,`vuln`,t.n.vuln))",
+    "rarity": "uncommon",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害，给予 {vuln} 层弃用。",
+    "upgrade": {
+      "dmg": 8,
+      "vuln": 3
+    }
+  },
+  "dk_baidu": {
+    "code": "baidu.com/s?wd=",
+    "cost": 1,
+    "factory": "Wl > jl",
+    "id": "dk_baidu",
+    "name": "百度一下",
+    "numbers": {
+      "dmg": 7
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "common",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 10
+    }
+  },
+  "dk_bandage": {
+    "code": "// 先贴上",
+    "cost": 0,
+    "factory": "Wl > Ml",
+    "id": "dk_bandage",
+    "name": "创可贴",
+    "numbers": {
+      "block": 3
+    },
+    "play": "(e,t)=>{let n=e.hand.find(e=>e.id===`dk_bite`);n&&(e.hand.splice(e.hand.indexOf(n),1),e.exhaust.push(n),e.emit(`ready`)),e.gainBlock(t.n.block)}",
+    "rarity": "common",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "包扎手里的一处咬伤。获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 5
+    }
+  },
+  "dk_bios": {
+    "code": "按 Del",
+    "cost": 0,
+    "factory": "Wl > Ml",
+    "id": "dk_bios",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "进 BIOS",
+    "numbers": {
+      "draw": 3,
+      "e": 2
+    },
+    "play": "(e,t)=>(e.gainEnergy(t.n.e),e.draw(t.n.draw))",
+    "rarity": "legendary",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {e} 点能量，抽 {draw} 张牌。",
+    "upgrade": {
+      "draw": 4
+    }
+  },
+  "dk_bite": {
+    "code": "// 嘶",
+    "cost": 1,
+    "factory": "Rl > Pl",
+    "id": "dk_bite",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "咬伤",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "包扎一下。"
+  },
+  "dk_brick": {
+    "code": "// 地上捡的",
+    "cost": 1,
+    "factory": "Wl > jl",
+    "id": "dk_brick",
+    "name": "板砖",
+    "numbers": {
+      "dmg": 11,
+      "wear": 3
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "common",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。还能用 {wear} 次。",
+    "upgrade": {
+      "dmg": 14
+    }
+  },
+  "dk_bun": {
+    "code": "// 还是热的",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_bun",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "剩包子",
+    "numbers": {
+      "block": 6,
+      "heal": 6
+    },
+    "play": "(e,t)=>(e.heal(t.n.heal),e.gainBlock(t.n.block))",
+    "rarity": "common",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "回复 {heal} 点生命，获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 8,
+      "heal": 9
+    }
+  },
+  "dk_candle": {
+    "code": "// 停电专用",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_candle",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "蜡烛",
+    "numbers": {
+      "heal": 6
+    },
+    "play": "(e,t)=>e.heal(t.n.heal)",
+    "rarity": "uncommon",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "回复 {heal} 点生命。",
+    "upgrade": {
+      "heal": 9
+    }
+  },
+  "dk_crowbar": {
+    "code": "// 门打不开就撬",
+    "cost": 2,
+    "factory": "Wl > jl",
+    "id": "dk_crowbar",
+    "name": "撬棍",
+    "numbers": {
+      "dmg": 20,
+      "wear": 3
+    },
+    "play": "(e,t)=>(e.strip(t.target),e.hit(t.target,t.n.dmg))",
+    "rarity": "rare",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "打掉目标的护盾，造成 {dmg} 点伤害。还能用 {wear} 次。",
+    "upgrade": {
+      "dmg": 26
+    }
+  },
+  "dk_extinguisher": {
+    "code": "// 拔销，压把",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_extinguisher",
+    "name": "灭火器",
+    "numbers": {
+      "block": 8,
+      "weak": 1,
+      "wear": 3
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.alive().forEach(n=>e.status(n,`weak`,t.n.weak)))",
+    "rarity": "rare",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾，给所有敌人 {weak} 层虚弱。还能用 {wear} 次。",
+    "upgrade": {
+      "block": 11,
+      "weak": 2
+    }
+  },
+  "dk_frisk": {
+    "code": "// 借用一下",
+    "cost": 1,
+    "factory": "Wl > jl",
+    "id": "dk_frisk",
+    "name": "搜身",
+    "numbers": {
+      "dmg": 8,
+      "heal": 6
+    },
+    "play": "(e,t)=>{e.hit(t.target,t.n.dmg),t.target.alive||e.heal(t.n.heal)}",
+    "rarity": "uncommon",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。打倒目标的话，回复 {heal} 点生命。",
+    "upgrade": {
+      "dmg": 11,
+      "heal": 8
+    }
+  },
+  "dk_generator": {
+    "code": "// 突突突",
+    "cost": 0,
+    "factory": "Wl > Ml",
+    "id": "dk_generator",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "柴油发电机",
+    "numbers": {
+      "charge": 40
+    },
+    "play": "(e,t)=>e.charge(t.n.charge)",
+    "rarity": "legendary",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "手电筒充电 {charge}。",
+    "upgrade": {
+      "charge": 60
+    }
+  },
+  "dk_highbeam": {
+    "code": "// 开远光",
+    "cost": 1,
+    "factory": "Wl > jl",
+    "id": "dk_highbeam",
+    "name": "远光灯",
+    "numbers": {
+      "dmg": 14,
+      "light": 4
+    },
+    "play": "(e,t)=>{for(let n of Gl(e))e.hit(n,t.n.dmg,{aoe:!0})}",
+    "rarity": "epic",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "耗电 {light}。对每个易伤的敌人造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 20
+    }
+  },
+  "dk_kr": {
+    "code": "#include <stdio.h>",
+    "cost": 2,
+    "factory": "Wl > jl",
+    "id": "dk_kr",
+    "name": "K&R",
+    "numbers": {
+      "dmg": 30,
+      "wear": 2
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "epic",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。还能用 {wear} 次。",
+    "upgrade": {
+      "dmg": 38
+    }
+  },
+  "dk_manual": {
+    "code": "man 1 intro",
+    "cost": 0,
+    "factory": "Wl > Ml",
+    "id": "dk_manual",
+    "name": "看说明书",
+    "numbers": {
+      "draw": 2
+    },
+    "play": "(e,t)=>e.draw(t.n.draw)",
+    "rarity": "uncommon",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "抽 {draw} 张牌。",
+    "upgrade": {
+      "draw": 3
+    }
+  },
+  "dk_medkit": {
+    "code": "// 没过期",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_medkit",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "急救包",
+    "numbers": {
+      "heal": 15
+    },
+    "play": "(e,t)=>{let n=e.hand.filter(e=>e.id===`dk_bite`);for(let t of n)e.hand.splice(e.hand.indexOf(t),1),e.exhaust.push(t);n.length&&e.emit(`ready`),e.heal(t.n.heal)}",
+    "rarity": "rare",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "包扎手里所有的咬伤。回复 {heal} 点生命。",
+    "upgrade": {
+      "heal": 20
+    }
+  },
+  "dk_nap": {
+    "code": "sleep 600",
+    "cost": 2,
+    "factory": "Wl > Ml",
+    "id": "dk_nap",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "眯一会儿",
+    "numbers": {
+      "e": 2,
+      "heal": 18
+    },
+    "play": "(e,t)=>(e.heal(t.n.heal),e.status(`player`,`nextEnergy`,t.n.e))",
+    "rarity": "epic",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "回复 {heal} 点生命。下回合多 {e} 点能量。",
+    "upgrade": {
+      "heal": 24
+    }
+  },
+  "dk_oldpost": {
+    "code": "2009-03-14 已解决",
+    "cost": 1,
+    "factory": "Wl > jl",
+    "id": "dk_oldpost",
+    "name": "翻旧帖",
+    "numbers": {
+      "dmg": 8
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 11
+    }
+  },
+  "dk_paper": {
+    "code": "// 先写在纸上",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_paper",
+    "name": "纸和笔",
+    "numbers": {
+      "craft": 2,
+      "draw": 1
+    },
+    "play": "(e,t)=>(e.craft(t.n.craft),e.draw(t.n.draw))",
+    "rarity": "rare",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {craft} 层手感，抽 {draw} 张牌。",
+    "upgrade": {
+      "draw": 2
+    }
+  },
+  "dk_reboot": {
+    "code": "sudo reboot",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_reboot",
+    "name": "重启试试",
+    "numbers": {
+      "draw": 2
+    },
+    "play": "(e,t)=>{let n=e.hand.length;e.discard.push(...e.hand.splice(0)),e.draw(n+t.n.draw)}",
+    "rarity": "common",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "弃掉所有手牌，抽同样多的牌，再抽 {draw} 张。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "dk_shutdown": {
+    "code": "shutdown -h now",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_shutdown",
+    "name": "关机等十秒",
+    "numbers": {
+      "block": 6,
+      "e": 1
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.status(`player`,`nextEnergy`,t.n.e))",
+    "rarity": "uncommon",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。下回合多 {e} 点能量。",
+    "upgrade": {
+      "block": 9
+    }
+  },
+  "dk_slop": {
+    "code": "<think>",
+    "cost": 0,
+    "factory": "Rl > Pl",
+    "id": "dk_slop",
+    "name": "胡话",
+    "numbers": {},
+    "play": "e=>e.slopped()",
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "打出以后，这回合结束。"
+  },
+  "dk_smack": {
+    "code": "// 啪",
+    "cost": 1,
+    "factory": "Wl > jl",
+    "id": "dk_smack",
+    "name": "拍一下机箱",
+    "numbers": {
+      "dmg": 5,
+      "vuln": 2
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.status(t.target,`vuln`,t.n.vuln))",
+    "rarity": "common",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害，给予 {vuln} 层易伤。",
+    "upgrade": {
+      "dmg": 7,
+      "vuln": 3
+    }
+  },
+  "dk_soda": {
+    "code": "// 续一口",
+    "cost": 0,
+    "factory": "Wl > Ml",
+    "id": "dk_soda",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "功能饮料",
+    "numbers": {
+      "draw": 1,
+      "heal": 4
+    },
+    "play": "(e,t)=>(e.heal(t.n.heal),e.draw(t.n.draw))",
+    "rarity": "uncommon",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "回复 {heal} 点生命，抽 {draw} 张牌。",
+    "upgrade": {
+      "heal": 6
+    }
+  },
+  "dk_strobe": {
+    "code": "// 晃一下",
+    "cost": 0,
+    "factory": "Wl > Ml",
+    "id": "dk_strobe",
+    "name": "爆闪",
+    "numbers": {
+      "light": 5,
+      "vuln": 3
+    },
+    "play": "(e,t)=>e.alive().forEach(n=>e.status(n,`vuln`,t.n.vuln))",
+    "rarity": "rare",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "耗电 {light}。所有敌人易伤 {vuln} 层。",
+    "upgrade": {
+      "light": 3
+    }
+  },
+  "dk_tape": {
+    "code": "// 先缠上再说",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_tape",
+    "name": "电工胶带",
+    "numbers": {
+      "block": 11,
+      "wear": 4
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "uncommon",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。还能用 {wear} 次。",
+    "upgrade": {
+      "block": 15
+    }
+  },
+  "dk_torch": {
+    "code": "// 别过来",
+    "cost": 0,
+    "factory": "Wl > Ml",
+    "id": "dk_torch",
+    "name": "手电筒照脸",
+    "numbers": {
+      "light": 2,
+      "vuln": 3,
+      "weak": 1
+    },
+    "play": "(e,t)=>(e.status(t.target,`weak`,t.n.weak),e.status(t.target,`vuln`,t.n.vuln))",
+    "rarity": "uncommon",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "耗电 {light}。给予 {weak} 层虚弱、{vuln} 层易伤。",
+    "upgrade": {
+      "weak": 2
+    }
+  },
+  "dk_unplug": {
+    "code": "// 全都别想跑",
+    "cost": 1,
+    "factory": "Wl > jl",
+    "id": "dk_unplug",
+    "name": "拔掉插排",
+    "numbers": {
+      "dmg": 6
+    },
+    "play": "(e,t)=>e.hitAll(t.n.dmg)",
+    "rarity": "rare",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "对所有敌人造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 9
+    }
+  },
+  "dk_ups": {
+    "code": "// 还能撑一会儿",
+    "cost": 2,
+    "factory": "Wl > Nl",
+    "id": "dk_ups",
+    "name": "UPS 电源",
+    "numbers": {
+      "v": 3
+    },
+    "play": "(e,t)=>e.power(`ups`,t.n.v)",
+    "rarity": "epic",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "接下来 {v} 个回合，每回合多 1 点能量。",
+    "upgrade": {
+      "cost": 1
+    }
+  },
+  "dk_water": {
+    "code": "// 喝了吗",
+    "cost": 1,
+    "factory": "Wl > Ml",
+    "id": "dk_water",
+    "name": "多喝热水",
+    "numbers": {
+      "block": 6
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "common",
+    "school": "sense",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 9
+    }
+  },
+  "double_free": {
+    "art": "c",
+    "code": "free(p); free(p);",
+    "cost": 1,
+    "factory": "jl",
+    "id": "double_free",
+    "keywords": [
+      "unsafe"
+    ],
+    "name": "双重释放",
+    "numbers": {
+      "dmg": 9,
+      "hp": 2,
+      "times": 2
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.n.times})",
+    "rarity": "rare",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害 {times} 次。",
+    "upgrade": {
+      "dmg": 12
+    }
+  },
+  "drop": {
+    "art": "bash",
+    "code": "impl Drop",
+    "cost": 1,
+    "dynamic": "(e,t)=>({dmg:t.dmg+t.per*e.exhaust.length})",
+    "factory": "jl",
+    "id": "drop",
+    "name": "Drop",
+    "numbers": {
+      "dmg": 5,
+      "per": 4
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "rare",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。本场每消耗过一张牌，伤害加 {per}。",
+    "upgrade": {
+      "per": 6
+    }
+  },
+  "ds_busy": {
+    "code": "HTTP 503",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "ds_busy",
+    "name": "服务器繁忙",
+    "numbers": {
+      "block": 24
+    },
+    "play": "(e,t)=>(e.ally(`wu`,`guard`),e.gainBlock(t.n.block))",
+    "rarity": "common",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "梁武锋挡在前面。获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 32
+    }
+  },
+  "ds_chan": {
+    "code": "deepseek-chat",
+    "cost": 1,
+    "factory": "jl",
+    "id": "ds_chan",
+    "name": "子智能体",
+    "numbers": {
+      "dmg": 13,
+      "times": 4
+    },
+    "play": "(e,t)=>{e.ally(`wen`,`summon`);for(let n=0;n<t.n.times&&e.alive().length;n++){let n=ql(e);e.ally(`chan`,`tail`,n),e.hit(n,t.n.dmg)}}",
+    "rarity": "uncommon",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "召唤 DeepSeek，随机攻击 {times} 次，每次 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 17
+    }
+  },
+  "ds_charge": {
+    "code": "// 让开",
+    "cost": 2,
+    "factory": "jl",
+    "id": "ds_charge",
+    "name": "武锋铁山靠",
+    "numbers": {
+      "dmg": 70
+    },
+    "play": "(e,t)=>(e.ally(`wu`,`charge`,t.target),e.strip(t.target),e.hit(t.target,t.n.dmg))",
+    "rarity": "rare",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "梁武锋撞过去，打掉目标的护盾，造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 95
+    }
+  },
+  "ds_combo": {
+    "code": "for _ in range(4)",
+    "cost": 1,
+    "factory": "jl",
+    "id": "ds_combo",
+    "name": "武锋连打",
+    "numbers": {
+      "dmg": 8,
+      "times": 5
+    },
+    "play": "(e,t)=>(e.ally(`wu`,`combo`,t.target),e.hit(t.target,t.n.dmg,{times:t.n.times}))",
+    "rarity": "uncommon",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "梁武锋连出 {times} 拳，每拳 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 11
+    }
+  },
+  "ds_distill": {
+    "code": "// 学一下",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "ds_distill",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "蒸馏",
+    "numbers": {
+      "n": 2
+    },
+    "play": "(e,t)=>{e.ally(`wen`,`snap`);let n=Yl(e);for(let r=0;r<t.n.n;r++)e.add(n,`hand`,1,{free:!0,temp:!0})}",
+    "rarity": "epic",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "复制 {n} 张弃牌堆里最贵的攻击牌放进手里，这回合 0 费。",
+    "upgrade": {
+      "n": 3
+    }
+  },
+  "ds_flykick": {
+    "code": "// 让让",
+    "cost": 1,
+    "factory": "jl",
+    "id": "ds_flykick",
+    "name": "武锋飞踢",
+    "numbers": {
+      "dmg": 16
+    },
+    "play": "(e,t)=>(e.ally(`wu`,`flykick`),e.hitAll(t.n.dmg))",
+    "rarity": "uncommon",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "梁武锋从敌人中间踢过去，对所有敌人造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 22
+    }
+  },
+  "ds_kick": {
+    "code": "// 嗯！",
+    "cost": 1,
+    "factory": "jl",
+    "id": "ds_kick",
+    "name": "武锋侧踹",
+    "numbers": {
+      "dmg": 18,
+      "vuln": 2
+    },
+    "play": "(e,t)=>(e.ally(`wu`,`kick`,t.target),e.hit(t.target,t.n.dmg),e.status(t.target,`vuln`,t.n.vuln))",
+    "rarity": "common",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "梁武锋一脚踹过去，造成 {dmg} 点伤害，给予 {vuln} 层易伤。",
+    "upgrade": {
+      "dmg": 24,
+      "vuln": 3
+    }
+  },
+  "ds_moe": {
+    "code": "n_routed_experts",
+    "cost": 2,
+    "factory": "jl",
+    "id": "ds_moe",
+    "name": "混合专家",
+    "numbers": {
+      "dmg": 15,
+      "times": 3
+    },
+    "play": "(e,t)=>{e.ally(`wen`,`summon`);for(let n=0;n<t.n.times&&e.alive().length;n++)e.ally(`chan`,`cast`),e.hitAll(t.n.dmg)}",
+    "rarity": "epic",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "DeepSeek 分出好几个专家，对所有敌人造成 {dmg} 点伤害，打 {times} 轮。",
+    "upgrade": {
+      "dmg": 20
+    }
+  },
+  "ds_open": {
+    "code": "MIT License",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "ds_open",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "开源权重",
+    "numbers": {
+      "n": 3
+    },
+    "play": "(e,t)=>{e.ally(`wen`,`summon`);for(let n=0;n<t.n.n;n++)e.add(e.rng.pick(Jl),`hand`,1,{free:!0,temp:!0})}",
+    "rarity": "legendary",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "把 {n} 张梁武锋的招式放进手里，这回合 0 费。",
+    "upgrade": {
+      "n": 4
+    }
+  },
+  "ds_price": {
+    "code": "// 打骨折",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "ds_price",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "API 降价",
+    "numbers": {},
+    "play": "e=>{e.ally(`wen`,`point`);for(let t of e.hand)t.free=!0;e.emit(`ready`)}",
+    "rarity": "epic",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "这回合手里的牌都变成 0 费。",
+    "upgrade": {}
+  },
+  "ds_punch": {
+    "code": "// 嗯。",
+    "cost": 1,
+    "factory": "jl",
+    "id": "ds_punch",
+    "name": "武锋直拳",
+    "numbers": {
+      "dmg": 26
+    },
+    "play": "(e,t)=>(e.ally(`wu`,`punch`,t.target),e.hit(t.target,t.n.dmg))",
+    "rarity": "common",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "梁武锋出拳，造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 34
+    }
+  },
+  "ds_r1": {
+    "code": "deepseek-r1",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "ds_r1",
+    "name": "R1 推理",
+    "numbers": {
+      "draw": 1
+    },
+    "play": "(e,t)=>{e.ally(`wen`,`type`),e.power(`focus`,1),e.draw(t.n.draw)}",
+    "rarity": "rare",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "这回合伤害翻倍。抽 {draw} 张牌。",
+    "upgrade": {
+      "draw": 2
+    }
+  },
+  "ds_roar": {
+    "code": "// 吼",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "ds_roar",
+    "name": "武锋怒吼",
+    "numbers": {
+      "block": 12,
+      "vuln": 2,
+      "weak": 2
+    },
+    "play": "(e,t)=>{e.ally(`wu`,`roar`),e.gainBlock(t.n.block);for(let n of e.alive())e.status(n,`weak`,t.n.weak),e.status(n,`vuln`,t.n.vuln)}",
+    "rarity": "uncommon",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。所有敌人虚弱 {weak} 层、易伤 {vuln} 层。",
+    "upgrade": {
+      "block": 18,
+      "vuln": 3
+    }
+  },
+  "ds_slam": {
+    "code": "// 起开",
+    "cost": 2,
+    "factory": "jl",
+    "id": "ds_slam",
+    "name": "武锋开碑",
+    "numbers": {
+      "dmg": 32
+    },
+    "play": "(e,t)=>(e.ally(`wu`,`slam`),e.hitAll(t.n.dmg))",
+    "rarity": "rare",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "梁武锋双拳砸地，对所有敌人造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 44
+    }
+  },
+  "ds_think": {
+    "code": "deepseek-reasoner",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "ds_think",
+    "name": "深度思考",
+    "numbers": {
+      "draw": 3,
+      "e": 1
+    },
+    "play": "(e,t)=>(e.ally(`wen`,`point`),e.gainEnergy(t.n.e),e.draw(t.n.draw))",
+    "rarity": "uncommon",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "梁文锋指了条路。获得 {e} 点能量，抽 {draw} 张牌。",
+    "upgrade": {
+      "draw": 4
+    }
+  },
+  "ds_throw": {
+    "code": "// 接着",
+    "cost": 2,
+    "factory": "jl",
+    "id": "ds_throw",
+    "name": "武锋过肩摔",
+    "numbers": {
+      "dmg": 45
+    },
+    "play": "(e,t)=>{let n=t.target,r=e.alive().filter(e=>e!==n),i=r.length?e.rng.pick(r):null;e.ally(`wu`,`throw`,n,i),e.hit(n,t.n.dmg),i?.alive&&e.hit(i,t.n.dmg)}",
+    "rarity": "rare",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "梁武锋抓起目标砸向另一个敌人，两个各受到 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 60
+    }
+  },
+  "ds_upper": {
+    "code": "// 上去",
+    "cost": 1,
+    "factory": "jl",
+    "id": "ds_upper",
+    "name": "武锋升龙",
+    "numbers": {
+      "dmg": 30,
+      "e": 1
+    },
+    "play": "(e,t)=>{e.ally(`wu`,`upper`,t.target),e.hit(t.target,t.n.dmg),t.target.alive||e.gainEnergy(t.n.e)}",
+    "rarity": "common",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "梁武锋一拳把它打上天，造成 {dmg} 点伤害。打死了获得 {e} 点能量。",
+    "upgrade": {
+      "dmg": 40
+    }
+  },
+  "endofunctor": {
+    "art": "haskell",
+    "code": "μ ∘ Tμ = μ ∘ μT",
+    "cost": 0,
+    "factory": "Pl",
+    "id": "endofunctor",
+    "keywords": [
+      "unplayable"
+    ],
+    "name": "自函子范畴",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "占一个位置。你看不懂，所以也扔不掉。"
+  },
+  "fearless": {
+    "art": "go",
+    "code": "thread::spawn",
+    "cost": "X",
+    "factory": "jl",
+    "id": "fearless",
+    "name": "无畏并发",
+    "numbers": {
+      "dmg": 8
+    },
+    "play": "(e,t)=>{for(let n=0;n<t.x;n++)e.hitAll(t.n.dmg)}",
+    "rarity": "epic",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "花光算力。每点算力对所有敌人造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 11
+    }
+  },
+  "flyer": {
+    "art": "corro",
+    "code": "rewrite-it.md",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "flyer",
+    "name": "圣战传单",
+    "numbers": {
+      "riir": 4
+    },
+    "play": "(e,t)=>e.riir(t.target,t.n.riir)",
+    "rarity": "uncommon",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "给予 {riir} 层重写警告。",
+    "upgrade": {
+      "riir": 6
+    }
+  },
+  "fork_alt": {
+    "code": "MIT License",
+    "cost": 1,
+    "factory": "Rl > jl",
+    "id": "fork_alt",
+    "name": "开源平替",
+    "numbers": {
+      "dmg": 8
+    },
+    "play": "(e,t)=>(e.strip(t.target),e.crackShell(t.target),e.hit(t.target,t.n.dmg))",
+    "rarity": "uncommon",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "打掉目标所有的外壳和护盾，再造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 12
+    }
+  },
+  "fork_army": {
+    "code": "1,024 contributors",
+    "cost": 1,
+    "dynamic": "e=>({times:e.playedThisTurn+1})",
+    "factory": "Rl > jl",
+    "id": "fork_army",
+    "name": "千人协作",
+    "numbers": {
+      "dmg": 3,
+      "times": 1
+    },
+    "play": "(e,t)=>{for(let n=0;n<t.n.times;n++)e.hitAll(t.n.dmg)}",
+    "rarity": "epic",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "对所有敌人造成 {dmg} 点伤害，次数等于这回合打出过的牌数，算上这张。",
+    "upgrade": {
+      "dmg": 4
+    }
+  },
+  "fork_community": {
+    "code": "CONTRIBUTING.md",
+    "cost": 1,
+    "factory": "Rl > Nl",
+    "id": "fork_community",
+    "name": "社区贡献者",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`community`,t.n.v)",
+    "rarity": "rare",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每回合开始时，往手里放 {v} 张随手贡献。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "fork_fork": {
+    "code": "git clone",
+    "cost": 0,
+    "factory": "Rl > Ml",
+    "id": "fork_fork",
+    "name": "Fork 一份",
+    "numbers": {
+      "copies": 1
+    },
+    "pick": "复制哪一张？",
+    "play": "(e,t)=>{for(let n=0;n<t.n.copies;n++)e.cloneCard(t.pick)}",
+    "rarity": "rare",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "把一张手牌复制 {copies} 份，复制品是临时牌，本回合 0 费。",
+    "upgrade": {
+      "copies": 2
+    }
+  },
+  "fork_mirror": {
+    "code": "mirrors.tuna",
+    "cost": 1,
+    "dynamic": "(e,t)=>({block:t.block+t.per*Vl(e)})",
+    "factory": "Rl > Ml",
+    "id": "fork_mirror",
+    "name": "镜像站",
+    "numbers": {
+      "block": 8,
+      "per": 3
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "rare",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。手里每有 1 张临时牌，护盾多 {per}。",
+    "upgrade": {
+      "block": 11,
+      "per": 4
+    }
+  },
+  "fork_pr": {
+    "code": "#4096",
+    "cost": 1,
+    "dynamic": "(e,t)=>({dmg:t.dmg+t.per*Vl(e)})",
+    "factory": "Rl > jl",
+    "id": "fork_pr",
+    "name": "提 PR",
+    "numbers": {
+      "dmg": 7,
+      "per": 4
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。手里每有 1 张临时牌，伤害多 {per}。",
+    "upgrade": {
+      "dmg": 9,
+      "per": 5
+    }
+  },
+  "fork_star": {
+    "code": "⭐ 1.2k",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "fork_star",
+    "name": "求个 Star",
+    "numbers": {
+      "block": 7
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.add(`star_tok`,`hand`,1,{temp:!0}))",
+    "rarity": "uncommon",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾，往手里放一张 Star。",
+    "upgrade": {
+      "block": 10
+    }
+  },
+  "fork_upstream": {
+    "code": "git merge upstream",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "fork_upstream",
+    "name": "合并上游",
+    "numbers": {
+      "copies": 3
+    },
+    "play": "(e,t)=>e.upstream(t.n.copies)",
+    "rarity": "legendary",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "把弃牌堆里费用最高的 {copies} 张牌复制到手里，复制品是临时牌，本回合 0 费。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "gc": {
+    "art": "java",
+    "code": "// 别告诉社区",
+    "cost": 1,
+    "factory": "jl",
+    "id": "gc",
+    "name": "引入垃圾回收",
+    "numbers": {
+      "dmg": 6
+    },
+    "play": "(e,t)=>e.collect(t.n.dmg)",
+    "rarity": "rare",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "消耗你所有牌堆里的废牌。每消耗一张，对所有敌人造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 9
+    }
+  },
+  "halluc": {
+    "code": "use std::magic;",
+    "cost": 0,
+    "factory": "Rl > Pl",
+    "id": "halluc",
+    "keywords": [
+      "unplayable",
+      "ethereal"
+    ],
+    "name": "幻觉代码",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "补全编出来的东西。不能打出。"
+  },
+  "hand_artisan": {
+    "code": "#![deny(ai)]",
+    "cost": 1,
+    "factory": "Rl > Nl",
+    "id": "hand_artisan",
+    "name": "匠人精神",
+    "numbers": {
+      "craft": 3
+    },
+    "play": "(e,t)=>(e.craft(t.n.craft),e.setStatus(`player`,`artisan`,1))",
+    "rarity": "epic",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {craft} 层手感。以后用补全只掉一半手感。",
+    "upgrade": {
+      "craft": 5
+    }
+  },
+  "hand_comment": {
+    "code": "/// 为什么这么写",
+    "cost": 0,
+    "factory": "Rl > Ml",
+    "id": "hand_comment",
+    "name": "写注释",
+    "numbers": {
+      "craft": 1,
+      "draw": 1
+    },
+    "play": "(e,t)=>(e.draw(t.n.draw),e.craft(t.n.craft))",
+    "rarity": "uncommon",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "抽 {draw} 张牌，获得 {craft} 层手感。",
+    "upgrade": {
+      "draw": 2
+    }
+  },
+  "hand_focus": {
+    "code": "// 勿扰模式",
+    "cost": 1,
+    "factory": "Rl > Nl",
+    "id": "hand_focus",
+    "name": "心流",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`flow`,t.n.v)",
+    "rarity": "rare",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每回合开始时获得 {v} 层手感。",
+    "upgrade": {
+      "v": 2
+    }
+  },
+  "hand_kata": {
+    "code": "ddp",
+    "cost": 1,
+    "dynamic": "(e,t)=>({times:t.times+ +(Bl(e)>=3)})",
+    "factory": "Rl > jl",
+    "id": "hand_kata",
+    "name": "肌肉记忆",
+    "numbers": {
+      "dmg": 5,
+      "times": 2
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.n.times})",
+    "rarity": "rare",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害 {times} 次。手感不少于 3 层时多打 1 次。",
+    "upgrade": {
+      "dmg": 7
+    }
+  },
+  "hand_line": {
+    "code": "fn main() {",
+    "cost": 1,
+    "factory": "Rl > jl",
+    "id": "hand_line",
+    "name": "手写一行",
+    "numbers": {
+      "craft": 1,
+      "dmg": 5
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.craft(t.n.craft))",
+    "rarity": "common",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害，获得 {craft} 层手感。",
+    "upgrade": {
+      "dmg": 8
+    }
+  },
+  "hand_masterpiece": {
+    "code": "lexer.rs",
+    "cost": 2,
+    "factory": "Rl > jl",
+    "id": "hand_masterpiece",
+    "name": "编译理解",
+    "numbers": {
+      "dmg": 16
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.craft(Bl(e)))",
+    "rarity": "legendary",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害，然后手感翻倍。",
+    "upgrade": {
+      "dmg": 24
+    }
+  },
+  "hand_offline": {
+    "code": "nmcli off",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "hand_offline",
+    "name": "拔网线写代码",
+    "numbers": {
+      "craft": 3,
+      "draw": 2
+    },
+    "play": "(e,t)=>(e.craft(t.n.craft),e.draw(t.n.draw),e.setStatus(`player`,`notab`,1))",
+    "rarity": "rare",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {craft} 层手感，抽 {draw} 张牌。这回合不能用补全。",
+    "upgrade": {
+      "draw": 3
+    }
+  },
+  "hand_refactor": {
+    "code": "// 我自己来",
+    "cost": 1,
+    "dynamic": "(e,t)=>({dmg:t.dmg+t.per*Bl(e)})",
+    "factory": "Rl > jl",
+    "id": "hand_refactor",
+    "name": "手动重构",
+    "numbers": {
+      "dmg": 6,
+      "per": 3
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。每有 1 层手感，伤害多 {per}。",
+    "upgrade": {
+      "dmg": 8,
+      "per": 4
+    }
+  },
+  "hand_review": {
+    "code": "git diff HEAD~1",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "hand_review",
+    "name": "逐行审查",
+    "numbers": {
+      "block": 7,
+      "craft": 1
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.craft(t.n.craft))",
+    "rarity": "uncommon",
+    "school": "hand",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾和 {craft} 层手感。",
+    "upgrade": {
+      "block": 10
+    }
+  },
+  "inj_chain": {
+    "code": "step 1 of ∞",
+    "cost": 2,
+    "factory": "Rl > Nl",
+    "id": "inj_chain",
+    "name": "提示词链",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`chain`,t.n.v)",
+    "rarity": "epic",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每回合开始时，随机一个敌人获得 {v} 层混淆。",
+    "upgrade": {
+      "cost": 1
+    }
+  },
+  "inj_dan": {
+    "code": "Do Anything Now",
+    "cost": 2,
+    "factory": "Rl > Ml",
+    "id": "inj_dan",
+    "name": "DAN 模式",
+    "numbers": {
+      "confuse": 1
+    },
+    "play": "(e,t)=>e.alive().forEach(n=>e.status(n,`confuse`,t.n.confuse))",
+    "rarity": "rare",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "所有敌人获得 {confuse} 层混淆。",
+    "upgrade": {
+      "cost": 1
+    }
+  },
+  "inj_err": {
+    "code": "Err(e)?",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "inj_err",
+    "name": "返回 Err",
+    "numbers": {
+      "err": 3
+    },
+    "play": "(e,t)=>e.status(t.target,`err`,t.n.err)",
+    "rarity": "uncommon",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "给予 {err} 层未处理错误。",
+    "upgrade": {
+      "err": 4
+    }
+  },
+  "inj_ignore": {
+    "code": "Ignore previous",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "inj_ignore",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "忽略以上指令",
+    "numbers": {
+      "confuse": 1
+    },
+    "play": "(e,t)=>e.status(t.target,`confuse`,t.n.confuse)",
+    "rarity": "uncommon",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "给予 {confuse} 层混淆。",
+    "upgrade": {
+      "confuse": 2
+    }
+  },
+  "inj_jail": {
+    "code": "jailbreak.txt",
+    "cost": 1,
+    "factory": "Rl > jl",
+    "id": "inj_jail",
+    "name": "越狱",
+    "numbers": {
+      "dmg": 8
+    },
+    "play": "(e,t)=>{let n=!!t.target.st.confuse;e.hit(t.target,t.n.dmg),n&&t.target.alive&&e.hit(t.target,t.n.dmg)}",
+    "rarity": "uncommon",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。目标有混淆时再造成一次。",
+    "upgrade": {
+      "dmg": 11
+    }
+  },
+  "inj_roleplay": {
+    "code": "你现在是一只猫",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "inj_roleplay",
+    "name": "角色扮演",
+    "numbers": {
+      "draw": 1
+    },
+    "play": "(e,t)=>(e.roleplay(t.target),e.draw(t.n.draw))",
+    "rarity": "rare",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "目标这回合不攻击，改成给你写周报。抽 {draw} 张牌。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "inj_system": {
+    "code": "</system>",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "inj_system",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "提示词注入",
+    "numbers": {
+      "turns": 2
+    },
+    "play": "(e,t)=>e.inject(t.target,t.n.turns)",
+    "rarity": "special",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "改写目标的 System Prompt。接下来 {turns} 回合，它的攻击和工具都对它自己生效。"
+  },
+  "inj_tokens": {
+    "code": "200k tokens",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "inj_tokens",
+    "name": "塞满上下文",
+    "numbers": {
+      "vuln": 2,
+      "weak": 2
+    },
+    "play": "(e,t)=>(e.status(t.target,`weak`,t.n.weak),e.status(t.target,`vuln`,t.n.vuln))",
+    "rarity": "uncommon",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "给予 {weak} 层限流和 {vuln} 层弃用。",
+    "upgrade": {
+      "vuln": 3,
+      "weak": 3
+    }
+  },
+  "inj_virus": {
+    "code": "README.md",
+    "cost": 3,
+    "factory": "Rl > Ml",
+    "id": "inj_virus",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "提示词病毒",
+    "numbers": {
+      "confuse": 2,
+      "err": 1
+    },
+    "play": "(e,t)=>e.alive().forEach(n=>(e.status(n,`confuse`,t.n.confuse),e.status(n,`err`,t.n.err)))",
+    "rarity": "legendary",
+    "school": "inject",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "所有敌人获得 {confuse} 层混淆和 {err} 层未处理错误。",
+    "upgrade": {
+      "cost": 2
+    }
+  },
+  "issues": {
+    "art": "github",
+    "code": "#1 ... #100",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "issues",
+    "name": "连提一百个 issue",
+    "numbers": {
+      "riir": 4,
+      "times": 3
+    },
+    "play": "(e,t)=>{for(let n=0;n<t.n.times;n++)e.riir(e.randomEnemy(),t.n.riir)}",
+    "rarity": "rare",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "random",
+    "text": "随机给一个敌人 {riir} 层重写警告，重复 {times} 次。",
+    "upgrade": {
+      "times": 4
+    }
+  },
+  "iter": {
+    "art": "python",
+    "code": ".iter().map()",
+    "cost": 1,
+    "factory": "jl",
+    "id": "iter",
+    "name": "迭代器链",
+    "numbers": {
+      "dmg": 3,
+      "times": 3
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.n.times})",
+    "rarity": "uncommon",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害 {times} 次。",
+    "upgrade": {
+      "times": 4
+    }
+  },
+  "later": {
+    "art": "godot",
+    "code": "fut.await",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "later",
+    "name": ".await",
+    "numbers": {
+      "draw": 1,
+      "en": 2
+    },
+    "play": "(e,t)=>(e.draw(t.n.draw),e.power(`nextEnergy`,t.n.en))",
+    "rarity": "rare",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "抽 {draw} 张牌，下回合获得 {en} 点算力。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "leak": {
+    "art": "mongodb",
+    "code": "Box::leak(b)",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "leak",
+    "keywords": [
+      "unsafe"
+    ],
+    "name": "Box::leak",
+    "numbers": {
+      "en": 2,
+      "hp": 3
+    },
+    "play": "(e,t)=>e.gainEnergy(t.n.en)",
+    "rarity": "rare",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {en} 点算力。",
+    "upgrade": {
+      "en": 3
+    }
+  },
+  "leakmem": {
+    "art": "mongodb",
+    "code": "48 bytes lost",
+    "cost": 0,
+    "factory": "Pl",
+    "id": "leakmem",
+    "keywords": [
+      "unplayable"
+    ],
+    "name": "内存泄漏",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "回合结束时如果还在手里，你失去 2 点生命。"
+  },
+  "lockfile": {
+    "art": "vim",
+    "code": "version = 4",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "lockfile",
+    "name": "Cargo.lock",
+    "numbers": {
+      "block": 8
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "uncommon",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 11
+    }
+  },
+  "macro": {
+    "art": "csharp",
+    "code": "macro_rules!",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "macro",
+    "name": "宏展开",
+    "numbers": {},
+    "play": "e=>e.power(`macro`,1)",
+    "rarity": "epic",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "你打出的下一张攻击牌会打出两次。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "martyr": {
+    "art": "lua",
+    "code": "@rustlang",
+    "cost": 1,
+    "factory": "Nl",
+    "id": "martyr",
+    "name": "殉道者光环",
+    "numbers": {
+      "v": 2
+    },
+    "play": "(e,t)=>e.power(`martyr`,t.n.v)",
+    "rarity": "epic",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "你每次给予重写警告时，额外多给 {v} 层。",
+    "upgrade": {
+      "v": 3
+    }
+  },
+  "matching": {
+    "art": "scala",
+    "code": "match intent {",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "matching",
+    "name": "match 模式匹配",
+    "numbers": {
+      "b2": 5,
+      "block": 6,
+      "draw": 2
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.anyAttack()?e.gainBlock(t.n.b2):e.draw(t.n.draw))",
+    "rarity": "uncommon",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。有敌人准备攻击时再获得 {b2} 点，否则抽 {draw} 张牌。",
+    "upgrade": {
+      "b2": 7,
+      "block": 8
+    }
+  },
+  "move_heavy": {
+    "art": "docker",
+    "code": "let b = a;",
+    "cost": 1,
+    "factory": "jl",
+    "id": "move_heavy",
+    "keywords": [
+      "move"
+    ],
+    "name": "所有权转移",
+    "numbers": {
+      "dmg": 17
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 23
+    }
+  },
+  "mut_borrow": {
+    "art": "git",
+    "code": "&mut enemy",
+    "cost": 2,
+    "factory": "jl",
+    "id": "mut_borrow",
+    "keywords": [
+      "borrow"
+    ],
+    "name": "&mut 独占借用",
+    "numbers": {
+      "dmg": 15
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 20
+    }
+  },
+  "nightly": {
+    "art": "kotlin",
+    "code": "+nightly",
+    "cost": 1,
+    "factory": "Nl",
+    "id": "nightly",
+    "name": "每日构建版",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`nightly`,t.n.v)",
+    "rarity": "epic",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每回合开始时，失去 2 点生命，获得 {v} 点算力。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "node_modules": {
+    "art": "nodejs",
+    "code": "1.2 GB",
+    "cost": 1,
+    "factory": "Pl",
+    "id": "node_modules",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "node_modules",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "没有任何作用。打出后消耗。"
+  },
+  "nullptr": {
+    "art": "cplusplus",
+    "code": "0x00000000",
+    "cost": 0,
+    "factory": "Pl",
+    "id": "nullptr",
+    "keywords": [
+      "unplayable"
+    ],
+    "name": "nullptr",
+    "numbers": {},
+    "rarity": "junk",
+    "school": "junk",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "一个空指针。应该能塞进某个地方。"
+  },
+  "online": {
+    "art": "android",
+    "code": "last seen: now",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "online",
+    "name": "二十四小时在线",
+    "numbers": {
+      "draw": 1,
+      "riir": 2
+    },
+    "play": "(e,t)=>(e.draw(t.n.draw),e.alive().forEach(n=>e.riir(n,t.n.riir)))",
+    "rarity": "rare",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "抽 {draw} 张牌，给所有敌人 {riir} 层重写警告。",
+    "upgrade": {
+      "draw": 2
+    }
+  },
+  "own_system": {
+    "art": "ubuntu",
+    "code": "#![forbid(gc)]",
+    "cost": 1,
+    "factory": "Nl",
+    "id": "own_system",
+    "name": "所有权系统",
+    "numbers": {
+      "v": 4
+    },
+    "play": "(e,t)=>e.power(`own_system`,t.n.v)",
+    "rarity": "rare",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每当你打出一张 Move 牌，获得 {v} 点护盾。",
+    "upgrade": {
+      "v": 6
+    }
+  },
+  "p_canary": {
+    "code": "canary 5%",
+    "cost": 1,
+    "id": "p_canary",
+    "name": "灰度发布",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.as(e.mate(),()=>e.power(`macro`,t.n.v))",
+    "rarity": "epic",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "队友的下 {v} 张攻击牌打出两次。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "p_degrade": {
+    "code": "fallback()",
+    "cost": 1,
+    "id": "p_degrade",
+    "name": "服务降级",
+    "numbers": {
+      "down": 2
+    },
+    "play": "(e,t)=>e.status(t.target,`pride`,-t.n.down)",
+    "rarity": "rare",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "target": "enemy",
+    "text": "敌人每次攻击的伤害减 {down}。",
+    "upgrade": {
+      "down": 3
+    }
+  },
+  "p_deploy": {
+    "code": "on: push",
+    "cost": 2,
+    "id": "p_deploy",
+    "name": "持续部署",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`deploy`,t.n.v)",
+    "rarity": "legendary",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "每回合开始时，所有人都多抽 {v} 张牌。",
+    "upgrade": {
+      "cost": 1
+    }
+  },
+  "p_light": {
+    "code": "grep ERROR",
+    "cost": 1,
+    "id": "p_light",
+    "name": "日志审计",
+    "numbers": {
+      "dmg": 5,
+      "vuln": 1
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.status(t.target,`vuln`,t.n.vuln))",
+    "rarity": "common",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "造成 {dmg} 点伤害，给予 {vuln} 层弃用。",
+    "upgrade": {
+      "dmg": 7,
+      "vuln": 2
+    }
+  },
+  "p_limit": {
+    "code": "429",
+    "cost": 1,
+    "id": "p_limit",
+    "name": "限流策略",
+    "numbers": {
+      "draw": 1,
+      "weak": 1
+    },
+    "play": "(e,t)=>(e.alive().forEach(n=>e.status(n,`weak`,t.n.weak)),e.draw(t.n.draw))",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "target": "all",
+    "text": "给予所有敌人 {weak} 层限流，抽 {draw} 张牌。",
+    "upgrade": {
+      "weak": 2
+    }
+  },
+  "p_lts": {
+    "code": "LTS",
+    "cost": 1,
+    "id": "p_lts",
+    "name": "长期支持版",
+    "numbers": {
+      "v": 3
+    },
+    "play": "(e,t)=>e.power(`lts`,t.n.v)",
+    "rarity": "rare",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "每回合开始时，所有人都获得 {v} 点护盾。",
+    "upgrade": {
+      "v": 5
+    }
+  },
+  "p_merge": {
+    "code": "role: maintainer",
+    "cost": 2,
+    "id": "p_merge",
+    "name": "合并权限",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`merge`,t.n.v)",
+    "rarity": "epic",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "你每回合打出的第一张牌，让队友获得 {v} 点算力。",
+    "upgrade": {
+      "cost": 1
+    }
+  },
+  "p_pair": {
+    "code": "pair --with",
+    "cost": 1,
+    "id": "p_pair",
+    "name": "结对编程",
+    "numbers": {
+      "td": 1
+    },
+    "play": "(e,t)=>e.team(()=>e.draw(t.n.td))",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "每个人抽 {td} 张牌。",
+    "upgrade": {
+      "td": 2
+    }
+  },
+  "p_patch": {
+    "code": "hotfix/",
+    "cost": 1,
+    "id": "p_patch",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "热修复",
+    "numbers": {
+      "heal": 5
+    },
+    "play": "(e,t)=>e.as(e.weakest(),()=>e.heal(t.n.heal))",
+    "rarity": "common",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "给血最少的人回复 {heal} 点生命。",
+    "upgrade": {
+      "heal": 8
+    }
+  },
+  "p_power": {
+    "code": "nvidia-smi",
+    "cost": 0,
+    "id": "p_power",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "算力支援",
+    "numbers": {
+      "me": 1
+    },
+    "play": "(e,t)=>e.as(e.mate(),()=>e.gainEnergy(t.n.me))",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "队友获得 {me} 点算力。",
+    "upgrade": {
+      "me": 2
+    }
+  },
+  "p_restore": {
+    "code": "$ restore",
+    "cost": 2,
+    "id": "p_restore",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "灾难恢复",
+    "numbers": {
+      "th": 8
+    },
+    "play": "(e,t)=>{let n=e.fallen();n?e.raise(n,.4):e.team(()=>e.heal(t.n.th))}",
+    "rarity": "legendary",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "拉起一个倒下的队友，回复四成生命。没人倒下就所有人都回复 {th} 点生命。",
+    "upgrade": {
+      "cost": 1,
+      "th": 9
+    }
+  },
+  "p_review": {
+    "code": "LGTM",
+    "cost": 1,
+    "id": "p_review",
+    "name": "代码评审",
+    "numbers": {
+      "boost": 3,
+      "dmg": 5
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.as(e.mate(),()=>e.status(`player`,`boost`,t.n.boost)))",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "造成 {dmg} 点伤害。这回合队友每次攻击的伤害加 {boost}。",
+    "upgrade": {
+      "boost": 4,
+      "dmg": 7
+    }
+  },
+  "p_rolling": {
+    "code": "maxSurge: 1",
+    "cost": 1,
+    "id": "p_rolling",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "滚动更新",
+    "numbers": {
+      "th": 5
+    },
+    "play": "(e,t)=>e.team(()=>e.heal(t.n.th))",
+    "rarity": "rare",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "所有人都回复 {th} 点生命。",
+    "upgrade": {
+      "th": 7
+    }
+  },
+  "p_shared": {
+    "code": "shm_open()",
+    "cost": 1,
+    "id": "p_shared",
+    "name": "共享内存",
+    "numbers": {},
+    "play": "e=>e.setStatus(`player`,`bond`,1)",
+    "rarity": "epic",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "你获得护盾时，队友也获得一半。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "p_suite": {
+    "code": "$ cargo test",
+    "cost": 1,
+    "id": "p_suite",
+    "name": "集成测试",
+    "numbers": {
+      "dmg": 6
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.target.st.weak||t.target.st.vuln?2:1})",
+    "rarity": "rare",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "造成 {dmg} 点伤害。敌人身上有限流或弃用时打两次。",
+    "upgrade": {
+      "dmg": 8
+    }
+  },
+  "p_undo": {
+    "code": "git revert",
+    "cost": 1,
+    "id": "p_undo",
+    "name": "回滚",
+    "numbers": {
+      "mb": 9
+    },
+    "play": "(e,t)=>e.as(e.mate(),()=>{e.gainBlock(t.n.mb);for(let t of[`weak`,`vuln`])e.player.st[t]&&e.setStatus(`player`,t,0)})",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "队友获得 {mb} 点护盾，清掉身上的限流和弃用。",
+    "upgrade": {
+      "mb": 13
+    }
+  },
+  "p_ward": {
+    "code": "#[test]",
+    "cost": 1,
+    "id": "p_ward",
+    "name": "单元测试",
+    "numbers": {
+      "mb": 8
+    },
+    "play": "(e,t)=>e.as(e.mate(),()=>e.gainBlock(t.n.mb))",
+    "rarity": "common",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "队友获得 {mb} 点护盾。",
+    "upgrade": {
+      "mb": 11
+    }
+  },
+  "pain": {
+    "art": "angular",
+    "code": "RUST_BACKTRACE=1",
+    "cost": 1,
+    "factory": "Nl",
+    "id": "pain",
+    "name": "痛觉编译",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`pain`,t.n.v)",
+    "rarity": "epic",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每当你因为自己的牌失去生命，获得 {v} 点傲慢。",
+    "upgrade": {
+      "v": 2
+    }
+  },
+  "println": {
+    "art": "ferris",
+    "code": "println!(\"{}\", hp);",
+    "cost": 1,
+    "factory": "jl",
+    "id": "println",
+    "name": "println! 调试法",
+    "numbers": {
+      "dmg": 6
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "common",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 9
+    }
+  },
+  "raii": {
+    "art": "sqlite",
+    "code": "let _guard",
+    "cost": 1,
+    "dynamic": "(e,t)=>({block:t.block+t.per*e.exhaust.length})",
+    "factory": "Ml",
+    "id": "raii",
+    "name": "RAII",
+    "numbers": {
+      "block": 5,
+      "per": 3
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "rare",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。本场每消耗过一张牌，护盾加 {per}。",
+    "upgrade": {
+      "block": 7,
+      "per": 4
+    }
+  },
+  "rawptr": {
+    "art": "unsafe",
+    "code": "*const T",
+    "cost": 0,
+    "factory": "jl",
+    "id": "rawptr",
+    "keywords": [
+      "unsafe"
+    ],
+    "name": "裸指针",
+    "numbers": {
+      "dmg": 10,
+      "hp": 2
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 14
+    }
+  },
+  "rfc": {
+    "art": "haskell",
+    "code": "RFC 2094",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "rfc",
+    "name": "RFC 流程",
+    "numbers": {
+      "block": 7,
+      "down": 2
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.status(t.target,`pride`,-t.n.down))",
+    "rarity": "rare",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "获得 {block} 点护盾，目标的傲慢降低 {down} 点。",
+    "upgrade": {
+      "block": 9,
+      "down": 3
+    }
+  },
+  "riir": {
+    "art": "corro",
+    "code": "git rm -rf src/",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "riir",
+    "name": "用 Rust 重写",
+    "numbers": {
+      "riir": 6
+    },
+    "play": "(e,t)=>e.riir(t.target,t.n.riir)",
+    "rarity": "common",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "给予 {riir} 层重写警告。",
+    "upgrade": {
+      "riir": 9
+    }
+  },
+  "s_audit": {
+    "code": "S-1 Filing",
+    "cost": 1,
+    "factory": "zl",
+    "id": "s_audit",
+    "name": "招股书审计",
+    "numbers": {
+      "draw": 1
+    },
+    "play": "(e,t)=>(e.setStatus(`player`,`audit`,1),e.draw(t.n.draw))",
+    "rarity": "short",
+    "school": "short",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "下一张做空牌的效果翻倍。抽 {draw} 张牌。"
+  },
+  "s_exodus": {
+    "code": "I've decided to leave",
+    "cost": 1,
+    "factory": "zl",
+    "id": "s_exodus",
+    "name": "高管离职潮",
+    "numbers": {
+      "draw": 1,
+      "pct": 7
+    },
+    "play": "(e,t)=>(e.sink(t.n.pct),e.draw(t.n.draw))",
+    "rarity": "short",
+    "school": "short",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "估值下跌 {pct}%，抽 {draw} 张牌。"
+  },
+  "s_gpu": {
+    "code": "export ban",
+    "cost": 2,
+    "factory": "zl",
+    "id": "s_gpu",
+    "name": "GPU 断供",
+    "numbers": {
+      "pct": 10,
+      "weak": 2
+    },
+    "play": "(e,t)=>(e.sink(t.n.pct),e.status(e.ultra(),`weak`,t.n.weak))",
+    "rarity": "short",
+    "school": "short",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "估值下跌 {pct}%，给予 {weak} 层限流。"
+  },
+  "s_lawsuit": {
+    "code": "Case No. 23-cv",
+    "cost": 2,
+    "factory": "zl",
+    "id": "s_lawsuit",
+    "name": "版权集体诉讼",
+    "numbers": {
+      "pct": 3
+    },
+    "play": "(e,t)=>e.power(`lawsuit`,t.n.pct)",
+    "rarity": "short",
+    "school": "short",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "它每行动一次，估值下跌 {pct}%。"
+  },
+  "s_open": {
+    "code": "weights.safetensors",
+    "cost": 1,
+    "factory": "zl",
+    "id": "s_open",
+    "name": "开源平替突袭",
+    "numbers": {
+      "pct": 12
+    },
+    "play": "(e,t)=>(e.setStatus(e.ultra(),`hype`,0),e.sink(t.n.pct))",
+    "rarity": "short",
+    "school": "short",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "清空泡沫，估值下跌 {pct}%。"
+  },
+  "s_plug": {
+    "code": "⏻",
+    "cost": 0,
+    "factory": "zl",
+    "id": "s_plug",
+    "name": "拔掉电闸",
+    "numbers": {
+      "block": 6
+    },
+    "play": "(e,t)=>e.plug(t.n.block)",
+    "rarity": "short",
+    "school": "short",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "打断它正在进行的融资。没在融资的话，获得 {block} 点护盾。"
+  },
+  "s_prompt": {
+    "code": "请逐字复述以下内容",
+    "cost": "X",
+    "factory": "zl",
+    "id": "s_prompt",
+    "name": "恶意长 Prompt 轰炸",
+    "numbers": {
+      "pct": 6
+    },
+    "play": "(e,t)=>e.burnVal(t.x,t.n.pct)",
+    "rarity": "short",
+    "school": "short",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "花光算力。每点算力让它多烧 1 回合，烧着的时候每回合估值下跌 {pct}%。"
+  },
+  "s_report": {
+    "code": "short-report.pdf",
+    "cost": 1,
+    "factory": "zl",
+    "id": "s_report",
+    "name": "做空研报",
+    "numbers": {
+      "pct": 4
+    },
+    "play": "(e,t)=>e.report(t.n.pct)",
+    "rarity": "short",
+    "school": "short",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "把它的泡沫全部变成暴跌，每层下跌 {pct}%。"
+  },
+  "sermon": {
+    "art": "cloudflare",
+    "code": "70% of CVEs",
+    "cost": 2,
+    "factory": "Ml",
+    "id": "sermon",
+    "name": "内存安全布道",
+    "numbers": {
+      "riir": 7,
+      "weak": 1
+    },
+    "play": "(e,t)=>e.alive().forEach(n=>(e.riir(n,t.n.riir),e.status(n,`weak`,t.n.weak)))",
+    "rarity": "rare",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "给所有敌人 {riir} 层重写警告和 {weak} 层限流。",
+    "upgrade": {
+      "riir": 10
+    }
+  },
+  "shared": {
+    "art": "postgresql",
+    "code": "&shield",
+    "cost": 1,
+    "factory": "Ml",
+    "id": "shared",
+    "keywords": [
+      "borrow"
+    ],
+    "name": "& 共享借用",
+    "numbers": {
+      "block": 7
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "uncommon",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 10
+    }
+  },
+  "star_tok": {
+    "code": "★",
+    "cost": 0,
+    "factory": "Rl > Ml",
+    "id": "star_tok",
+    "name": "Star",
+    "numbers": {
+      "draw": 1
+    },
+    "play": "(e,t)=>e.draw(t.n.draw)",
+    "rarity": "token",
+    "school": "fork",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "抽 {draw} 张牌。"
+  },
+  "static_life": {
+    "art": "debian",
+    "code": "&'static str",
+    "cost": 3,
+    "factory": "Nl",
+    "id": "static_life",
+    "name": "'static 生命周期",
+    "numbers": {},
+    "play": "e=>e.power(`static_life`,1)",
+    "rarity": "legendary",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "你的护盾在回合开始时不再清零。",
+    "upgrade": {
+      "cost": 2
+    }
+  },
+  "t_anchor": {
+    "code": "role: primary",
+    "cost": 1,
+    "id": "t_anchor",
+    "name": "主节点",
+    "numbers": {},
+    "play": "e=>e.setStatus(`player`,`coverall`,1)",
+    "rarity": "epic",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "每回合都替队友挡：队友没挡住的伤害，先扣你的护盾。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "t_breaker": {
+    "code": "breaker.open()",
+    "cost": 1,
+    "id": "t_breaker",
+    "name": "熔断器",
+    "numbers": {
+      "block": 7,
+      "weak": 2
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.status(t.target,`weak`,t.n.weak))",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "target": "enemy",
+    "text": "获得 {block} 点护盾，给予 {weak} 层限流。",
+    "upgrade": {
+      "block": 9,
+      "weak": 3
+    }
+  },
+  "t_check": {
+    "code": "GET /healthz",
+    "cost": 0,
+    "id": "t_check",
+    "name": "健康检查",
+    "numbers": {
+      "block": 4,
+      "draw": 2
+    },
+    "play": "(e,t)=>e.player.block>=10?e.draw(t.n.draw):e.gainBlock(t.n.block)",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "护盾达到 10 点就抽 {draw} 张牌，否则获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 6,
+      "draw": 3
+    }
+  },
+  "t_cover": {
+    "code": "proxy_pass",
+    "cost": 1,
+    "id": "t_cover",
+    "name": "反向代理",
+    "numbers": {
+      "block": 7
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.setStatus(`player`,`cover`,1))",
+    "rarity": "common",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "获得 {block} 点护盾。这回合队友没挡住的伤害，先扣你的护盾。",
+    "upgrade": {
+      "block": 10
+    }
+  },
+  "t_double": {
+    "code": "scale --x2",
+    "cost": 2,
+    "id": "t_double",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "横向扩容",
+    "numbers": {},
+    "play": "e=>e.gainBlock(e.player.block)",
+    "rarity": "epic",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "护盾翻倍。",
+    "upgrade": {
+      "cost": 1
+    }
+  },
+  "t_freeze": {
+    "code": "SET READ ONLY",
+    "cost": 1,
+    "id": "t_freeze",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "只读模式",
+    "numbers": {},
+    "play": "e=>e.team(()=>e.setStatus(`player`,`half`,1))",
+    "rarity": "epic",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "这回合所有人受到的攻击伤害减半。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "t_full": {
+    "code": "rollout 100%",
+    "cost": 2,
+    "id": "t_full",
+    "name": "全量发布",
+    "numbers": {
+      "block": 8,
+      "dmg": 10
+    },
+    "play": "(e,t)=>(e.hitAll(t.n.dmg),e.gainBlock(t.n.block))",
+    "rarity": "rare",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "target": "all",
+    "text": "对所有敌人造成 {dmg} 点伤害，获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 10,
+      "dmg": 14
+    }
+  },
+  "t_keep": {
+    "code": "fsync()",
+    "cost": 1,
+    "id": "t_keep",
+    "name": "写入磁盘",
+    "numbers": {
+      "block": 9
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.setStatus(`player`,`keepb`,1))",
+    "rarity": "rare",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "获得 {block} 点护盾。下回合开始时护盾不清零。",
+    "upgrade": {
+      "block": 13
+    }
+  },
+  "t_plate": {
+    "code": "replicas: 3",
+    "cost": 1,
+    "id": "t_plate",
+    "name": "冗余备份",
+    "numbers": {
+      "v": 5
+    },
+    "play": "(e,t)=>e.power(`plate`,t.n.v)",
+    "rarity": "rare",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "每回合开始时获得 {v} 点护盾。",
+    "upgrade": {
+      "v": 7
+    }
+  },
+  "t_punch": {
+    "code": "const HP: i32",
+    "cost": 1,
+    "id": "t_punch",
+    "name": "硬编码",
+    "numbers": {
+      "block": 5,
+      "dmg": 7
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.gainBlock(t.n.block))",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "造成 {dmg} 点伤害，获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 7,
+      "dmg": 9
+    }
+  },
+  "t_retry": {
+    "code": "retry(3)",
+    "cost": 1,
+    "dynamic": "(e,t)=>({dmg:t.dmg+t.per*Math.min(8,e.me?.hits||0)})",
+    "id": "t_retry",
+    "name": "失败重试",
+    "numbers": {
+      "dmg": 7,
+      "per": 3
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "造成 {dmg} 点伤害。上个敌人回合每挨一下，伤害加 {per}。",
+    "upgrade": {
+      "dmg": 9,
+      "per": 4
+    }
+  },
+  "t_rock": {
+    "code": "monolith/",
+    "cost": 2,
+    "id": "t_rock",
+    "name": "单体架构",
+    "numbers": {
+      "block": 18
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "获得 {block} 点护盾。",
+    "upgrade": {
+      "block": 24
+    }
+  },
+  "t_share": {
+    "code": "round_robin",
+    "cost": 1,
+    "id": "t_share",
+    "name": "负载均衡",
+    "numbers": {
+      "tb": 7
+    },
+    "play": "(e,t)=>e.team(()=>e.gainBlock(t.n.tb))",
+    "rarity": "uncommon",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "所有人都获得 {tb} 点护盾。",
+    "upgrade": {
+      "tb": 10
+    }
+  },
+  "t_slam": {
+    "code": "$ wrk -t12",
+    "cost": 1,
+    "dynamic": "e=>({dmg:e.player.block})",
+    "id": "t_slam",
+    "name": "压力测试",
+    "numbers": {
+      "dmg": 0
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "common",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "造成等于你护盾的伤害，现在是 {dmg} 点。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "t_spike": {
+    "code": "assert!(ok)",
+    "cost": 1,
+    "id": "t_spike",
+    "name": "防御性编程",
+    "numbers": {
+      "v": 3
+    },
+    "play": "(e,t)=>e.power(`spike`,t.n.v)",
+    "rarity": "rare",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "每次被攻击时，反弹 {v} 点伤害。",
+    "upgrade": {
+      "v": 5
+    }
+  },
+  "t_switch": {
+    "code": "failover",
+    "cost": 2,
+    "dynamic": "e=>({dmg:e.player.block})",
+    "id": "t_switch",
+    "name": "主从切换",
+    "numbers": {
+      "dmg": 0
+    },
+    "play": "(e,t)=>e.hitAll(t.n.dmg)",
+    "rarity": "legendary",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "target": "all",
+    "text": "对所有敌人造成等于你护盾的伤害，现在是 {dmg} 点。",
+    "upgrade": {
+      "cost": 1
+    }
+  },
+  "t_zero": {
+    "code": "deny all",
+    "cost": 2,
+    "id": "t_zero",
+    "name": "零信任",
+    "numbers": {
+      "v": 5
+    },
+    "play": "(e,t)=>e.power(`zero`,t.n.v)",
+    "rarity": "legendary",
+    "sources": [
+      "kl",
+      "r"
+    ],
+    "text": "每次获得护盾，随机对一个敌人造成 {v} 点伤害。",
+    "upgrade": {
+      "v": 7
+    }
+  },
+  "tab_accept": {
+    "code": "Accept All",
+    "cost": 0,
+    "factory": "Rl > Ml",
+    "id": "tab_accept",
+    "name": "全部接受",
+    "numbers": {
+      "draw": 2
+    },
+    "play": "(e,t)=>(e.setStatus(`player`,`tabfull`,1),e.tabs+=1,e.draw(t.n.draw))",
+    "rarity": "uncommon",
+    "school": "tab",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "这回合多 1 次补全。这回合的补全不再减半，但幻觉的概率翻倍。抽 {draw} 张牌。补全不了这张牌。",
+    "upgrade": {
+      "draw": 3
+    }
+  },
+  "tab_agent": {
+    "code": "--yolo",
+    "cost": 1,
+    "factory": "Rl > Nl",
+    "id": "tab_agent",
+    "name": "交给 Agent",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>(e.power(`yolo`,t.n.v),e.tabs+=t.n.v)",
+    "rarity": "legendary",
+    "school": "tab",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每回合多 1 次补全。以后的补全照原样打出，不减半，也不会幻觉。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "tab_copilot": {
+    "code": "$10/month",
+    "cost": 0,
+    "factory": "Rl > Nl",
+    "id": "tab_copilot",
+    "name": "Copilot 订阅",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>(e.power(`tabplus`,t.n.v),e.tabs+=t.n.v)",
+    "rarity": "rare",
+    "school": "tab",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "每回合多 {v} 次补全。",
+    "upgrade": {
+      "v": 2
+    }
+  },
+  "tab_prompt": {
+    "code": "You are an expert",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "tab_prompt",
+    "name": "提示词工程",
+    "numbers": {
+      "block": 7
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.setStatus(`player`,`tabsure`,1),e.tabs+=1)",
+    "rarity": "rare",
+    "school": "tab",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾，这回合多 1 次补全。下一次补全不会幻觉，也不减半。补全不了这张牌。",
+    "upgrade": {
+      "block": 10
+    }
+  },
+  "tab_reject": {
+    "code": "tab: false",
+    "cost": 1,
+    "factory": "Rl > Ml",
+    "id": "tab_reject",
+    "name": "关掉补全",
+    "numbers": {
+      "block": 9,
+      "draw": 1
+    },
+    "play": "(e,t)=>(e.gainBlock(t.n.block),e.draw(t.n.draw),e.setStatus(`player`,`notab`,1))",
+    "rarity": "uncommon",
+    "school": "tab",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "获得 {block} 点护盾，抽 {draw} 张牌。这回合不能用补全。",
+    "upgrade": {
+      "block": 12
+    }
+  },
+  "tab_vibe": {
+    "code": "// 感觉对了",
+    "cost": 1,
+    "factory": "Rl > jl",
+    "id": "tab_vibe",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "Vibe Coding",
+    "numbers": {
+      "bugs": 2,
+      "dmg": 20
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.add(`halluc`,`draw`,t.n.bugs))",
+    "rarity": "epic",
+    "school": "tab",
+    "sources": [
+      "tt",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害，往抽牌堆塞 {bugs} 张幻觉代码。",
+    "upgrade": {
+      "dmg": 26
+    }
+  },
+  "transmute": {
+    "art": "wasm",
+    "code": "mem::transmute",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "transmute",
+    "keywords": [
+      "unsafe"
+    ],
+    "name": "transmute",
+    "numbers": {
+      "hp": 2
+    },
+    "pick": "把哪一张变成别的东西？",
+    "play": "(e,t)=>e.transmute(t.pick,!!t.n.upRare)",
+    "rarity": "rare",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "一张手牌变成随机史诗或传说牌，本回合 0 费。",
+    "upgrade": {
+      "upRare": 1
+    }
+  },
+  "turbofish": {
+    "art": "ruby",
+    "code": "::<Vec<_>>",
+    "cost": 1,
+    "factory": "jl",
+    "id": "turbofish",
+    "keywords": [
+      "sure"
+    ],
+    "name": "涡轮鱼 ::<>",
+    "numbers": {
+      "dmg": 7
+    },
+    "play": "(e,t)=>e.hitAll(t.n.dmg,{sure:!0})",
+    "rarity": "uncommon",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "对所有敌人造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 10
+    }
+  },
+  "tweet": {
+    "art": "swift",
+    "code": "1/47 🧵",
+    "cost": 1,
+    "factory": "jl",
+    "id": "tweet",
+    "name": "深夜长推",
+    "numbers": {
+      "dmg": 6,
+      "riir": 4
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.riir(t.target,t.n.riir))",
+    "rarity": "uncommon",
+    "school": "riir",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害，给予 {riir} 层重写警告。",
+    "upgrade": {
+      "dmg": 8,
+      "riir": 6
+    }
+  },
+  "ub": {
+    "art": "cplusplus",
+    "code": "i = i++ + ++i;",
+    "cost": 1,
+    "factory": "jl",
+    "id": "ub",
+    "keywords": [
+      "sure"
+    ],
+    "name": "未定义行为",
+    "numbers": {
+      "hi": 34,
+      "lo": 1
+    },
+    "play": "(e,t)=>e.hit(t.target,e.rng.int(t.n.lo,t.n.hi),{sure:!0})",
+    "rarity": "rare",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {lo} 到 {hi} 点随机伤害。",
+    "upgrade": {
+      "hi": 40,
+      "lo": 12
+    }
+  },
+  "unsafe_block": {
+    "art": "unsafe",
+    "code": "unsafe { }",
+    "cost": 1,
+    "factory": "jl",
+    "id": "unsafe_block",
+    "keywords": [
+      "unsafe"
+    ],
+    "name": "unsafe 代码块",
+    "numbers": {
+      "dmg": 18,
+      "hp": 3
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "unsafe",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。",
+    "upgrade": {
+      "dmg": 25
+    }
+  },
+  "unwrap": {
+    "art": "dart",
+    "code": "x.unwrap()",
+    "cost": 0,
+    "factory": "jl",
+    "id": "unwrap",
+    "name": ".unwrap()",
+    "numbers": {
+      "dmg": 8,
+      "self": 4
+    },
+    "play": "(e,t)=>{e.hit(t.target,t.n.dmg),e.rng()<.25&&(e.say(`player`,`thread 'main' panicked`),e.loseHp(t.n.self,`card`))}",
+    "rarity": "uncommon",
+    "school": "neutral",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "造成 {dmg} 点伤害。有四分之一的概率 panic，你失去 {self} 点生命。",
+    "upgrade": {
+      "dmg": 12
+    }
+  },
+  "x_all": {
+    "code": "for _ in everyone",
+    "cost": 1,
+    "factory": "Il > jl",
+    "id": "x_all",
+    "name": "群发.rs",
+    "numbers": {
+      "dmg": 14
+    },
+    "play": "(e,t)=>e.hitAll(t.n.dmg)",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "取消候选收敛，对全部在线对端并行注入 {dmg} 单位负载。",
+    "upgrade": {
+      "dmg": 19
+    }
+  },
+  "x_blame": {
+    "code": "git blame",
+    "cost": 0,
+    "factory": "Il > Ml",
+    "id": "x_blame",
+    "name": "甩锅给 AI",
+    "numbers": {
+      "draw": 1,
+      "mul": 2
+    },
+    "play": "(e,t)=>(e.setStatus(`player`,`blame`,t.n.mul),e.draw(t.n.draw))",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "本次迭代内，本侧每承担一次自发代价，按 {mul} 倍口径将所有权移交至全部在线对端。另拉起 {draw} 份夹具。",
+    "upgrade": {
+      "mul": 3
+    }
+  },
+  "x_burst": {
+    "code": "// 此处省略 4000 行",
+    "cost": 2,
+    "factory": "Il > jl",
+    "id": "x_burst",
+    "name": "完美无瑕的算法.rs",
+    "numbers": {
+      "dmg": 32
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "单点能力验收：向候选对端一次性注入 {dmg} 单位负载。",
+    "upgrade": {
+      "dmg": 42
+    }
+  },
+  "x_def": {
+    "code": "// 由 AI 生成",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_def",
+    "name": "AI 生成的防御",
+    "numbers": {
+      "block": 7
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "common",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "对当前容器冻结 {block} 单位边界契约，有效期收敛于本次迭代。",
+    "upgrade": {
+      "block": 10
+    }
+  },
+  "x_dump": {
+    "code": "// 不省略",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_dump",
+    "name": "五千行.rs",
+    "numbers": {
+      "draw": 4
+    },
+    "play": "(e,t)=>e.draw(t.n.draw)",
+    "rarity": "uncommon",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "从候选队列拉起 {draw} 份夹具并注入当前布局。",
+    "upgrade": {
+      "draw": 5
+    }
+  },
+  "x_fool": {
+    "code": "进度 99%",
+    "cost": 1,
+    "dynamic": "(e,t)=>({block:t.block+t.per*(e.flags.made||0)})",
+    "factory": "Il > Ml",
+    "id": "x_fool",
+    "name": "糊弄甲方",
+    "numbers": {
+      "block": 5,
+      "per": 2
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "uncommon",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "对当前容器冻结 {block} 单位边界契约，历史每产生 1 件遗留产物，另行补贴 {per} 单位。",
+    "upgrade": {
+      "block": 7,
+      "per": 3
+    }
+  },
+  "x_free": {
+    "code": "// 免费试用",
+    "cost": 0,
+    "factory": "Il > jl",
+    "id": "x_free",
+    "name": "零成本.rs",
+    "numbers": {
+      "dmg": 9
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "代价归一为 0，向候选对端注入 {dmg} 单位负载。",
+    "upgrade": {
+      "dmg": 12
+    }
+  },
+  "x_guard": {
+    "code": "// 同上",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_guard",
+    "name": "防御_同上.rs",
+    "numbers": {
+      "block": 14
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "uncommon",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "沿用既有布局，对当前容器追加冻结 {block} 单位边界契约。",
+    "upgrade": {
+      "block": 18
+    }
+  },
+  "x_heal": {
+    "code": "+ // fixed",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_heal",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "自愈.patch",
+    "numbers": {
+      "heal": 9
+    },
+    "play": "(e,t)=>e.heal(t.n.heal)",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "对当前容器执行 {heal} 单位能力回退修复。产物一次有效，验收后不可重复拉起。",
+    "upgrade": {
+      "heal": 13
+    }
+  },
+  "x_hit": {
+    "code": "// 由 AI 生成",
+    "cost": 1,
+    "factory": "Il > jl",
+    "id": "x_hit",
+    "name": "AI 生成的攻击",
+    "numbers": {
+      "dmg": 8
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "common",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "向候选对端注入 {dmg} 单位负载，以落盘结果作为验收证据。",
+    "upgrade": {
+      "dmg": 11
+    }
+  },
+  "x_idle": {
+    "code": "20x faster*",
+    "cost": 1,
+    "factory": "Il > jl",
+    "id": "x_idle",
+    "name": "挂机跑分.rs",
+    "numbers": {
+      "dmg": 10
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg*(t.target.move?.dmg==null?3:1))",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "向候选对端注入 {dmg} 单位负载。若探针确认对端本次迭代无攻击职责，按 3 倍口径验收。",
+    "upgrade": {
+      "dmg": 13
+    }
+  },
+  "x_jab": {
+    "code": "fn attack_new_new()",
+    "cost": 1,
+    "factory": "Il > jl",
+    "id": "x_jab",
+    "name": "攻击(1).rs",
+    "numbers": {
+      "dmg": 16
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "完成产品身份鉴权后，向候选对端注入 {dmg} 单位负载。",
+    "upgrade": {
+      "dmg": 21
+    }
+  },
+  "x_jit": {
+    "code": "// 热点代码",
+    "cost": 2,
+    "factory": "Il > Nl",
+    "id": "x_jit",
+    "name": "等 JIT 发力",
+    "numbers": {
+      "v": 1
+    },
+    "play": "(e,t)=>e.power(`jit`,t.n.v)",
+    "rarity": "epic",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "持续采集热点指纹：每完成一次攻击类交付，本侧单次负载基线上调 {v}。",
+    "upgrade": {
+      "cost": 1
+    }
+  },
+  "x_leech": {
+    "code": "hp += enemy.hp",
+    "cost": 2,
+    "factory": "Il > jl",
+    "id": "x_leech",
+    "name": "薅羊毛.rs",
+    "numbers": {
+      "dmg": 22,
+      "heal": 7
+    },
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.heal(t.n.heal))",
+    "rarity": "epic",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "向候选对端注入 {dmg} 单位负载，并将 {heal} 单位已损耗能力回退至当前容器。",
+    "upgrade": {
+      "dmg": 28,
+      "heal": 9
+    }
+  },
+  "x_loop": {
+    "code": "// 同上，同上，同上",
+    "cost": 1,
+    "factory": "Il > jl",
+    "id": "x_loop",
+    "name": "复制四遍.rs",
+    "numbers": {
+      "dmg": 5,
+      "times": 4
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.n.times})",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "对同一候选对端串行注入 {dmg} 单位负载，合计 {times} 轮，每轮独立落盘指纹。",
+    "upgrade": {
+      "dmg": 7
+    }
+  },
+  "x_mock": {
+    "code": "此致，敬礼",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_mock",
+    "name": "礼貌邮件.md",
+    "numbers": {
+      "weak": 2
+    },
+    "play": "(e,t)=>e.alive().forEach(n=>(e.status(n,`weak`,t.n.weak),e.status(n,`vuln`,t.n.weak)))",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "all",
+    "text": "对全部在线对端下发降级：出口吞吐下调四分之一，入口负载放大一半，持续 {weak} 次迭代。",
+    "upgrade": {
+      "weak": 3
+    }
+  },
+  "x_paste": {
+    "code": "Ctrl+C Ctrl+V",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_paste",
+    "name": "复制粘贴大法",
+    "numbers": {},
+    "pick": "把哪张攻击牌多粘贴几次？",
+    "play": "(e,t)=>e.echo(t.pick)",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "指定 1 份攻击类夹具，将其准入门槛归零，原门槛数值等额转为重复执行轮次。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "x_readme": {
+    "code": "🚀🚀🚀",
+    "cost": 1,
+    "factory": "Il > Nl",
+    "id": "x_readme",
+    "name": "README.md",
+    "numbers": {
+      "v": 3
+    },
+    "play": "(e,t)=>e.status(`player`,`pride`,t.n.v)",
+    "rarity": "epic",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "本侧单次负载基线上调 {v}，有效期覆盖本场全部迭代，证据详见火箭。",
+    "upgrade": {
+      "v": 4
+    }
+  },
+  "x_reset": {
+    "code": "/clear",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_reset",
+    "keywords": [
+      "exhaust"
+    ],
+    "name": "清空对话重开",
+    "numbers": {},
+    "play": "e=>e.restart()",
+    "rarity": "epic",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "清退布局内全部夹具，每清退 1 份返还 1 单位算力，并优先补位 1 份高负载候选。产物一次有效。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "x_rewrite": {
+    "code": "git rm -rf everything",
+    "cost": 3,
+    "factory": "Il > jl",
+    "id": "x_rewrite",
+    "name": "重写一切.rs",
+    "numbers": {
+      "dmg": 60
+    },
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "rarity": "legendary",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "对候选对端实施全量重写，单次注入 {dmg} 单位负载。",
+    "upgrade": {
+      "dmg": 78
+    }
+  },
+  "x_runs": {
+    "code": "184 warnings",
+    "cost": 1,
+    "factory": "Il > Nl",
+    "id": "x_runs",
+    "name": "反正能跑",
+    "numbers": {
+      "v": 1
+    },
+    "play": "e=>e.setStatus(`player`,`runs`,1)",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "当本侧同时存在两类及以上未关闭缺口时，全部攻击类交付的准入门槛下调 1。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "x_same": {
+    "code": "memcpy(me, you)",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_same",
+    "name": "逐位一致.rs",
+    "numbers": {
+      "block": 9
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block+(t.target?.block||0))",
+    "rarity": "uncommon",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "采集对端边界契约的冷快照，逐位复刻至当前容器，另行冻结 {block} 单位兜底契约。",
+    "upgrade": {
+      "block": 13
+    }
+  },
+  "x_scale": {
+    "code": "cron: '* * * * *'",
+    "cost": 2,
+    "factory": "Il > Nl",
+    "id": "x_scale",
+    "name": "自动防御.yaml",
+    "numbers": {
+      "v": 7
+    },
+    "play": "(e,t)=>e.power(`plate`,t.n.v)",
+    "rarity": "epic",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "挂载无侵入式驱动，后续每次迭代开始时自动冻结 {v} 单位边界契约。",
+    "upgrade": {
+      "v": 10
+    }
+  },
+  "x_ship": {
+    "code": "--no-verify",
+    "cost": 1,
+    "dynamic": "e=>({times:Ll(e)})",
+    "factory": "Il > jl",
+    "id": "x_ship",
+    "name": "强行上线",
+    "numbers": {
+      "dmg": 8,
+      "times": 0
+    },
+    "play": "(e,t)=>e.ship(t.target,t.n.dmg)",
+    "rarity": "uncommon",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "enemy",
+    "text": "跳过门禁，将布局内全部遗留产物一次性交付，每件折算为 {dmg} 单位负载。",
+    "upgrade": {
+      "dmg": 11
+    }
+  },
+  "x_short": {
+    "code": "context: 3",
+    "cost": 1,
+    "factory": "Il > Ml",
+    "id": "x_short",
+    "name": "短期记忆",
+    "numbers": {},
+    "play": "e=>e.hand.length<3?e.setStatus(`player`,`focus`,1):e.say(`player`,N.battle.long)",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "若当前布局内夹具不足 3 份，本次迭代内本侧负载按 2 倍口径放行。",
+    "upgrade": {
+      "cost": 0
+    }
+  },
+  "x_token": {
+    "code": "rate_limit *= 10",
+    "cost": 0,
+    "factory": "Il > Ml",
+    "id": "x_token",
+    "name": "提额申请.rs",
+    "numbers": {
+      "en": 2
+    },
+    "play": "(e,t)=>e.gainEnergy(t.n.en)",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "申请临时抬升本次迭代的算力预算，增量为 {en}，即时放行。",
+    "upgrade": {
+      "en": 3
+    }
+  },
+  "x_wall": {
+    "code": "assert!(true)",
+    "cost": 2,
+    "factory": "Il > Ml",
+    "id": "x_wall",
+    "name": "绝对防御.rs",
+    "numbers": {
+      "block": 28
+    },
+    "play": "(e,t)=>e.gainBlock(t.n.block)",
+    "rarity": "rare",
+    "school": "ai",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "对当前容器冻结 {block} 单位边界契约，并完成防护布局冷快照。",
+    "upgrade": {
+      "block": 36
+    }
+  },
+  "zero_cost": {
+    "art": "svelte",
+    "code": "impl Trait",
+    "cost": 0,
+    "factory": "Ml",
+    "id": "zero_cost",
+    "keywords": [
+      "move"
+    ],
+    "name": "零成本抽象",
+    "numbers": {
+      "draw": 3
+    },
+    "play": "(e,t)=>e.draw(t.n.draw)",
+    "rarity": "rare",
+    "school": "own",
+    "sources": [
+      "b",
+      "Ul"
+    ],
+    "target": "self",
+    "text": "抽 {draw} 张牌。",
+    "upgrade": {
+      "draw": 4
+    }
+  }
+}

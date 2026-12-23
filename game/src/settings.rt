@@ -1,0 +1,114 @@
+//! 设置：语言、主播模式、难度、音量、全屏。
+
+use crate::i18n::{Lang, lang_code};
+
+/// 难度。开发环境的敌人伤害降低三成，生产环境是标准难度。
+#[derive(Drop, Copy, Clone)]
+pub enum Difficulty {
+    Dev,
+    Prod,
+}
+
+/// 一份设置。
+#[derive(Drop, Copy, Clone)]
+pub struct Settings {
+    pub lang: Lang,
+    pub streamer: bool,
+    pub difficulty: Difficulty,
+    pub volume: u8,
+    pub fullscreen: bool,
+}
+
+impl Settings {
+    /// 默认设置：简体中文、不开主播模式、生产环境、音量 80、不全屏。
+    #[total]
+    pub fn new() -> Settings
+        ensures { result.lang ≡ types.ZhHans }
+        ensures { result.streamer ≡ false }
+        ensures { result.difficulty ≡ types.Prod }
+        ensures { result.volume ≡ 80 }
+        ensures { result.fullscreen ≡ false }
+    {
+        Settings {
+            lang: Lang::ZhHans,
+            streamer: false,
+            difficulty: Difficulty::Prod,
+            volume: 80,
+            fullscreen: false,
+        }
+    }
+
+    /// 当前语言存进存档的编号。
+    #[total]
+    pub fn lang_index(&self) -> u8
+        ensures { result ≡ specs.lang-code self.now.lang }
+    {
+        lang_code(self.lang)
+    }
+
+    /// 换语言，别的设置不动。
+    #[total]
+    pub fn set_lang(&mut self, lang: Lang)
+        ensures { self.new.lang ≡ lang }
+        ensures { self.new.streamer ≡ self.old.streamer }
+        ensures { self.new.difficulty ≡ self.old.difficulty }
+        ensures { self.new.volume ≡ self.old.volume }
+        ensures { self.new.fullscreen ≡ self.old.fullscreen }
+    {
+        self.lang = lang;
+    }
+
+    /// 主播模式开关。
+    #[total]
+    pub fn toggle_streamer(&mut self)
+        ensures { self.new.streamer ≡ not self.old.streamer }
+        ensures { self.new.lang ≡ self.old.lang }
+    {
+        self.streamer = !self.streamer;
+    }
+
+    /// 换难度。
+    #[total]
+    pub fn set_difficulty(&mut self, difficulty: Difficulty)
+        ensures { self.new.difficulty ≡ difficulty }
+        ensures { self.new.lang ≡ self.old.lang }
+        ensures { self.new.streamer ≡ self.old.streamer }
+    {
+        self.difficulty = difficulty;
+    }
+
+    /// 调音量，超过 100 就当 100。
+    #[total]
+    pub fn set_volume(&mut self, volume: u8)
+        ensures { self.new.volume ≡ min volume 100 }
+        ensures { self.new.lang ≡ self.old.lang }
+    {
+        self.volume = if volume > 100 { 100 } else { volume };
+    }
+
+    /// 是开发环境吗？
+    #[total]
+    pub fn is_dev(&self) -> bool
+        ensures { result ≡ eqb (specs.difficulty-code self.now.difficulty) 0 }
+    {
+        match self.difficulty {
+            Difficulty::Dev => true,
+            Difficulty::Prod => false,
+        }
+    }
+
+    /// 开发环境下敌人伤害降低三成。
+    #[total]
+    pub fn enemy_damage(&self, damage: u8) -> u8
+        ensures { self.now.difficulty ≡ types.Dev → result ≡ damage * 7 / 10 }
+        ensures { self.now.difficulty ≡ types.Prod → result ≡ damage }
+    {
+        match self.difficulty {
+            Difficulty::Dev => {
+                let scaled = (damage as u16) * 7 / 10;
+                scaled as u8
+            }
+            Difficulty::Prod => damage,
+        }
+    }
+}

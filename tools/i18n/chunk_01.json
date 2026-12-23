@@ -1,0 +1,704 @@
+[
+{
+"zh": "// 晃一下",
+"key": "code",
+"path": "tt.dk_strobe.code",
+"i": 0
+},
+{
+"zh": "3.{n}：{name} 核心状态机自检与冒烟验证规范",
+"key": "title",
+"path": "N.spec.title",
+"i": 1
+},
+{
+"zh": "Anthropic 新发布的 Rattle，号称 Rust 的替代品。这只蟹是拿 Rust 的零件缝起来的，一共十二条腿。README 第一行写着：研究预览，不维护，没做过安全审计。",
+"key": "viberust",
+"path": "st.viberust[2]",
+"i": 2
+},
+{
+"zh": "Boss 是{name}",
+"key": "boss",
+"path": "oe.route.boss",
+"i": 3
+},
+{
+"zh": "Hero 大标题",
+"key": "hero",
+"path": "rt.gradient.moves.hero",
+"i": 4
+},
+{
+"zh": "ModuleNotFoundError。你失去了 14 点生命",
+"key": "fail",
+"path": "ae.script.after.fail",
+"i": 5
+},
+{
+"zh": "{mode} 第 {n} 层",
+"key": "loop",
+"path": "P_.hall.loop",
+"i": 6
+},
+{
+"zh": "{name}回来了",
+"key": "back",
+"path": "P_.game.back",
+"i": 7
+},
+{
+"zh": "{name}被踢出了",
+"key": "out",
+"path": "P_.kick.out",
+"i": 8
+},
+{
+"zh": "{n} 张牌各多了一个 Bug",
+"key": "mutate",
+"path": "N.battle.mutate[2]",
+"i": 9
+},
+{
+"zh": "{n} 行",
+"key": "js",
+"path": "ue.projectRows.js[1]",
+"i": 10
+},
+{
+"zh": "{n} 金币",
+"key": "redoNote",
+"path": "N.chat.redoNote",
+"i": 11
+},
+{
+"zh": "……这不就是对面在用的玩意儿吗？",
+"key": "",
+"path": "Z7.prologue.lines[11][1]",
+"i": 12
+},
+{
+"zh": "一次提交，四十万行。说明写的是「更新」。",
+"key": "git",
+"path": "N.open.git",
+"i": 13
+},
+{
+"zh": "一颗 star",
+"key": "star",
+"path": "D.star[0]",
+"i": 14
+},
+{
+"zh": "不能打出的废牌。回合结束时还在手里，你失去 3 点生命。",
+"key": "Bug",
+"path": "nt.隐性 Bug",
+"i": 15
+},
+{
+"zh": "举牌挡着",
+"key": "cover",
+"path": "rt.fan_sign.moves.cover[0]",
+"i": 16
+},
+{
+"zh": "估值下跌 {pct}%，抽 {draw} 张牌。",
+"key": "text",
+"path": "tt.s_exodus.text",
+"i": 17
+},
+{
+"zh": "你刚才是不是在心里叫我 Java 了？",
+"key": "csharp",
+"path": "p.csharp[1]",
+"i": 18
+},
+{
+"zh": "你知道吗，我拥有这个游戏的极高权限。我有 Ring0 权限，而你只在 Ring3。",
+"key": "",
+"path": "l.cpp_before.lines[2][1]",
+"i": 19
+},
+{
+"zh": "先不用",
+"key": "cancel",
+"path": "F.bench.cancel",
+"i": 20
+},
+{
+"zh": "全是警告，但是能跑，要管吗",
+"key": "x_runs",
+"path": "N.asks.x_runs[0]",
+"i": 21
+},
+{
+"zh": "全部接受",
+"key": "tabfull",
+"path": "at.tabfull[0]",
+"i": 22
+},
+{
+"zh": "出 60 金币",
+"key": "",
+"path": "ae.fund.options[0][0]",
+"i": 23
+},
+{
+"zh": "出牌有四分之一的概率作废，费用照扣",
+"key": "list",
+"path": "N.bill.fail.list[2]",
+"i": 24
+},
+{
+"zh": "分时",
+"key": "tabs",
+"path": "Te.ant.tabs[0]",
+"i": 25
+},
+{
+"zh": "删多了也不好。留几张，做人总要有点历史包袱。",
+"key": "again",
+"path": "u.sqlite.again[0]",
+"i": 26
+},
+{
+"zh": "删掉一张牌",
+"key": "title",
+"path": "F.bench.rm.title",
+"i": 27
+},
+{
+"zh": "别人分享的 Prompt",
+"key": "tip",
+"path": "N.friends.github.tip",
+"i": 28
+},
+{
+"zh": "前端日活归零",
+"key": "",
+"path": "N.hot.list[1][0]",
+"i": 29
+},
+{
+"zh": "加",
+"key": "bet",
+"path": "P.bet[2]",
+"i": 30
+},
+{
+"zh": "加入牌库",
+"key": "take",
+"path": "N.chat.take",
+"i": 31
+},
+{
+"zh": "华尔街不懂长期主义！",
+"key": "dead",
+"path": "rt.ultraman.dead",
+"i": 32
+},
+{
+"zh": "单点能力验收：向候选对端一次性注入 {dmg} 单位负载。",
+"key": "text",
+"path": "b.x_burst.text",
+"i": 33
+},
+{
+"zh": "去右边的水塘钓一会儿蟹吧。人生苦短。",
+"key": "python",
+"path": "p.python[0]",
+"i": 34
+},
+{
+"zh": "去年学会的飞法，今年已经弃用。",
+"key": "swift",
+"path": "O.swift[2]",
+"i": 35
+},
+{
+"zh": "叫来祝",
+"key": "zhu",
+"path": "rt.ultraman.moves.zhu[1]",
+"i": 36
+},
+{
+"zh": "可你这项目日活才几个啊",
+"key": "",
+"path": "l.k8s_before.lines[4][1]",
+"i": 37
+},
+{
+"zh": "和{who}说话",
+"key": "chat",
+"path": "P_.board.doing.chat",
+"i": 38
+},
+{
+"zh": "和最深的一次一样。",
+"key": "same",
+"path": "oe.over.same",
+"i": 39
+},
+{
+"zh": "咳……你们把我的驱动卸载了。",
+"key": "",
+"path": "Z7.omega_before[0][1]",
+"i": 40
+},
+{
+"zh": "四十万行",
+"key": "",
+"path": "se.repos[10][3]",
+"i": 41
+},
+{
+"zh": "回复 {heal} 点生命，抽 {draw} 张牌。",
+"key": "text",
+"path": "tt.dk_soda.text",
+"i": 42
+},
+{
+"zh": "场上有 Pod 的时候，它受到的伤害减半。每两回合扩容一次。",
+"key": "trait",
+"path": "y.kubernetes.trait[1]",
+"i": 43
+},
+{
+"zh": "多人",
+"key": "coop",
+"path": "P_.hall.coop",
+"i": 44
+},
+{
+"zh": "多出来的那张跟原来的一样，升级过的也一样。",
+"key": "sub",
+"path": "F.bench.copy.sub",
+"i": 45
+},
+{
+"zh": "它的估值五千亿，账上的钱只够烧到下个月。",
+"key": "first",
+"path": "be.kubernetes.first[0]",
+"i": 46
+},
+{
+"zh": "它被踹出了董事会，估值跌到 1%",
+"key": "coup",
+"path": "Te.coup[1]",
+"i": 47
+},
+{
+"zh": "对当前容器冻结 {block} 单位边界契约，历史每产生 1 件遗留产物，另行补贴 {per} 单位。",
+"key": "text",
+"path": "b.x_fool.text",
+"i": 48
+},
+{
+"zh": "导出完成",
+"key": "done",
+"path": "xe.render.done",
+"i": 49
+},
+{
+"zh": "已售罄",
+"key": "sold",
+"path": "Ce.sold",
+"i": 50
+},
+{
+"zh": "已强制退出",
+"key": "quit",
+"path": "h.quit[0]",
+"i": 51
+},
+{
+"zh": "已经编译过一次了。再编译一次它会产生新的想法。",
+"key": "again",
+"path": "N.friends.wasm.again[0]",
+"i": 52
+},
+{
+"zh": "慢查询蟹",
+"key": "mysql",
+"path": "O.mysql[0]",
+"i": 53
+},
+{
+"zh": "我以前开的那趟列车特别快。现在轨道还在，车没了。",
+"key": "ruby",
+"path": "p.ruby[0]",
+"i": 54
+},
+{
+"zh": "我们会写代码。",
+"key": "",
+"path": "D9.scenes.h_intro[10][1]",
+"i": 55
+},
+{
+"zh": "我已经帮你把牌库优化掉了。",
+"key": "agent",
+"path": "st.agent[1]",
+"i": 56
+},
+{
+"zh": "战斗开始时，所有敌人获得 1 层混淆。",
+"key": "jailbook",
+"path": "ot.jailbook[1]",
+"i": 57
+},
+{
+"zh": "所有敌人获得 {confuse} 层混淆和 {err} 层未处理错误。",
+"key": "text",
+"path": "tt.inj_virus.text",
+"i": 58
+},
+{
+"zh": "打开就要定位",
+"key": "",
+"path": "se.repos[5][3]",
+"i": 59
+},
+{
+"zh": "技能",
+"key": "skill",
+"path": "T.skill",
+"i": 60
+},
+{
+"zh": "抱歉抱歉抱歉抱歉抱歉！",
+"key": "sorry",
+"path": "rt.zb_loop.say.sorry",
+"i": 61
+},
+{
+"zh": "抵抗军凑了一点物资",
+"key": "title",
+"path": "ve.title",
+"i": 62
+},
+{
+"zh": "招股书审计",
+"key": "audit",
+"path": "at.audit[0]",
+"i": 63
+},
+{
+"zh": "拿出代码来。拿不出来就闭嘴。",
+"key": "open",
+"path": "y.linux.open",
+"i": 64
+},
+{
+"zh": "持有锁",
+"key": "holding",
+"path": "at.holding[0]",
+"i": 65
+},
+{
+"zh": "新的一期直播开始了！",
+"key": "live",
+"path": "rt.indie.say.live",
+"i": 66
+},
+{
+"zh": "无尽模式",
+"key": "line",
+"path": "he.list.loop.line",
+"i": 67
+},
+{
+"zh": "最里面那只蟹早就过期了。",
+"key": "redis",
+"path": "O.redis[2]",
+"i": 68
+},
+{
+"zh": "月入十万是税前吗",
+"key": "",
+"path": "Se.chat[4][1]",
+"i": 69
+},
+{
+"zh": "校样",
+"key": "proof",
+"path": "F.bench.proof",
+"i": 70
+},
+{
+"zh": "武锋连打",
+"key": "name",
+"path": "tt.ds_combo.name",
+"i": 71
+},
+{
+"zh": "每四回合停顿一次做垃圾回收，那个回合什么都不做，并获得 2 层弃用。",
+"key": "trait",
+"path": "y.java.trait[1]",
+"i": 72
+},
+{
+"zh": "每回合开始时获得 {n} 点护盾。",
+"key": "plate",
+"path": "E.plate[1]",
+"i": 73
+},
+{
+"zh": "每回合开始获得 {n} 层手感。",
+"key": "flow",
+"path": "at.flow[1]",
+"i": 74
+},
+{
+"zh": "每回合结束时，估值按泡沫的层数上涨。",
+"key": "",
+"path": "nt.泡沫",
+"i": 75
+},
+{
+"zh": "每场战斗你的第一次攻击多造成 8 点伤害。",
+"key": "keyboard",
+"path": "D.keyboard[1]",
+"i": 76
+},
+{
+"zh": "每日构建版",
+"key": "nightly",
+"path": "E.nightly[0]",
+"i": 77
+},
+{
+"zh": "求个 Star",
+"key": "name",
+"path": "tt.fork_star.name",
+"i": 78
+},
+{
+"zh": "没有。它说它逐行检查过了。",
+"key": "",
+"path": "N.boss.react.before[7][1]",
+"i": 79
+},
+{
+"zh": "没有好处、只会碍事的牌，比如内存泄漏和 node_modules。",
+"key": "",
+"path": "S.废牌",
+"i": 80
+},
+{
+"zh": "渐变蟹",
+"key": "gradient",
+"path": "st.gradient[0]",
+"i": 81
+},
+{
+"zh": "演示取消。我现在就要把你删掉。",
+"key": "",
+"path": "N.boss.cplusplus.before[8][1]",
+"i": 82
+},
+{
+"zh": "版权集体诉讼",
+"key": "lawsuit",
+"path": "at.lawsuit[0]",
+"i": 83
+},
+{
+"zh": "留在手里时，你每打出一张别的牌就失去 1 点生命。",
+"key": "text",
+"path": "b.conflict.text",
+"i": 84
+},
+{
+"zh": "百度一下",
+"key": "name",
+"path": "tt.dk_baidu.name",
+"i": 85
+},
+{
+"zh": "离开",
+"key": "leave",
+"path": "F.moon.leave",
+"i": 86
+},
+{
+"zh": "第一章",
+"key": "line",
+"path": "he.list.one.line",
+"i": 87
+},
+{
+"zh": "粘贴回答",
+"key": "paste",
+"path": "rt.zhufan.moves.paste",
+"i": 88
+},
+{
+"zh": "给血最少的人回复 {heal} 点生命。",
+"key": "p_patch",
+"path": "kl.p_patch[2]",
+"i": 89
+},
+{
+"zh": "自动售货机",
+"key": "name",
+"path": "Ce.name",
+"i": 90
+},
+{
+"zh": "自动重试",
+"key": "retry",
+"path": "rt.agent.moves.retry",
+"i": 91
+},
+{
+"zh": "致各位同仁.md",
+"key": "",
+"path": "N.asks.x_mock[1][1]",
+"i": 92
+},
+{
+"zh": "获得 {block} 点护盾。手里每有 1 张临时牌，护盾多 {per}。",
+"key": "text",
+"path": "tt.fork_mirror.text",
+"i": 93
+},
+{
+"zh": "获得 {block} 点护盾，往手里放一张 Star。",
+"key": "text",
+"path": "tt.fork_star.text",
+"i": 94
+},
+{
+"zh": "获得 {v} 点傲慢。",
+"key": "plain",
+"path": "b.x_readme.plain",
+"i": 95
+},
+{
+"zh": "行了你赶紧滚吧，下次我会考虑使用 Rust 重构 Claude Code 的。",
+"key": "",
+"path": "_e.agent_rescue.lines[2][1]",
+"i": 96
+},
+{
+"zh": "表情符号，火箭",
+"key": "rows",
+"path": "N.bill.rows[9]",
+"i": 97
+},
+{
+"zh": "贡献",
+"key": "share",
+"path": "P_.score.share",
+"i": 98
+},
+{
+"zh": "走吧。",
+"key": "",
+"path": "et.ng.evac.end[3][1]",
+"i": 99
+},
+{
+"zh": "这个昵称有人用了。",
+"key": "taken",
+"path": "P_.errors.taken",
+"i": 100
+},
+{
+"zh": "这回合队友没挡住的伤害，先扣他的护盾。",
+"key": "cover",
+"path": "Al.cover[1]",
+"i": 101
+},
+{
+"zh": "这是什么东西？Blazingly Fast？",
+"key": "",
+"path": "Z7.opening.lines[2][1]",
+"i": 102
+},
+{
+"zh": "这次真的是你的问题。",
+"key": "nginx",
+"path": "N.open.nginx",
+"i": 103
+},
+{
+"zh": "这说明你们的代码具有很强的感染力 🚀",
+"key": "",
+"path": "D9.scenes.h_archlinux_after[3][1]",
+"i": 104
+},
+{
+"zh": "进程已退出，退出码 101。",
+"key": "lines",
+"path": "v.lines[3]",
+"i": 105
+},
+{
+"zh": "退出登录",
+"key": "logout",
+"path": "P_.account.logout",
+"i": 106
+},
+{
+"zh": "造成的攻击伤害减少四分之一。每回合减 1 层。",
+"key": "",
+"path": "S.限流",
+"i": 107
+},
+{
+"zh": "那也开一个。",
+"key": "",
+"path": "D9.scenes.h_intro[11][1]",
+"i": 108
+},
+{
+"zh": "钓到了空气",
+"key": "empty",
+"path": "P.empty[1]",
+"i": 109
+},
+{
+"zh": "错误已提交给 Agent，Agent 正在道歉。",
+"key": "lines",
+"path": "$7.lines[3]",
+"i": 110
+},
+{
+"zh": "需要我把它改成微服务吗？",
+"key": "tail",
+"path": "N.chat.tail[1]",
+"i": 111
+},
+{
+"zh": "非常抱歉。我深刻反思了自己的不足，并重写了全部代码：",
+"key": "sorry",
+"path": "N.chat.sorry[4]",
+"i": 112
+},
+{
+"zh": "飞八分蟹每回合调用一个工具：删你一张手牌、查攻略涨傲慢、烧掉你抽牌堆里的牌，或者给自己回血。",
+"key": "",
+"path": "nt.工具",
+"i": 113
+},
+{
+"zh": "驱动冲突",
+"key": "drv",
+"path": "y.bsod.moves.drv",
+"i": 114
+},
+{
+"zh": "黑裤蟹",
+"key": "haiku",
+"path": "st.haiku[0]",
+"i": 115
+},
+{
+"zh": "（这里没有台词）",
+"key": "silent",
+"path": "h.silent",
+"i": 116
+}
+]

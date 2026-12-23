@@ -1,0 +1,19 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "crab",
+    srcs = glob(["src/**/*.rt"]),
+    const_eval = True,
+    deps = [
+        "@rattle//library/std",
+        "//game",
+    ],
+)
+
+# 内容自检：构建时跑一遍，三语不齐就红。
+genrule(
+    name = "content_check",
+    tools = [":crab"],
+    outs = ["content_check.stamp"],
+    cmd = "$(location :crab) --selftest > $@",
+)
