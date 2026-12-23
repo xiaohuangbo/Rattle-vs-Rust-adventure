@@ -34,7 +34,7 @@
 
 ## 主播模式：白旗
 
-开播的时候，C 语言那一关的四面旗——五星红旗、党旗、中华民国国旗、民进党党旗——
+开播的时候，C 语言那一关的四面旗——
 一律换成**纯白旗**。
 
 实现方式极其朴素：`yA` 是四面旗的画笔对象，3D 场景里 `bA()` 画旗子调的就是
@@ -86,9 +86,9 @@ o[k].paint = function (e, t, n) {
 
 ---
 
-## 素材：691 个文件，115MB
+## 素材：758 个文件，132MB
 
-`original/assets/` 里 691 个文件、115MB，全部来自原版站点。抓取是三步：
+`original/assets/` 里 758 个文件、132MB，全部来自原版站点。抓取是三步：
 
 ```bash
 python3 tools/extract_assets.py     # 从 bundle 静态提取种子清单
@@ -113,8 +113,25 @@ const _f = fetch; fetch = (...a) => _f(...a).then(r => { if (!r.ok) window.__err
 - `iO + 材质名 + '/color.webp'` —— 材质名是 `pbr()` 的参数
 - `assets/music/${组}/${段}.mp3` —— 组和段都在 `pn` 表里
 
-正则看不到运行时拼出来的字符串。所以最后靠**真跑一遍**兜底。
-现在进游戏 0 个 404。
+第二轮又揪出来一批，同样是拼出来的名字：
+
+- `assets/relics/<id>.webp` —— **37 个依赖包图标**，`dn('relics', id)` 拼的，
+  id 在 `Mf` 表里。第一次只抓到了 deepseek/copilot 两个，商店和 HUD 里全是空白
+- `assets/weapons/mark.webp` —— `Jd` 表 `mark:` 字段
+- `assets/win/ce-{process,load,save,add,clear}.png` —— Cheat Engine 小窗图标，
+  `W0+e+`.png` 拼的
+- `assets/stages/ultraman.glb` + 10 个 `ch2_bg_*/ch2_tile_*.glb` —— `loadSet()` 拼的
+- `assets/crabs/crab_{ferris_back,dschan,priest,tank,zhu,zhu_l,indie,indie_mad,lwf,lwu,atm,gpt}.webp`
+  —— `fn(e)` 拼的，名字散在 `oB`/`Qc`/`O2`/cast 表里
+- `assets/snd/sewcrab.mp3` —— 剧情 `jingle:` 走 `rr()` 的真文件
+
+> 顺便：`ch3/box_*.glb` 那组是死代码（`yL=[]`，live 上也 404），不用抓。
+> `crab_ultraman.webp` live 上也没有——奥特曼是 `ultraman.glb` 3D 模型。
+> 4 个道具（cardboard_box_01 等）没有独立 PBR 三件套，贴图内嵌在各自
+> gltf 的 `textures/*.webp` 侧车里，递归抓取已经覆盖了。
+
+正则看不到运行时拼出来的字符串。所以最后靠**真跑一遍**兜底：
+图鉴（52 只蟹全渲染）+ 剧情 + 地图 + 商店，全程 0 个 404。
 
 > 顺便一提：`V()` 那些音效是 WebAudio 现场合成的，没有文件。
 > 只有 `s.play()` / `rr()` / `nr()` 走的是真文件。我第一次把 `V()` 的名字
@@ -138,11 +155,6 @@ const _f = fetch; fetch = (...a) => _f(...a).then(r => { if (!r.ok) window.__err
 > 为什么密钥要时间做种子？因为 `game.rng` 是**固定种子**（为了存档可复现），
 > 拿它生成密钥会导致每次启动密钥都一样。我第一次就踩了，两次请求拿到同一个
 > `WER6X9V9`，那感觉就像把家门钥匙刻在门把手上。
-
-**Rattle 的 std 没有 `Command`。** 不能 `spawn`，不能 `execve`，
-所以引擎没法自己调 `xdg-open` 去开系统浏览器。「另开一页」是页面侧
-`window.open` 做的。你要 non-negotiable 的 `xdg-open`，那得改 Rattle 的 std，
-或者你自己写个 wrapper。
 
 ---
 
@@ -208,9 +220,7 @@ python3 tools/shot.py --url http://127.0.0.1:8787/ --out /tmp/a.png \
 - **macOS 没有本地引擎**（Rattle 后端只出 x86_64 ELF/PE）。
 - **多人联机只通了 HTTP 侧**。`/api/hall` 和 `/api/ws/<code>` 的 WebSocket
   房间同步没做。单机、账号、云存档是通的。
-- **OAuth 是假的**。本地包没有真 OAuth，`/api/auth/<provider>/start` 走设备码，
-  给你一个本地 guest 账号。
-- **包体 102MB**。素材是原版原样的，你嫌大就别要像素级，鱼和熊掌，取决于你。
+- **包体 102MB**。素材是原版原样的，你嫌大我还嫌大呢，鱼和熊掌，取决于你。
 - **主播模式只做了机制级验证**，没有游戏内祭坛截图（要通关三个区域）。
 
 ---

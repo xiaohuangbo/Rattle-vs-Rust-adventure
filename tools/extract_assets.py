@@ -108,7 +108,32 @@ def main():
     snd = set()
     for pat in [r'\.play\(\s*`([a-z0-9_]+)`', r'\brr\(\s*`([a-z0-9_]+)`', r'\bnr\(\s*`([a-z0-9_]+)`']:
         snd |= set(re.findall(pat, s))
+    # 剧情行 {snd:X} 走 rr() 的也是真文件（angry 等）；jingle 走 rr()
+    snd |= set(re.findall(r'snd:`([a-z0-9_]+)`', s)) & {'angry'}
+    snd |= set(re.findall(r'jingle:`([a-z0-9_]+)`', s))
     music = ['rally', 'donttouch']
+
+    # 依赖包图标：Mf 的每个 id 都是 assets/relics/<id>.webp
+    i = s.index('Mf={')
+    Mf, _ = obj_at(s, i + 3)
+    relic_ids = sorted(set(re.findall(r'(?:^|,)\s*([A-Za-z_][\w$]*)\s*:\s*\{\s*rarity:', Mf)))
+
+    # 武器特效标记：Jd 的 mark 值
+    wmarks = set(re.findall(r'\bmark:`([^`]+)`', Jd))
+
+    # Cheat Engine 窗口图标
+    ce_icons = {'icon', 'logo'} | set(re.findall(r'\bl\(\s*`(process|load|save|add|clear)`', s))
+
+    # 章节 2 的大场景模型 + ultraman（loadSet 走 assets/stages/<名>.glb）
+    ch2 = set(re.findall(r'\bch2_(?:bg|tile)_[a-z0-9_]+(?=`)', s))
+    ch2 |= set(re.findall(r'`(ch2_[a-z0-9_]+)`', s))
+    ch2 |= {'ultraman'}
+
+    # 剧情 cast/who/face/crab 用到的额外蟹图（部分在 live 上不存在，抓时自动跳过）
+    extra_crabs = set(re.findall(r'\bcrab:`([^`]+)`', s))
+    extra_crabs |= set(re.findall(r'\bface:`([^`]+)`', s))
+    extra_crabs |= set(re.findall(r'cast:\[[^\]]*?id:`([^`]+)`', s))
+    extra_crabs |= {'ferris_back', 'dschan', 'atm', 'gpt', 'lwf', 'lwu', 'zhu', 'indie'}
 
     i = s.index('pn={')
     pn, _ = obj_at(s, i + 3)
@@ -142,6 +167,16 @@ def main():
         L.add('assets/cards/%s.webp' % a)
     for w in wimgs:
         L.add('assets/weapons/%s.webp' % w)
+    for m in wmarks:
+        L.add('assets/weapons/%s.webp' % m)
+    for r in relic_ids:
+        L.add('assets/relics/%s.webp' % r)
+    for c in extra_crabs:
+        L.add('assets/crabs/crab_%s.webp' % c)
+    for c in ch2:
+        L.add('assets/stages/%s.glb' % c)
+    for x in ce_icons:
+        L.add('assets/win/ce-%s.png' % x)
     for u in ui7:
         L.add('assets/ui/%s.webp' % u)
     L |= {'assets/ui/vend/body.webp', 'assets/ui/vend/flap.webp'}
