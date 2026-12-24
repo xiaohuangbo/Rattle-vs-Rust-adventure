@@ -33,12 +33,18 @@ def main():
     s = open(IN, encoding='utf-8', errors='replace').read()
     n = 0
 
-    def repl(m):
+    def strip(m):
         nonlocal n
         n += 1
+        # 12-25 版起文案是双层包裹 t(g(`密文`,7321))：外层是上游原生繁中转换器
+        # （zh-CN 下恒等），内层才是凯撒。抽取器要纯字面量，两层一起剥掉。
         return '`' + l_shift(m.group(1), -7321) + '`'
 
-    s = re.sub(r'u\(`([^`]*)`,7321\)', repl, s)
+    s = re.sub(r'[A-Za-z_$][\w$]*\([A-Za-z_$][\w$]*\(`([^`]*)`,7321\)\)', strip, s)
+    s = re.sub(r'[A-Za-z_$][\w$]*\(`([^`]*)`,7321\)', strip, s)
+    # 12-25 版起还有一类「不加密、只包转换器」的：t(`明文`)。
+    # 输出只喂抽取器（不用于发布），把短标识符的单参调用壳剥掉即可。
+    s = re.sub(r'[A-Za-z_$][\w$]{0,2}\(`([^`]*[\u4e00-\u9fff][^`]*)`\)', r'`\1`', s)
     open(OUT, 'w', encoding='utf-8').write(s)
     print('解密 %d 处 -> %s' % (n, OUT))
 

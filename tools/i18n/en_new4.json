@@ -1,0 +1,16 @@
+{
+"{all} MB，已下完": "{all} MB, all downloaded",
+"{got} / {all} MB，有的没下下来，点一下重试": "{got} / {all} MB — some failed, tap to retry",
+"刷新页面以后生效": "Takes effect after a refresh",
+"原始版本，": "Original version,",
+"弃掉所有手牌，抽同样多的牌。": "Discard your hand, draw that many cards.",
+"昨天": "Yesterday",
+"本地开发没有大包": "Local dev has no big packs",
+"每打倒一个敌人，回复 {v} 点生命，抽 1 张牌。增援不算。": "For each enemy defeated, heal {v} HP and draw 1 card. Reinforcements don't count.",
+"每次因为牌失去生命，获得 {v} 点傲慢，最多攒到 {max}。": "Whenever a card makes you lose HP, gain {v} Arrogance, up to {max}.",
+"现在刷新": "Refresh now",
+"第二章困难模式（原始版本）": "Chapter 2 Hard Mode (Original)",
+"素材目录没下到，刷新再试": "Asset manifest failed to load — refresh and retry",
+"造成 {dmg} 点伤害。每回合第一次用它打倒目标时，它免费回到手里。": "Deal {dmg} damage. The first kill each turn returns it to your hand for free.",
+"预载游戏": "Preload Game"
+}

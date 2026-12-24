@@ -4,7 +4,7 @@
     "id": "ai_api",
     "name": "不存在的 API",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "文档里没有。花 1 点算力确认它不存在，然后消耗。"
   },
@@ -13,7 +13,7 @@
     "id": "ai_deps",
     "name": "未导入的依赖",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "没有人知道它叫什么。"
   },
@@ -22,7 +22,7 @@
     "id": "ai_smoke",
     "name": "smoke_test_v4_final_gate.tmp",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "证明了 1+2=3。回合结束时消失。"
   },
@@ -31,7 +31,7 @@
     "id": "ai_sorry",
     "name": "非常抱歉，您说得对",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "什么都不会发生。打出以后进弃牌堆，过一会儿还会再来道歉。"
   },
@@ -40,7 +40,7 @@
     "id": "alert",
     "name": "告警短信",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "回合结束时消失。"
   },
@@ -49,7 +49,7 @@
     "id": "ap_drop",
     "name": "空投待领取",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "获得 {en} 点能量，抽 {draw} 张牌。给出 1 次授权。"
   },
@@ -66,8 +66,8 @@
     "rarity": "rare",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "每当你打出一张 Borrow 牌，抽 {v} 张牌。",
     "upgrade": {
@@ -91,8 +91,8 @@
     "rarity": "legendary",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -108,8 +108,8 @@
     "play": "play(){}",
     "rarity": "token",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "回满生命。"
   },
@@ -126,8 +126,8 @@
     "rarity": "rare",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "抽 {draw} 张牌。",
     "upgrade": {
@@ -150,8 +150,8 @@
     "rarity": "rare",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成目标重写警告 {mul} 倍的伤害，层数减半。",
     "upgrade": {
@@ -171,8 +171,8 @@
     "rarity": "common",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。",
     "upgrade": {
@@ -195,8 +195,8 @@
     "rarity": "uncommon",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。",
     "upgrade": {
@@ -217,8 +217,8 @@
     "rarity": "common",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，抽 {draw} 张牌。",
     "upgrade": {
@@ -239,8 +239,8 @@
     "rarity": "uncommon",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "enemy",
     "text": "获得 {block} 点护盾，给予 {weak} 层限流。",
@@ -261,8 +261,8 @@
     "rarity": "rare",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "复制一张手牌。复制品本回合 0 费，打出后消耗。",
     "upgrade": {
@@ -286,8 +286,8 @@
     "rarity": "rare",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "获得 {en} 点算力，抽 {draw} 张牌。",
     "upgrade": {
@@ -299,7 +299,7 @@
     "id": "conflict",
     "name": "合并冲突",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "留在手里时，你每打出一张别的牌就失去 1 点生命。"
   },
@@ -316,8 +316,8 @@
     "rarity": "legendary",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "每回合开始时，给所有敌人 {v} 层重写警告。",
     "upgrade": {
@@ -337,8 +337,8 @@
     "rarity": "token",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "random",
     "text": "对随机一个敌人造成 {dmg} 点伤害，获得 {block} 点护盾。"
@@ -348,7 +348,7 @@
     "id": "d_btw",
     "name": "顺便一提",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "获得 {v} 点傲慢。"
   },
@@ -357,7 +357,7 @@
     "id": "d_catch",
     "name": "try { } catch (e) { }",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "吞掉你受到的下一次攻击，无论它有多大。"
   },
@@ -366,7 +366,7 @@
     "id": "d_docker",
     "name": "docker run",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "获得 {block} 点护盾。在我这能跑，在你这也能跑。"
   },
@@ -375,7 +375,7 @@
     "id": "d_effect",
     "name": "useEffect",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "你每打出 2 张牌，回复 3 点生命，对所有敌人造成 {v} 点伤害。"
   },
@@ -384,7 +384,7 @@
     "id": "d_force",
     "name": "git push --force",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "造成 {dmg} 点伤害。同事的代码没了。"
   },
@@ -393,7 +393,7 @@
     "id": "d_go",
     "name": "go func()",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "造成 {dmg} 点伤害 {times} 次。没有人等它们跑完。"
   },
@@ -402,7 +402,7 @@
     "id": "d_important",
     "name": "!important",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "清空目标的全部护盾，造成 {dmg} 点伤害。没有人能覆盖它。"
   },
@@ -411,7 +411,7 @@
     "id": "d_kubectl",
     "name": "kubectl apply",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "每回合开始时获得 {v} 点护盾。"
   },
@@ -420,7 +420,7 @@
     "id": "d_marquee",
     "name": "<marquee>",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "造成 {dmg} 点伤害。字还在滚。"
   },
@@ -429,7 +429,7 @@
     "id": "d_npm",
     "name": "npm install",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "抽 {draw} 张牌，往弃牌堆放一张 node_modules。"
   },
@@ -438,7 +438,7 @@
     "id": "d_php",
     "name": "祖传代码",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "获得 {block} 点护盾，回复 {heal} 点生命。能跑就别动。"
   },
@@ -447,7 +447,7 @@
     "id": "d_quit",
     "name": ":q!",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "强制退出。目标取消这回合的行动。"
   },
@@ -456,7 +456,7 @@
     "id": "d_reboot",
     "name": "重启试试",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "目标的傲慢归零，你获得 {block} 点护盾。"
   },
@@ -465,7 +465,7 @@
     "id": "d_rm",
     "name": "rm -rf /",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "造成 {dmg} 点伤害，随机消耗你的一张手牌。"
   },
@@ -474,7 +474,7 @@
     "id": "d_select",
     "name": "SELECT *",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "你每有一张别的手牌，就造成 {dmg} 点伤害一次。"
   },
@@ -491,8 +491,8 @@
     "play": "(e,t)=>e.todo(t.target)",
     "rarity": "final",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "以后就是永远。"
   },
@@ -501,7 +501,7 @@
     "id": "debt",
     "name": "隐性 Bug",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "不能打出。回合结束时还在手里，你失去 3 点生命。"
   },
@@ -519,14 +519,23 @@
     "rarity": "uncommon",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，给予 {vuln} 层弃用。",
     "upgrade": {
       "dmg": 8,
       "vuln": 3
     }
+  },
+  "dk0_reboot": {
+    "code": "sudo reboot",
+    "id": "dk0_reboot",
+    "name": "重启试试",
+    "sources": [
+      "ze"
+    ],
+    "text": "弃掉所有手牌，抽同样多的牌。"
   },
   "dk_baidu": {
     "code": "baidu.com/s?wd=",
@@ -539,8 +548,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -558,8 +567,8 @@
     "play": "(e,t)=>{let n=e.hand.find(e=>e.id===`dk_bite`);n&&(e.hand.splice(e.hand.indexOf(n),1),e.exhaust.push(n),e.emit(`ready`)),e.gainBlock(t.n.block)}",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "包扎手里的一处咬伤。获得 {block} 点护盾。",
     "upgrade": {
@@ -581,8 +590,8 @@
     "play": "(e,t)=>(e.gainEnergy(t.n.e),e.draw(t.n.draw))",
     "rarity": "legendary",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {e} 点能量，抽 {draw} 张牌。",
     "upgrade": {
@@ -594,7 +603,7 @@
     "id": "dk_bite",
     "name": "咬伤",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "包扎一下。"
   },
@@ -610,8 +619,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。还能用 {wear} 次。",
     "upgrade": {
@@ -633,8 +642,8 @@
     "play": "(e,t)=>(e.heal(t.n.heal),e.gainBlock(t.n.block))",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "回复 {heal} 点生命，获得 {block} 点护盾。",
     "upgrade": {
@@ -656,8 +665,8 @@
     "play": "(e,t)=>e.heal(t.n.heal)",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "回复 {heal} 点生命。",
     "upgrade": {
@@ -676,8 +685,8 @@
     "play": "(e,t)=>(e.strip(t.target),e.hit(t.target,t.n.dmg))",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "打掉目标的护盾，造成 {dmg} 点伤害。还能用 {wear} 次。",
     "upgrade": {
@@ -697,8 +706,8 @@
     "play": "(e,t)=>(e.gainBlock(t.n.block),e.alive().forEach(n=>e.status(n,`weak`,t.n.weak)))",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾，给所有敌人 {weak} 层虚弱。还能用 {wear} 次。",
     "upgrade": {
@@ -718,8 +727,8 @@
     "play": "(e,t)=>{e.hit(t.target,t.n.dmg),t.target.alive||e.heal(t.n.heal)}",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。打倒目标的话，回复 {heal} 点生命。",
     "upgrade": {
@@ -741,8 +750,8 @@
     "play": "(e,t)=>e.charge(t.n.charge)",
     "rarity": "legendary",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "手电筒充电 {charge}。",
     "upgrade": {
@@ -758,11 +767,11 @@
       "dmg": 14,
       "light": 4
     },
-    "play": "(e,t)=>{for(let n of Qw(e))e.hit(n,t.n.dmg,{aoe:!0})}",
+    "play": "(e,t)=>{for(let n of Yw(e))e.hit(n,t.n.dmg,{aoe:!0})}",
     "rarity": "epic",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "耗电 {light}。对每个易伤的敌人造成 {dmg} 点伤害。",
@@ -782,8 +791,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "epic",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。还能用 {wear} 次。",
     "upgrade": {
@@ -801,8 +810,8 @@
     "play": "(e,t)=>e.draw(t.n.draw)",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "抽 {draw} 张牌。",
     "upgrade": {
@@ -823,8 +832,8 @@
     "play": "(e,t)=>{let n=e.hand.filter(e=>e.id===`dk_bite`);for(let t of n)e.hand.splice(e.hand.indexOf(t),1),e.exhaust.push(t);n.length&&e.emit(`ready`),e.heal(t.n.heal)}",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "包扎手里所有的咬伤。回复 {heal} 点生命。",
     "upgrade": {
@@ -846,8 +855,8 @@
     "play": "(e,t)=>(e.heal(t.n.heal),e.status(`player`,`nextEnergy`,t.n.e))",
     "rarity": "epic",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "回复 {heal} 点生命。下回合多 {e} 点能量。",
     "upgrade": {
@@ -865,8 +874,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -885,8 +894,8 @@
     "play": "(e,t)=>(e.craft(t.n.craft),e.draw(t.n.draw))",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {craft} 层手感，抽 {draw} 张牌。",
     "upgrade": {
@@ -904,8 +913,8 @@
     "play": "(e,t)=>{let n=e.hand.length;e.discard.push(...e.hand.splice(0)),e.draw(n+t.n.draw)}",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "弃掉所有手牌，抽同样多的牌，再抽 {draw} 张。",
     "upgrade": {
@@ -924,8 +933,8 @@
     "play": "(e,t)=>(e.gainBlock(t.n.block),e.status(`player`,`nextEnergy`,t.n.e))",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。下回合多 {e} 点能量。",
     "upgrade": {
@@ -937,7 +946,7 @@
     "id": "dk_slop",
     "name": "胡话",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "打出以后，这回合结束。"
   },
@@ -953,8 +962,8 @@
     "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.status(t.target,`vuln`,t.n.vuln))",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，给予 {vuln} 层易伤。",
     "upgrade": {
@@ -977,8 +986,8 @@
     "play": "(e,t)=>(e.heal(t.n.heal),e.draw(t.n.draw))",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "回复 {heal} 点生命，抽 {draw} 张牌。",
     "upgrade": {
@@ -997,8 +1006,8 @@
     "play": "(e,t)=>e.alive().forEach(n=>e.status(n,`vuln`,t.n.vuln))",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "耗电 {light}。所有敌人易伤 {vuln} 层。",
     "upgrade": {
@@ -1017,8 +1026,8 @@
     "play": "(e,t)=>e.gainBlock(t.n.block)",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。还能用 {wear} 次。",
     "upgrade": {
@@ -1038,8 +1047,8 @@
     "play": "(e,t)=>(e.status(t.target,`weak`,t.n.weak),e.status(t.target,`vuln`,t.n.vuln))",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "enemy",
     "text": "耗电 {light}。给予 {weak} 层虚弱、{vuln} 层易伤。",
@@ -1058,8 +1067,8 @@
     "play": "(e,t)=>e.hitAll(t.n.dmg)",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "对所有敌人造成 {dmg} 点伤害。",
@@ -1078,8 +1087,8 @@
     "play": "(e,t)=>e.power(`ups`,t.n.v)",
     "rarity": "epic",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "接下来 {v} 个回合，每回合多 1 点能量。",
     "upgrade": {
@@ -1097,8 +1106,8 @@
     "play": "(e,t)=>e.gainBlock(t.n.block)",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。",
     "upgrade": {
@@ -1123,8 +1132,8 @@
     "rarity": "rare",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害 {times} 次。",
     "upgrade": {
@@ -1146,8 +1155,8 @@
     "rarity": "rare",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。本场每消耗过一张牌，伤害加 {per}。",
     "upgrade": {
@@ -1165,8 +1174,8 @@
     "play": "(e,t)=>(e.ally(`wu`,`guard`),e.gainBlock(t.n.block))",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "梁武锋挡在前面。获得 {block} 点护盾。",
     "upgrade": {
@@ -1182,11 +1191,11 @@
       "dmg": 13,
       "times": 4
     },
-    "play": "(e,t)=>{e.ally(`wen`,`summon`);for(let n=0;n<t.n.times&&e.alive().length;n++){let n=eT(e);e.ally(`chan`,`tail`,n),e.hit(n,t.n.dmg)}}",
+    "play": "(e,t)=>{e.ally(`wen`,`summon`);for(let n=0;n<t.n.times&&e.alive().length;n++){let n=Zw(e);e.ally(`chan`,`tail`,n),e.hit(n,t.n.dmg)}}",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "召唤 DeepSeek，随机攻击 {times} 次，每次 {dmg} 点伤害。",
@@ -1205,8 +1214,8 @@
     "play": "(e,t)=>(e.ally(`wu`,`charge`,t.target),e.strip(t.target),e.hit(t.target,t.n.dmg))",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "梁武锋撞过去，打掉目标的护盾，造成 {dmg} 点伤害。",
     "upgrade": {
@@ -1225,8 +1234,8 @@
     "play": "(e,t)=>(e.ally(`wu`,`combo`,t.target),e.hit(t.target,t.n.dmg,{times:t.n.times}))",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "梁武锋连出 {times} 拳，每拳 {dmg} 点伤害。",
     "upgrade": {
@@ -1244,11 +1253,11 @@
     "numbers": {
       "n": 2
     },
-    "play": "(e,t)=>{e.ally(`wen`,`snap`);let n=nT(e);for(let r=0;r<t.n.n;r++)e.add(n,`hand`,1,{free:!0,temp:!0})}",
+    "play": "(e,t)=>{e.ally(`wen`,`snap`);let n=$w(e);for(let r=0;r<t.n.n;r++)e.add(n,`hand`,1,{free:!0,temp:!0})}",
     "rarity": "epic",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "复制 {n} 张弃牌堆里最贵的攻击牌放进手里，这回合 0 费。",
     "upgrade": {
@@ -1266,8 +1275,8 @@
     "play": "(e,t)=>(e.ally(`wu`,`flykick`),e.hitAll(t.n.dmg))",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "梁武锋从敌人中间踢过去，对所有敌人造成 {dmg} 点伤害。",
@@ -1287,8 +1296,8 @@
     "play": "(e,t)=>(e.ally(`wu`,`kick`,t.target),e.hit(t.target,t.n.dmg),e.status(t.target,`vuln`,t.n.vuln))",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "梁武锋一脚踹过去，造成 {dmg} 点伤害，给予 {vuln} 层易伤。",
     "upgrade": {
@@ -1308,8 +1317,8 @@
     "play": "(e,t)=>{e.ally(`wen`,`summon`);for(let n=0;n<t.n.times&&e.alive().length;n++)e.ally(`chan`,`cast`),e.hitAll(t.n.dmg)}",
     "rarity": "epic",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "DeepSeek 分出好几个专家，对所有敌人造成 {dmg} 点伤害，打 {times} 轮。",
@@ -1328,11 +1337,11 @@
     "numbers": {
       "n": 3
     },
-    "play": "(e,t)=>{e.ally(`wen`,`summon`);for(let n=0;n<t.n.n;n++)e.add(e.rng.pick(tT),`hand`,1,{free:!0,temp:!0})}",
+    "play": "(e,t)=>{e.ally(`wen`,`summon`);for(let n=0;n<t.n.n;n++)e.add(e.rng.pick(Qw),`hand`,1,{free:!0,temp:!0})}",
     "rarity": "legendary",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "把 {n} 张梁武锋的招式放进手里，这回合 0 费。",
     "upgrade": {
@@ -1351,8 +1360,8 @@
     "play": "e=>{e.ally(`wen`,`point`);for(let t of e.hand)t.free=!0;e.emit(`ready`)}",
     "rarity": "epic",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "这回合手里的牌都变成 0 费。",
     "upgrade": {}
@@ -1368,8 +1377,8 @@
     "play": "(e,t)=>(e.ally(`wu`,`punch`,t.target),e.hit(t.target,t.n.dmg))",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "梁武锋出拳，造成 {dmg} 点伤害。",
     "upgrade": {
@@ -1387,8 +1396,8 @@
     "play": "(e,t)=>{e.ally(`wen`,`type`),e.power(`focus`,1),e.draw(t.n.draw)}",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "这回合伤害翻倍。抽 {draw} 张牌。",
     "upgrade": {
@@ -1408,8 +1417,8 @@
     "play": "(e,t)=>{e.ally(`wu`,`roar`),e.gainBlock(t.n.block);for(let n of e.alive())e.status(n,`weak`,t.n.weak),e.status(n,`vuln`,t.n.vuln)}",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。所有敌人虚弱 {weak} 层、易伤 {vuln} 层。",
     "upgrade": {
@@ -1428,8 +1437,8 @@
     "play": "(e,t)=>(e.ally(`wu`,`slam`),e.hitAll(t.n.dmg))",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "梁武锋双拳砸地，对所有敌人造成 {dmg} 点伤害。",
@@ -1449,8 +1458,8 @@
     "play": "(e,t)=>(e.ally(`wen`,`point`),e.gainEnergy(t.n.e),e.draw(t.n.draw))",
     "rarity": "uncommon",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "梁文锋指了条路。获得 {e} 点能量，抽 {draw} 张牌。",
     "upgrade": {
@@ -1468,8 +1477,8 @@
     "play": "(e,t)=>{let n=t.target,r=e.alive().filter(e=>e!==n),i=r.length?e.rng.pick(r):null;e.ally(`wu`,`throw`,n,i),e.hit(n,t.n.dmg),i?.alive&&e.hit(i,t.n.dmg)}",
     "rarity": "rare",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "梁武锋抓起目标砸向另一个敌人，两个各受到 {dmg} 点伤害。",
     "upgrade": {
@@ -1488,8 +1497,8 @@
     "play": "(e,t)=>{e.ally(`wu`,`upper`,t.target),e.hit(t.target,t.n.dmg),t.target.alive||e.gainEnergy(t.n.e)}",
     "rarity": "common",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "梁武锋一拳把它打上天，造成 {dmg} 点伤害。打死了获得 {e} 点能量。",
     "upgrade": {
@@ -1501,7 +1510,7 @@
     "id": "endofunctor",
     "name": "自函子范畴",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "占一个位置。你看不懂，所以也扔不掉。"
   },
@@ -1521,8 +1530,8 @@
     "rarity": "token",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。"
   },
@@ -1538,8 +1547,8 @@
     "rarity": "rare",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每辟谣 1 次，获得 {v} 点护盾。",
     "upgrade": {
@@ -1558,8 +1567,8 @@
     "rarity": "rare",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "清掉目标的护盾和傲慢，造成 {dmg} 点伤害。",
     "upgrade": {
@@ -1578,8 +1587,8 @@
     "rarity": "uncommon",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "抽 {draw} 张牌，往手里放一张假新闻。",
     "upgrade": {
@@ -1598,8 +1607,8 @@
     "rarity": "common",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "辟谣手里所有假新闻，抽 {draw} 张牌。",
     "upgrade": {
@@ -1618,8 +1627,8 @@
     "rarity": "legendary",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每辟谣 1 次，对所有敌人造成 {v} 点伤害。",
     "upgrade": {
@@ -1634,12 +1643,12 @@
     "numbers": {
       "dmg": 8
     },
-    "play": "(e,t)=>{let n=e.hand.some(e=>Xw[e.id].fake);e.hit(t.target,t.n.dmg),n&&!e.over&&t.target.alive&&e.hit(t.target,t.n.dmg)}",
+    "play": "(e,t)=>{let n=e.hand.some(e=>qw[e.id].fake);e.hit(t.target,t.n.dmg),n&&!e.over&&t.target.alive&&e.hit(t.target,t.n.dmg)}",
     "rarity": "uncommon",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。手里有假新闻的话，再造成一次。",
     "upgrade": {
@@ -1660,8 +1669,8 @@
     "rarity": "rare",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "target": "all",
     "text": "对所有敌人造成 {dmg} 点伤害。这场战斗每辟谣过 1 次，伤害多 {per}。",
@@ -1682,8 +1691,8 @@
     "rarity": "rare",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "target": "all",
     "text": "给予所有敌人 {weak} 层限流。",
@@ -1703,8 +1712,8 @@
     "rarity": "rare",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每回合开始时，自动辟谣手里 {v} 张假新闻。",
     "upgrade": {
@@ -1723,8 +1732,8 @@
     "rarity": "common",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。辟谣 1 张假新闻，手里没有就抽 1 张牌。",
     "upgrade": {
@@ -1745,8 +1754,8 @@
     "rarity": "legendary",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。这场战斗每辟谣过 1 次，伤害多 {per}。",
     "upgrade": {
@@ -1767,8 +1776,8 @@
     "rarity": "rare",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，给予 {vuln} 层弃用。",
     "upgrade": {
@@ -1789,8 +1798,8 @@
     "rarity": "epic",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "辟谣手里、抽牌堆和弃牌堆里所有假新闻，得到的《事实核查》放进手里。",
     "upgrade": {
@@ -1809,8 +1818,8 @@
     "rarity": "uncommon",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。这回合不会恐慌抛售。",
     "upgrade": {
@@ -1829,8 +1838,8 @@
     "rarity": "uncommon",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。辟谣 1 张假新闻，辟谣了就再造成一次。",
     "upgrade": {
@@ -1851,8 +1860,8 @@
     "rarity": "uncommon",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。这场战斗每辟谣过 1 次，护盾多 {per}。",
     "upgrade": {
@@ -1873,8 +1882,8 @@
     "rarity": "epic",
     "school": "check",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "target": "enemy",
     "text": "目标这回合什么也做不了。",
@@ -1895,8 +1904,8 @@
     "rarity": "epic",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "all",
     "text": "花光算力。每点算力对所有敌人造成 {dmg} 点伤害。",
@@ -1917,8 +1926,8 @@
     "rarity": "uncommon",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "enemy",
     "text": "给予 {riir} 层重写警告。",
@@ -1931,7 +1940,7 @@
     "id": "fn_face",
     "name": "主角亲口承认",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命。"
   },
@@ -1940,7 +1949,7 @@
     "id": "fn_key",
     "name": "震惊！私钥已裸奔",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命。"
   },
@@ -1949,7 +1958,7 @@
     "id": "fn_old",
     "name": "刚刚发生！",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命。"
   },
@@ -1958,7 +1967,7 @@
     "id": "fn_pnp",
     "name": "P=NP 已证实",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "不能打出。回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命。"
   },
@@ -1967,7 +1976,7 @@
     "id": "fn_salt",
     "name": "专家建议马上囤盐",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命和 {gold} 金币。"
   },
@@ -1976,7 +1985,7 @@
     "id": "fn_viral",
     "name": "不转不是技术栈人",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命，再往抽牌堆里复制一张。"
   },
@@ -1985,7 +1994,7 @@
     "id": "fn_whale",
     "name": "巨鲸正在出货",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命和 {gold} 金币。"
   },
@@ -1994,7 +2003,7 @@
     "id": "fn_zero",
     "name": "内部消息：今晚归零",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "回合结束时还在手里，会恐慌抛售，失去 {hurt} 点生命。"
   },
@@ -2010,8 +2019,8 @@
     "rarity": "uncommon",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "打掉目标所有的外壳和护盾，再造成 {dmg} 点伤害。",
     "upgrade": {
@@ -2032,8 +2041,8 @@
     "rarity": "epic",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "对所有敌人造成 {dmg} 点伤害，次数等于这回合打出过的牌数，算上这张。",
@@ -2053,8 +2062,8 @@
     "rarity": "rare",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "每回合开始时，往手里放 {v} 张随手贡献。",
     "upgrade": {
@@ -2074,8 +2083,8 @@
     "rarity": "rare",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "把一张手牌复制 {copies} 份，复制品是临时牌，本回合 0 费。",
     "upgrade": {
@@ -2085,7 +2094,7 @@
   "fork_mirror": {
     "code": "mirrors.tuna",
     "cost": 1,
-    "dynamic": "(e,t)=>({block:t.block+t.per*Jw(e)})",
+    "dynamic": "(e,t)=>({block:t.block+t.per*Gw(e)})",
     "id": "fork_mirror",
     "name": "镜像站",
     "numbers": {
@@ -2096,8 +2105,8 @@
     "rarity": "rare",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。手里每有 1 张临时牌，护盾多 {per}。",
     "upgrade": {
@@ -2108,7 +2117,7 @@
   "fork_pr": {
     "code": "#4096",
     "cost": 1,
-    "dynamic": "(e,t)=>({dmg:t.dmg+t.per*Jw(e)})",
+    "dynamic": "(e,t)=>({dmg:t.dmg+t.per*Gw(e)})",
     "id": "fork_pr",
     "name": "提 PR",
     "numbers": {
@@ -2119,8 +2128,8 @@
     "rarity": "uncommon",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。手里每有 1 张临时牌，伤害多 {per}。",
     "upgrade": {
@@ -2140,8 +2149,8 @@
     "rarity": "uncommon",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾，往手里放一张 Star。",
     "upgrade": {
@@ -2160,8 +2169,8 @@
     "rarity": "legendary",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "把弃牌堆里费用最高的 {copies} 张牌复制到手里，复制品是临时牌，本回合 0 费。",
     "upgrade": {
@@ -2181,8 +2190,8 @@
     "rarity": "rare",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "all",
     "text": "消耗你所有牌堆里的废牌。每消耗一张，对所有敌人造成 {dmg} 点伤害。",
@@ -2195,7 +2204,7 @@
     "id": "halluc",
     "name": "幻觉代码",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "补全编出来的东西。不能打出。"
   },
@@ -2211,8 +2220,8 @@
     "rarity": "epic",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {craft} 层手感。以后用补全只掉一半手感。",
     "upgrade": {
@@ -2232,8 +2241,8 @@
     "rarity": "uncommon",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "抽 {draw} 张牌，获得 {craft} 层手感。",
     "upgrade": {
@@ -2252,8 +2261,8 @@
     "rarity": "rare",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "每回合开始时获得 {v} 层手感。",
     "upgrade": {
@@ -2263,7 +2272,7 @@
   "hand_kata": {
     "code": "ddp",
     "cost": 1,
-    "dynamic": "(e,t)=>({times:t.times+ +(qw(e)>=3)})",
+    "dynamic": "(e,t)=>({times:t.times+ +(Ww(e)>=3)})",
     "id": "hand_kata",
     "name": "肌肉记忆",
     "numbers": {
@@ -2274,8 +2283,8 @@
     "rarity": "rare",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害 {times} 次。手感不少于 3 层时多打 1 次。",
     "upgrade": {
@@ -2295,8 +2304,8 @@
     "rarity": "common",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，获得 {craft} 层手感。",
     "upgrade": {
@@ -2311,12 +2320,12 @@
     "numbers": {
       "dmg": 16
     },
-    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.craft(qw(e)))",
+    "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.craft(Ww(e)))",
     "rarity": "legendary",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，然后手感翻倍。",
     "upgrade": {
@@ -2336,8 +2345,8 @@
     "rarity": "rare",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {craft} 层手感，抽 {draw} 张牌。这回合不能用补全。",
     "upgrade": {
@@ -2347,7 +2356,7 @@
   "hand_refactor": {
     "code": "// 我自己来",
     "cost": 1,
-    "dynamic": "(e,t)=>({dmg:t.dmg+t.per*qw(e)})",
+    "dynamic": "(e,t)=>({dmg:t.dmg+t.per*Ww(e)})",
     "id": "hand_refactor",
     "name": "手动重构",
     "numbers": {
@@ -2358,8 +2367,8 @@
     "rarity": "uncommon",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。每有 1 层手感，伤害多 {per}。",
     "upgrade": {
@@ -2380,8 +2389,8 @@
     "rarity": "uncommon",
     "school": "hand",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾和 {craft} 层手感。",
     "upgrade": {
@@ -2400,8 +2409,8 @@
     "rarity": "epic",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "每回合开始时，随机一个敌人获得 {v} 层混淆。",
     "upgrade": {
@@ -2420,8 +2429,8 @@
     "rarity": "rare",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "所有敌人获得 {confuse} 层混淆。",
@@ -2441,8 +2450,8 @@
     "rarity": "uncommon",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "enemy",
     "text": "给予 {err} 层未处理错误。",
@@ -2465,8 +2474,8 @@
     "rarity": "uncommon",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "enemy",
     "text": "给予 {confuse} 层混淆。",
@@ -2486,8 +2495,8 @@
     "rarity": "uncommon",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。目标有混淆时再造成一次。",
     "upgrade": {
@@ -2506,8 +2515,8 @@
     "rarity": "rare",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "enemy",
     "text": "目标这回合不攻击，改成给你写周报。抽 {draw} 张牌。",
@@ -2530,8 +2539,8 @@
     "rarity": "special",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "enemy",
     "text": "改写目标的 System Prompt。接下来 {turns} 回合，它的攻击和工具都对它自己生效。"
@@ -2549,8 +2558,8 @@
     "rarity": "uncommon",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "enemy",
     "text": "给予 {weak} 层限流和 {vuln} 层弃用。",
@@ -2575,8 +2584,8 @@
     "rarity": "legendary",
     "school": "inject",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "target": "all",
     "text": "所有敌人获得 {confuse} 层混淆和 {err} 层未处理错误。",
@@ -2598,8 +2607,8 @@
     "rarity": "rare",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "random",
     "text": "随机给一个敌人 {riir} 层重写警告，重复 {times} 次。",
@@ -2621,8 +2630,8 @@
     "rarity": "uncommon",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害 {times} 次。",
     "upgrade": {
@@ -2643,8 +2652,8 @@
     "rarity": "rare",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "抽 {draw} 张牌，下回合获得 {en} 点算力。",
     "upgrade": {
@@ -2668,8 +2677,8 @@
     "rarity": "rare",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "获得 {en} 点算力。",
     "upgrade": {
@@ -2681,7 +2690,7 @@
     "id": "leakmem",
     "name": "内存泄漏",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "回合结束时如果还在手里，你失去 2 点生命。"
   },
@@ -2698,8 +2707,8 @@
     "rarity": "uncommon",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。",
     "upgrade": {
@@ -2721,8 +2730,8 @@
     "rarity": "legendary",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "target": "all",
     "text": "清空所有敌人的傲慢，每清掉 1 点得到 1 点流动性，最多 {max} 点。",
@@ -2745,8 +2754,8 @@
     "rarity": "rare",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {liq} 点流动性。",
     "upgrade": {
@@ -2766,8 +2775,8 @@
     "rarity": "rare",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾，抽 {draw} 张牌。",
     "upgrade": {
@@ -2787,8 +2796,8 @@
     "rarity": "uncommon",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。流动性大于 0 的话，抽 {draw} 张牌。",
     "upgrade": {
@@ -2809,8 +2818,8 @@
     "rarity": "rare",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "消耗一张手牌，获得 {liq} 点流动性，抽 {draw} 张牌。",
     "upgrade": {
@@ -2830,8 +2839,8 @@
     "rarity": "rare",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。从目标手里抢 {liq} 点流动性。",
     "upgrade": {
@@ -2850,8 +2859,8 @@
     "rarity": "epic",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每回合开始时，获得 {v} 点流动性。",
     "upgrade": {
@@ -2874,8 +2883,8 @@
     "rarity": "rare",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {en} 点能量。回合结束时还 1 点，还不上就失去 {hurt} 点生命。",
     "upgrade": {
@@ -2896,8 +2905,8 @@
     "rarity": "epic",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "target": "all",
     "text": "对所有敌人造成 {dmg} 点伤害，每点流动性多打 {per}。",
@@ -2919,8 +2928,8 @@
     "rarity": "uncommon",
     "school": "pool",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "丢掉一张手牌，抽 {draw} 张牌。",
     "upgrade": {
@@ -2939,8 +2948,8 @@
     "rarity": "epic",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每回合可以多加 {v} 次杠杆。",
     "upgrade": {
@@ -2959,8 +2968,8 @@
     "rarity": "rare",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "花光能量，每点能量造成 {dmg} 点伤害。",
     "upgrade": {
@@ -2979,8 +2988,8 @@
     "rarity": "rare",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。目标生命不到一半的话，再造成一次。",
     "upgrade": {
@@ -2999,8 +3008,8 @@
     "rarity": "uncommon",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。这回合加过杠杆的话，再获得一次。",
     "upgrade": {
@@ -3020,8 +3029,8 @@
     "rarity": "uncommon",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。这回合加过杠杆的话，抽 {draw} 张牌。",
     "upgrade": {
@@ -3041,8 +3050,8 @@
     "rarity": "rare",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "失去 {hp} 点生命，获得 {en} 点能量。",
     "upgrade": {
@@ -3061,8 +3070,8 @@
     "rarity": "epic",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每加一次杠杆，获得 {v} 点能量，抽 {v} 张牌。",
     "upgrade": {
@@ -3082,8 +3091,8 @@
     "rarity": "uncommon",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。目标正准备攻击的话，给予 {weak} 层限流。",
     "upgrade": {
@@ -3103,8 +3112,8 @@
     "rarity": "uncommon",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。解除这回合杠杆的风险。",
     "upgrade": {
@@ -3123,8 +3132,8 @@
     "rarity": "legendary",
     "school": "lever",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。这张牌加杠杆不增加风险。",
     "upgrade": {
@@ -3142,8 +3151,8 @@
     "rarity": "epic",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "你打出的下一张攻击牌会打出两次。",
     "upgrade": {
@@ -3163,8 +3172,8 @@
     "rarity": "epic",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "你每次给予重写警告时，额外多给 {v} 层。",
     "upgrade": {
@@ -3186,8 +3195,8 @@
     "rarity": "uncommon",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。有敌人准备攻击时再获得 {b2} 点，否则抽 {draw} 张牌。",
     "upgrade": {
@@ -3211,8 +3220,8 @@
     "rarity": "uncommon",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -3235,8 +3244,8 @@
     "rarity": "uncommon",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -3256,8 +3265,8 @@
     "rarity": "epic",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "每回合开始时，失去 2 点生命，获得 {v} 点算力。",
     "upgrade": {
@@ -3269,7 +3278,7 @@
     "id": "node_modules",
     "name": "node_modules",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "没有任何作用。打出后消耗。"
   },
@@ -3278,7 +3287,7 @@
     "id": "nullptr",
     "name": "nullptr",
     "sources": [
-      "C"
+      "k"
     ],
     "text": "一个空指针。应该能塞进某个地方。"
   },
@@ -3296,8 +3305,8 @@
     "rarity": "rare",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "all",
     "text": "抽 {draw} 张牌，给所有敌人 {riir} 层重写警告。",
@@ -3309,6 +3318,9 @@
     "code": "inject()",
     "cost": 0,
     "id": "op_adren",
+    "keywords": [
+      "exhaust"
+    ],
     "name": "肾上腺素",
     "numbers": {
       "en": 2,
@@ -3318,8 +3330,8 @@
     "rarity": "uncommon",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "失去 {hp} 点生命，获得 {en} 点能量。",
     "upgrade": {
@@ -3338,8 +3350,8 @@
     "rarity": "uncommon",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。目标不打算攻击的话，伤害翻倍。",
     "upgrade": {
@@ -3361,8 +3373,8 @@
     "rarity": "legendary",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "失去一半当前生命，对一个敌人造成 {mul} 倍的伤害。",
     "upgrade": {
@@ -3383,8 +3395,8 @@
     "rarity": "rare",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。这回合每打出过一张牌，伤害加 {per}。",
     "upgrade": {
@@ -3405,8 +3417,8 @@
     "rarity": "uncommon",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。这回合每打出过一张攻击牌，多打 1 次。",
     "upgrade": {
@@ -3426,8 +3438,8 @@
     "rarity": "common",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "失去 {hp} 点生命，造成 {dmg} 点伤害。",
     "upgrade": {
@@ -3448,8 +3460,8 @@
     "rarity": "rare",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。生命每少 4 点，伤害多 1。",
     "upgrade": {
@@ -3469,8 +3481,8 @@
     "rarity": "uncommon",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害 {times} 次。",
     "upgrade": {
@@ -3492,8 +3504,8 @@
     "rarity": "uncommon",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "回复 {heal} 点生命。",
     "upgrade": {
@@ -3512,8 +3524,8 @@
     "rarity": "common",
     "school": "neutral",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。",
     "upgrade": {
@@ -3528,12 +3540,12 @@
     "numbers": {
       "dmg": 9
     },
-    "play": "(e,t)=>e.hit(t.target,t.n.dmg*(cT(t.target)?2:1))",
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg*(aT(t.target)?2:1))",
     "rarity": "uncommon",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。目标生命不到一半时，伤害翻倍。",
     "upgrade": {
@@ -3552,8 +3564,8 @@
     "rarity": "uncommon",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "target": "all",
     "text": "对所有敌人造成 {dmg} 点伤害。",
@@ -3576,8 +3588,8 @@
     "rarity": "epic",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "失去 {hp} 点生命，这回合攻击伤害翻倍。",
     "upgrade": {
@@ -3596,8 +3608,8 @@
     "rarity": "legendary",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "每回合第 {v} 张攻击牌的伤害变成三倍。",
     "upgrade": {
@@ -3617,8 +3629,8 @@
     "rarity": "rare",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "躲开下一次攻击。",
     "upgrade": {
@@ -3637,8 +3649,8 @@
     "rarity": "uncommon",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "先打掉目标的护盾，再造成 {dmg} 点伤害。",
     "upgrade": {
@@ -3652,18 +3664,18 @@
     "name": "最后一发",
     "numbers": {
       "dmg": 22,
-      "en": 2
+      "en": 1
     },
     "play": "(e,t)=>{e.hit(t.target,t.n.dmg),!e.over&&!t.target.alive&&e.gainEnergy(t.n.en)}",
     "rarity": "rare",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。打倒目标的话，获得 {en} 点能量。",
     "upgrade": {
-      "dmg": 29
+      "dmg": 28
     }
   },
   "op_leech": {
@@ -3675,18 +3687,18 @@
     ],
     "name": "以血还血",
     "numbers": {
-      "dmg": 24
+      "dmg": 20
     },
     "play": "(e,t)=>{let n=t.target.hp;e.hit(t.target,t.n.dmg),e.over&&e.over!==`win`||e.heal(Math.floor((n-Math.max(0,t.target.hp))/3))}",
     "rarity": "epic",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，回复打掉生命的三分之一。",
     "upgrade": {
-      "dmg": 33
+      "dmg": 27
     }
   },
   "op_mark": {
@@ -3701,8 +3713,8 @@
     "rarity": "common",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "target": "enemy",
     "text": "给予 {vuln} 层弃用。",
@@ -3715,7 +3727,7 @@
     "id": "op_nda",
     "name": "保密协议",
     "sources": [
-      "bt"
+      "wt"
     ],
     "text": "签了就没事了。"
   },
@@ -3725,18 +3737,18 @@
     "id": "op_order",
     "name": "行动",
     "numbers": {
-      "dmg": 34
+      "dmg": 28
     },
-    "play": "(e,t)=>{e.hit(t.target,t.n.dmg),t.target.alive||(t.card.back=!0)}",
+    "play": "(e,t)=>{e.hit(t.target,t.n.dmg),!t.target.alive&&!e.flags.again&&(e.flags.again=1,t.card.back=!0)}",
     "rarity": "legendary",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
-    "text": "造成 {dmg} 点伤害。打倒目标的话，这张牌回到手里，这回合免费。",
+    "text": "造成 {dmg} 点伤害。每回合第一次用它打倒目标时，它免费回到手里。",
     "upgrade": {
-      "dmg": 44
+      "dmg": 36
     }
   },
   "op_pain": {
@@ -3745,16 +3757,17 @@
     "id": "op_pain",
     "name": "血债血偿",
     "numbers": {
+      "max": 4,
       "v": 1
     },
     "play": "(e,t)=>e.power(`pain`,t.n.v)",
     "rarity": "rare",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
-    "text": "每次因为牌失去生命，获得 {v} 点傲慢。",
+    "text": "每次因为牌失去生命，获得 {v} 点傲慢，最多攒到 {max}。",
     "upgrade": {
       "v": 2
     }
@@ -3772,8 +3785,8 @@
     "rarity": "uncommon",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，目标每有 1 层弃用再加 {per} 点，然后清掉弃用。",
     "upgrade": {
@@ -3794,8 +3807,8 @@
     "rarity": "uncommon",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。目标的警报推迟 {late} 回合。",
     "upgrade": {
@@ -3815,10 +3828,10 @@
     "rarity": "epic",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
-    "text": "每打倒一个敌人，回复 {v} 点生命，抽 1 张牌。",
+    "text": "每打倒一个敌人，回复 {v} 点生命，抽 1 张牌。增援不算。",
     "upgrade": {
       "v": 5
     }
@@ -3836,8 +3849,8 @@
     "rarity": "uncommon",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。打倒目标的话，抽 {draw} 张牌。",
     "upgrade": {
@@ -3859,8 +3872,8 @@
     "rarity": "uncommon",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "抽 {draw} 张牌。",
     "upgrade": {
@@ -3873,20 +3886,20 @@
     "id": "op_share",
     "name": "一起疼",
     "numbers": {
-      "dmg": 13,
+      "dmg": 11,
       "hp": 4
     },
     "play": "(e,t)=>{e.loseHp(t.n.hp,`card`),e.over||e.hitAll(t.n.dmg)}",
     "rarity": "rare",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "target": "all",
     "text": "失去 {hp} 点生命。所有敌人受到 {dmg} 点伤害。",
     "upgrade": {
-      "dmg": 18
+      "dmg": 15
     }
   },
   "op_sleeve": {
@@ -3901,8 +3914,8 @@
     "rarity": "uncommon",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "获得 {n} 张飞刀。",
     "upgrade": {
@@ -3922,8 +3935,8 @@
     "rarity": "uncommon",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "target": "all",
     "text": "给予所有敌人 {weak} 层限流，抽 {draw} 张牌。",
@@ -3943,8 +3956,8 @@
     "rarity": "common",
     "school": "neutral",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -3966,8 +3979,8 @@
     "rarity": "rare",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "这回合每打出过一张攻击牌，获得 1 点能量。",
     "upgrade": {
@@ -3986,8 +3999,8 @@
     "rarity": "uncommon",
     "school": "kill",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -4007,8 +4020,8 @@
     "rarity": "rare",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "下一张攻击牌打出两次。",
     "upgrade": {
@@ -4028,8 +4041,8 @@
     "rarity": "uncommon",
     "school": "blood",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "text": "失去 {hp} 点生命，造成 {dmg} 点伤害。",
     "upgrade": {
@@ -4051,8 +4064,8 @@
     "rarity": "rare",
     "school": "shade",
     "sources": [
-      "bt",
-      "Xw"
+      "wt",
+      "qw"
     ],
     "target": "all",
     "text": "所有警报推迟 {late} 回合。",
@@ -4073,8 +4086,8 @@
     "rarity": "rare",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "每当你打出一张 Move 牌，获得 {v} 点护盾。",
     "upgrade": {
@@ -4092,7 +4105,7 @@
     "play": "(e,t)=>e.as(e.mate(),()=>e.power(`macro`,t.n.v))",
     "rarity": "epic",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "队友的下 {v} 张攻击牌打出两次。",
@@ -4111,7 +4124,7 @@
     "play": "(e,t)=>e.status(t.target,`pride`,-t.n.down)",
     "rarity": "rare",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "target": "enemy",
@@ -4131,7 +4144,7 @@
     "play": "(e,t)=>e.power(`deploy`,t.n.v)",
     "rarity": "legendary",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "每回合开始时，所有人都多抽 {v} 张牌。",
@@ -4151,7 +4164,7 @@
     "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.status(t.target,`vuln`,t.n.vuln))",
     "rarity": "common",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "造成 {dmg} 点伤害，给予 {vuln} 层弃用。",
@@ -4172,7 +4185,7 @@
     "play": "(e,t)=>(e.alive().forEach(n=>e.status(n,`weak`,t.n.weak)),e.draw(t.n.draw))",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "target": "all",
@@ -4192,7 +4205,7 @@
     "play": "(e,t)=>e.power(`lts`,t.n.v)",
     "rarity": "rare",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "每回合开始时，所有人都获得 {v} 点护盾。",
@@ -4211,7 +4224,7 @@
     "play": "(e,t)=>e.power(`merge`,t.n.v)",
     "rarity": "epic",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "你每回合打出的第一张牌，让队友获得 {v} 点算力。",
@@ -4230,7 +4243,7 @@
     "play": "(e,t)=>e.team(()=>e.draw(t.n.td))",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "每个人抽 {td} 张牌。",
@@ -4252,7 +4265,7 @@
     "play": "(e,t)=>e.as(e.weakest(),()=>e.heal(t.n.heal))",
     "rarity": "common",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "给血最少的人回复 {heal} 点生命。",
@@ -4274,7 +4287,7 @@
     "play": "(e,t)=>e.as(e.mate(),()=>e.gainEnergy(t.n.me))",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "队友获得 {me} 点算力。",
@@ -4296,7 +4309,7 @@
     "play": "(e,t)=>{let n=e.fallen();n?e.raise(n,.4):e.team(()=>e.heal(t.n.th))}",
     "rarity": "legendary",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "拉起一个倒下的队友，回复四成生命。没人倒下就所有人都回复 {th} 点生命。",
@@ -4317,7 +4330,7 @@
     "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.as(e.mate(),()=>e.status(`player`,`boost`,t.n.boost)))",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "造成 {dmg} 点伤害。这回合队友每次攻击的伤害加 {boost}。",
@@ -4340,7 +4353,7 @@
     "play": "(e,t)=>e.team(()=>e.heal(t.n.th))",
     "rarity": "rare",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "所有人都回复 {th} 点生命。",
@@ -4357,7 +4370,7 @@
     "play": "e=>e.setStatus(`player`,`bond`,1)",
     "rarity": "epic",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "你获得护盾时，队友也获得一半。",
@@ -4376,7 +4389,7 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.target.st.weak||t.target.st.vuln?2:1})",
     "rarity": "rare",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "造成 {dmg} 点伤害。敌人身上有限流或弃用时打两次。",
@@ -4395,7 +4408,7 @@
     "play": "(e,t)=>e.as(e.mate(),()=>{e.gainBlock(t.n.mb);for(let t of[`weak`,`vuln`])e.player.st[t]&&e.setStatus(`player`,t,0)})",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "队友获得 {mb} 点护盾，清掉身上的限流和弃用。",
@@ -4414,7 +4427,7 @@
     "play": "(e,t)=>e.as(e.mate(),()=>e.gainBlock(t.n.mb))",
     "rarity": "common",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "队友获得 {mb} 点护盾。",
@@ -4435,8 +4448,8 @@
     "rarity": "epic",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "每当你因为自己的牌失去生命，获得 {v} 点傲慢。",
     "upgrade": {
@@ -4456,8 +4469,8 @@
     "rarity": "common",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -4479,8 +4492,8 @@
     "rarity": "rare",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。本场每消耗过一张牌，护盾加 {per}。",
     "upgrade": {
@@ -4505,8 +4518,8 @@
     "rarity": "uncommon",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -4527,8 +4540,8 @@
     "rarity": "rare",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "enemy",
     "text": "获得 {block} 点护盾，目标的傲慢降低 {down} 点。",
@@ -4550,8 +4563,8 @@
     "rarity": "common",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "enemy",
     "text": "给予 {riir} 层重写警告。",
@@ -4564,7 +4577,7 @@
     "id": "s_audit",
     "name": "招股书审计",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "下一张做空牌的效果翻倍。抽 {draw} 张牌。"
   },
@@ -4573,7 +4586,7 @@
     "id": "s_exodus",
     "name": "高管离职潮",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "估值下跌 {pct}%，抽 {draw} 张牌。"
   },
@@ -4582,7 +4595,7 @@
     "id": "s_gpu",
     "name": "GPU 断供",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "估值下跌 {pct}%，给予 {weak} 层限流。"
   },
@@ -4591,7 +4604,7 @@
     "id": "s_lawsuit",
     "name": "版权集体诉讼",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "它每行动一次，估值下跌 {pct}%。"
   },
@@ -4600,7 +4613,7 @@
     "id": "s_open",
     "name": "开源平替突袭",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "清空泡沫，估值下跌 {pct}%。"
   },
@@ -4609,7 +4622,7 @@
     "id": "s_plug",
     "name": "拔掉电闸",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "打断它正在进行的融资。没在融资的话，获得 {block} 点护盾。"
   },
@@ -4618,7 +4631,7 @@
     "id": "s_prompt",
     "name": "恶意长 Prompt 轰炸",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "花光算力。每点算力让它多烧 1 回合，烧着的时候每回合估值下跌 {pct}%。"
   },
@@ -4627,7 +4640,7 @@
     "id": "s_report",
     "name": "做空研报",
     "sources": [
-      "Pe"
+      "ze"
     ],
     "text": "把它的泡沫全部变成暴跌，每层下跌 {pct}%。"
   },
@@ -4645,8 +4658,8 @@
     "rarity": "rare",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "all",
     "text": "给所有敌人 {riir} 层重写警告和 {weak} 层限流。",
@@ -4670,8 +4683,8 @@
     "rarity": "uncommon",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。",
     "upgrade": {
@@ -4689,12 +4702,12 @@
     "numbers": {
       "cards": 2
     },
-    "play": "(e,t)=>{let n=dT(`uncommon`,`rare`).filter(e=>e.id!==`st_airdrop`);for(let r=0;r<t.n.cards;r++)e.add(e.rng.pick(n).id,`hand`,1,{temp:!0,free:!0})}",
+    "play": "(e,t)=>{let n=lT(`uncommon`,`rare`).filter(e=>e.id!==`st_airdrop`);for(let r=0;r<t.n.cards;r++)e.add(e.rng.pick(n).id,`hand`,1,{temp:!0,free:!0})}",
     "rarity": "uncommon",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "往手里放 {cards} 张随机牌，这回合不要费用，回合结束时消失。",
     "upgrade": {
@@ -4714,8 +4727,8 @@
     "rarity": "uncommon",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。把一张手牌留到下回合，费用减 1。",
     "upgrade": {
@@ -4732,8 +4745,8 @@
     "rarity": "legendary",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "回合结束时不再丢掉手牌。",
     "upgrade": {
@@ -4743,7 +4756,7 @@
   "st_dip": {
     "code": "buy the dip",
     "cost": 1,
-    "dynamic": "(e,t)=>({dmg:t.dmg+oT(e)})",
+    "dynamic": "(e,t)=>({dmg:t.dmg+rT(e)})",
     "id": "st_dip",
     "name": "抄底",
     "numbers": {
@@ -4753,8 +4766,8 @@
     "rarity": "rare",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。生命每少 5 点，伤害多 1。",
     "upgrade": {
@@ -4773,8 +4786,8 @@
     "rarity": "legendary",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每回合开始时，获得 {v} 点能量，抽 {v} 张牌。",
     "upgrade": {
@@ -4796,8 +4809,8 @@
     "rarity": "epic",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "target": "enemy",
     "text": "目标失去一半的当前生命，最多 {max} 点。",
@@ -4822,8 +4835,8 @@
     "rarity": "uncommon",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。每在手里留过一回合，护盾多 {grow}。",
     "upgrade": {
@@ -4843,8 +4856,8 @@
     "rarity": "rare",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每回合开始时，随机一个敌人受到 {v} 点伤害。",
     "upgrade": {
@@ -4863,8 +4876,8 @@
     "rarity": "rare",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "每回合打出第 3 张牌时，获得 {v} 点护盾。",
     "upgrade": {
@@ -4883,8 +4896,8 @@
     "rarity": "epic",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "回合结束时，获得 {v} 点护盾。",
     "upgrade": {
@@ -4904,8 +4917,8 @@
     "rarity": "uncommon",
     "school": "stake",
     "sources": [
-      "rt",
-      "Xw"
+      "ct",
+      "qw"
     ],
     "text": "获得 {block} 点护盾。下回合多抽 {later} 张牌。",
     "upgrade": {
@@ -4924,8 +4937,8 @@
     "rarity": "token",
     "school": "fork",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "抽 {draw} 张牌。"
   },
@@ -4940,8 +4953,8 @@
     "rarity": "legendary",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "你的护盾在回合开始时不再清零。",
     "upgrade": {
@@ -4957,7 +4970,7 @@
     "play": "e=>e.setStatus(`player`,`coverall`,1)",
     "rarity": "epic",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "每回合都替队友挡：队友没挡住的伤害，先扣你的护盾。",
@@ -4977,7 +4990,7 @@
     "play": "(e,t)=>(e.gainBlock(t.n.block),e.status(t.target,`weak`,t.n.weak))",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "target": "enemy",
@@ -4999,7 +5012,7 @@
     "play": "(e,t)=>e.player.block>=10?e.draw(t.n.draw):e.gainBlock(t.n.block)",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "护盾达到 10 点就抽 {draw} 张牌，否则获得 {block} 点护盾。",
@@ -5019,7 +5032,7 @@
     "play": "(e,t)=>(e.gainBlock(t.n.block),e.setStatus(`player`,`cover`,1))",
     "rarity": "common",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "获得 {block} 点护盾。这回合队友没挡住的伤害，先扣你的护盾。",
@@ -5039,7 +5052,7 @@
     "play": "e=>e.gainBlock(e.player.block)",
     "rarity": "epic",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "护盾翻倍。",
@@ -5059,7 +5072,7 @@
     "play": "e=>e.team(()=>e.setStatus(`player`,`half`,1))",
     "rarity": "epic",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "这回合所有人受到的攻击伤害减半。",
@@ -5079,7 +5092,7 @@
     "play": "(e,t)=>(e.hitAll(t.n.dmg),e.gainBlock(t.n.block))",
     "rarity": "rare",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "target": "all",
@@ -5100,7 +5113,7 @@
     "play": "(e,t)=>(e.gainBlock(t.n.block),e.setStatus(`player`,`keepb`,1))",
     "rarity": "rare",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "获得 {block} 点护盾。下回合开始时护盾不清零。",
@@ -5119,7 +5132,7 @@
     "play": "(e,t)=>e.power(`plate`,t.n.v)",
     "rarity": "rare",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "每回合开始时获得 {v} 点护盾。",
@@ -5139,7 +5152,7 @@
     "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.gainBlock(t.n.block))",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "造成 {dmg} 点伤害，获得 {block} 点护盾。",
@@ -5161,7 +5174,7 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "造成 {dmg} 点伤害。上个敌人回合每挨一下，伤害加 {per}。",
@@ -5181,7 +5194,7 @@
     "play": "(e,t)=>e.gainBlock(t.n.block)",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "获得 {block} 点护盾。",
@@ -5200,7 +5213,7 @@
     "play": "(e,t)=>e.team(()=>e.gainBlock(t.n.tb))",
     "rarity": "uncommon",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "所有人都获得 {tb} 点护盾。",
@@ -5220,7 +5233,7 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "common",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "造成等于你护盾的伤害，现在是 {dmg} 点。",
@@ -5239,7 +5252,7 @@
     "play": "(e,t)=>e.power(`spike`,t.n.v)",
     "rarity": "rare",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "每次被攻击时，反弹 {v} 点伤害。",
@@ -5259,7 +5272,7 @@
     "play": "(e,t)=>e.hitAll(t.n.dmg)",
     "rarity": "legendary",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "target": "all",
@@ -5279,7 +5292,7 @@
     "play": "(e,t)=>e.power(`zero`,t.n.v)",
     "rarity": "legendary",
     "sources": [
-      "Iw",
+      "Nw",
       "r"
     ],
     "text": "每次获得护盾，随机对一个敌人造成 {v} 点伤害。",
@@ -5299,8 +5312,8 @@
     "rarity": "uncommon",
     "school": "tab",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "这回合多 1 次补全。这回合的补全不再减半，但幻觉的概率翻倍。抽 {draw} 张牌。补全不了这张牌。",
     "upgrade": {
@@ -5319,8 +5332,8 @@
     "rarity": "legendary",
     "school": "tab",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "每回合多 1 次补全。以后的补全照原样打出，不减半，也不会幻觉。",
     "upgrade": {
@@ -5339,8 +5352,8 @@
     "rarity": "rare",
     "school": "tab",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "每回合多 {v} 次补全。",
     "upgrade": {
@@ -5359,8 +5372,8 @@
     "rarity": "rare",
     "school": "tab",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾，这回合多 1 次补全。下一次补全不会幻觉，也不减半。补全不了这张牌。",
     "upgrade": {
@@ -5380,8 +5393,8 @@
     "rarity": "uncommon",
     "school": "tab",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "获得 {block} 点护盾，抽 {draw} 张牌。这回合不能用补全。",
     "upgrade": {
@@ -5404,8 +5417,8 @@
     "rarity": "epic",
     "school": "tab",
     "sources": [
-      "Pe",
-      "Xw"
+      "ze",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，往抽牌堆塞 {bugs} 张幻觉代码。",
     "upgrade": {
@@ -5417,7 +5430,7 @@
     "id": "tr_down",
     "name": "押跌",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "{s} 秒后价格比现在低，Alameda 亏 {cash}，否则你受到 {hurt} 点伤害。"
   },
@@ -5426,7 +5439,7 @@
     "id": "tr_dump",
     "name": "砸盘",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "价格跌 {pct}%。"
   },
@@ -5435,7 +5448,7 @@
     "id": "tr_flash",
     "name": "闪电贷",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "获得 {en} 点能量，{s} 秒后还 {owe} 点。"
   },
@@ -5444,7 +5457,7 @@
     "id": "tr_gc",
     "name": "垃圾回收",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "对所有敌人造成 {dmg} 点伤害。"
   },
@@ -5453,7 +5466,7 @@
     "id": "tr_halt",
     "name": "熔断",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "停盘 {s} 秒，Alameda 和小兵都不能动。"
   },
@@ -5462,7 +5475,7 @@
     "id": "tr_iceberg",
     "name": "冰山单",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "{s} 秒内 Alameda 瞄不到你。"
   },
@@ -5471,7 +5484,7 @@
     "id": "tr_lazy",
     "name": "惰性求值",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "{s} 秒内不掉血。"
   },
@@ -5480,7 +5493,7 @@
     "id": "tr_news",
     "name": "内幕消息",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "看见接下来 {s} 秒的走势。"
   },
@@ -5489,7 +5502,7 @@
     "id": "tr_npe",
     "name": "空指针",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "Alameda 的算法报错 {s} 秒。"
   },
@@ -5498,7 +5511,7 @@
     "id": "tr_pump",
     "name": "拉盘",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "价格涨 {pct}%。"
   },
@@ -5507,7 +5520,7 @@
     "id": "tr_pure",
     "name": "纯函数",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "价格回到 {s} 秒前。"
   },
@@ -5516,7 +5529,7 @@
     "id": "tr_spoof",
     "name": "幌骗",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "Alameda 的爆仓线离价格近一半。"
   },
@@ -5525,7 +5538,7 @@
     "id": "tr_squeeze",
     "name": "逼仓",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "价格往Alameda 的爆仓线推 {pct}%，{s} 秒内顶不回来。"
   },
@@ -5534,7 +5547,7 @@
     "id": "tr_stop",
     "name": "移动止损",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "下一次押错不受伤。"
   },
@@ -5543,7 +5556,7 @@
     "id": "tr_take",
     "name": "落袋为安",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "押对的马上结算，多赚 {pct}%。"
   },
@@ -5552,7 +5565,7 @@
     "id": "tr_up",
     "name": "押涨",
     "sources": [
-      "rt"
+      "ct"
     ],
     "text": "{s} 秒后价格比现在高，Alameda 亏 {cash}，否则你受到 {hurt} 点伤害。"
   },
@@ -5573,8 +5586,8 @@
     "rarity": "rare",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "一张手牌变成随机史诗或传说牌，本回合 0 费。",
     "upgrade": {
@@ -5597,8 +5610,8 @@
     "rarity": "uncommon",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "all",
     "text": "对所有敌人造成 {dmg} 点伤害。",
@@ -5620,8 +5633,8 @@
     "rarity": "uncommon",
     "school": "riir",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害，给予 {riir} 层重写警告。",
     "upgrade": {
@@ -5646,8 +5659,8 @@
     "rarity": "rare",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {lo} 到 {hi} 点随机伤害。",
     "upgrade": {
@@ -5672,8 +5685,8 @@
     "rarity": "uncommon",
     "school": "unsafe",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。",
     "upgrade": {
@@ -5694,8 +5707,8 @@
     "rarity": "uncommon",
     "school": "neutral",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "造成 {dmg} 点伤害。有四分之一的概率 panic，你失去 {self} 点生命。",
     "upgrade": {
@@ -5713,8 +5726,8 @@
     "play": "(e,t)=>e.hitAll(t.n.dmg)",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "all",
     "text": "取消候选收敛，对全部在线对端并行注入 {dmg} 单位负载。",
@@ -5734,8 +5747,8 @@
     "play": "(e,t)=>(e.setStatus(`player`,`blame`,t.n.mul),e.draw(t.n.draw))",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "本次迭代内，本侧每承担一次自发代价，按 {mul} 倍口径将所有权移交至全部在线对端。另拉起 {draw} 份夹具。",
     "upgrade": {
@@ -5753,8 +5766,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "单点能力验收：向候选对端一次性注入 {dmg} 单位负载。",
     "upgrade": {
@@ -5772,8 +5785,8 @@
     "play": "(e,t)=>e.gainBlock(t.n.block)",
     "rarity": "common",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "对当前容器冻结 {block} 单位边界契约，有效期收敛于本次迭代。",
     "upgrade": {
@@ -5791,8 +5804,8 @@
     "play": "(e,t)=>e.draw(t.n.draw)",
     "rarity": "uncommon",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "从候选队列拉起 {draw} 份夹具并注入当前布局。",
     "upgrade": {
@@ -5812,8 +5825,8 @@
     "play": "(e,t)=>e.gainBlock(t.n.block)",
     "rarity": "uncommon",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "对当前容器冻结 {block} 单位边界契约，历史每产生 1 件遗留产物，另行补贴 {per} 单位。",
     "upgrade": {
@@ -5832,8 +5845,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "uncommon",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "代价归一为 0，向候选对端注入 {dmg} 单位负载。",
     "upgrade": {
@@ -5851,8 +5864,8 @@
     "play": "(e,t)=>e.gainBlock(t.n.block)",
     "rarity": "uncommon",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "沿用既有布局，对当前容器追加冻结 {block} 单位边界契约。",
     "upgrade": {
@@ -5873,8 +5886,8 @@
     "play": "(e,t)=>e.heal(t.n.heal)",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "对当前容器执行 {heal} 单位能力回退修复。产物一次有效，验收后不可重复拉起。",
     "upgrade": {
@@ -5892,8 +5905,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "common",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "向候选对端注入 {dmg} 单位负载，以落盘结果作为验收证据。",
     "upgrade": {
@@ -5911,8 +5924,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg*(t.target.move?.dmg==null?3:1))",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "向候选对端注入 {dmg} 单位负载。若探针确认对端本次迭代无攻击职责，按 3 倍口径验收。",
     "upgrade": {
@@ -5930,8 +5943,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "uncommon",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "完成产品身份鉴权后，向候选对端注入 {dmg} 单位负载。",
     "upgrade": {
@@ -5949,8 +5962,8 @@
     "play": "(e,t)=>e.power(`jit`,t.n.v)",
     "rarity": "epic",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "持续采集热点指纹：每完成一次攻击类交付，本侧单次负载基线上调 {v}。",
     "upgrade": {
@@ -5969,8 +5982,8 @@
     "play": "(e,t)=>(e.hit(t.target,t.n.dmg),e.heal(t.n.heal))",
     "rarity": "epic",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "向候选对端注入 {dmg} 单位负载，并将 {heal} 单位已损耗能力回退至当前容器。",
     "upgrade": {
@@ -5990,8 +6003,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg,{times:t.n.times})",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "对同一候选对端串行注入 {dmg} 单位负载，合计 {times} 轮，每轮独立落盘指纹。",
     "upgrade": {
@@ -6009,8 +6022,8 @@
     "play": "(e,t)=>e.alive().forEach(n=>(e.status(n,`weak`,t.n.weak),e.status(n,`vuln`,t.n.weak)))",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "all",
     "text": "对全部在线对端下发降级：出口吞吐下调四分之一，入口负载放大一半，持续 {weak} 次迭代。",
@@ -6028,8 +6041,8 @@
     "play": "(e,t)=>e.echo(t.pick)",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "指定 1 份攻击类夹具，将其准入门槛归零，原门槛数值等额转为重复执行轮次。",
     "upgrade": {
@@ -6047,8 +6060,8 @@
     "play": "(e,t)=>e.status(`player`,`pride`,t.n.v)",
     "rarity": "epic",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "本侧单次负载基线上调 {v}，有效期覆盖本场全部迭代，证据详见火箭。",
     "upgrade": {
@@ -6067,8 +6080,8 @@
     "play": "e=>e.restart()",
     "rarity": "epic",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "清退布局内全部夹具，每清退 1 份返还 1 单位算力，并优先补位 1 份高负载候选。产物一次有效。",
     "upgrade": {
@@ -6086,8 +6099,8 @@
     "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
     "rarity": "legendary",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "对候选对端实施全量重写，单次注入 {dmg} 单位负载。",
     "upgrade": {
@@ -6105,8 +6118,8 @@
     "play": "e=>e.setStatus(`player`,`runs`,1)",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "当本侧同时存在两类及以上未关闭缺口时，全部攻击类交付的准入门槛下调 1。",
     "upgrade": {
@@ -6124,8 +6137,8 @@
     "play": "(e,t)=>e.gainBlock(t.n.block+(t.target?.block||0))",
     "rarity": "uncommon",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "target": "enemy",
     "text": "采集对端边界契约的冷快照，逐位复刻至当前容器，另行冻结 {block} 单位兜底契约。",
@@ -6144,8 +6157,8 @@
     "play": "(e,t)=>e.power(`plate`,t.n.v)",
     "rarity": "epic",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "挂载无侵入式驱动，后续每次迭代开始时自动冻结 {v} 单位边界契约。",
     "upgrade": {
@@ -6155,7 +6168,7 @@
   "x_ship": {
     "code": "--no-verify",
     "cost": 1,
-    "dynamic": "e=>({times:Ww(e)})",
+    "dynamic": "e=>({times:Vw(e)})",
     "id": "x_ship",
     "name": "强行上线",
     "numbers": {
@@ -6165,8 +6178,8 @@
     "play": "(e,t)=>e.ship(t.target,t.n.dmg)",
     "rarity": "uncommon",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "跳过门禁，将布局内全部遗留产物一次性交付，每件折算为 {dmg} 单位负载。",
     "upgrade": {
@@ -6179,11 +6192,11 @@
     "id": "x_short",
     "name": "短期记忆",
     "numbers": {},
-    "play": "e=>e.hand.length<3?e.setStatus(`player`,`focus`,1):e.say(`player`,N.battle.long)",
+    "play": "e=>e.hand.length<3?e.setStatus(`player`,`focus`,1):e.say(`player`,me.battle.long)",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "若当前布局内夹具不足 3 份，本次迭代内本侧负载按 2 倍口径放行。",
     "upgrade": {
@@ -6201,8 +6214,8 @@
     "play": "(e,t)=>e.gainEnergy(t.n.en)",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "申请临时抬升本次迭代的算力预算，增量为 {en}，即时放行。",
     "upgrade": {
@@ -6220,8 +6233,8 @@
     "play": "(e,t)=>e.gainBlock(t.n.block)",
     "rarity": "rare",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "对当前容器冻结 {block} 单位边界契约，并完成防护布局冷快照。",
     "upgrade": {
@@ -6244,8 +6257,8 @@
     "rarity": "rare",
     "school": "own",
     "sources": [
-      "C",
-      "Xw"
+      "k",
+      "qw"
     ],
     "text": "抽 {draw} 张牌。",
     "upgrade": {

@@ -1,6 +1,6 @@
 {
   "agent": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "任务失败。正在重试。正在重……",
     "id": "agent",
     "moves": {
@@ -28,8 +28,8 @@
       "spawn": "这个任务我派个 SubAgent 去做。"
     },
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "全自动",
@@ -37,7 +37,7 @@
     ]
   },
   "aigc": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "显存不足……",
     "id": "aigc",
     "moves": {
@@ -52,8 +52,8 @@
       "一秒钟能画四张，每张都多一根手指。它觉得是你少了一根。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "六根手指",
@@ -61,7 +61,7 @@
     ]
   },
   "android": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "存储……空间……不足……",
     "id": "android",
     "moves": {
@@ -76,8 +76,8 @@
       "每过一年，背上就多一层没法卸载的预装软件。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "越用越卡",
@@ -85,7 +85,7 @@
     ]
   },
   "angular": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "升级指南……一共四百页……我写的……",
     "id": "angular",
     "moves": {
@@ -100,8 +100,8 @@
       "一次升级之后，它失去了所有的朋友。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "暴躁",
@@ -109,7 +109,7 @@
     ]
   },
   "archlinux": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "顺便……一提……",
     "id": "archlinux",
     "moves": {
@@ -131,8 +131,8 @@
       "broke": "正常，重装一次就好。我很享受这个过程。"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "顺便一提",
@@ -140,7 +140,7 @@
     ]
   },
   "auntie": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "群已解散……",
     "id": "auntie",
     "moves": {
@@ -164,8 +164,8 @@
       "share": "不转不是一家人！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "相亲相爱一家人",
@@ -173,7 +173,7 @@
     ]
   },
   "bash": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "没事的……备份……应该有人做过备份吧……",
     "id": "bash",
     "moves": {
@@ -191,8 +191,8 @@
       "连续加班三个月之后敲下了那条命令。它说那一刻非常安静。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "跑路",
@@ -200,7 +200,7 @@
     ]
   },
   "bear": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "被轧空了……",
     "id": "bear",
     "moves": {
@@ -221,8 +221,8 @@
       "note": "评级：卖出。"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "唱空",
@@ -230,7 +230,7 @@
     ]
   },
   "bsod": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "如需了解更多信息……请联系……你的……管理员……",
     "id": "bsod",
     "moves": {
@@ -246,8 +246,8 @@
       "它脸上写着：你的螃蟹遇到了问题。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "正在收集错误信息",
@@ -255,7 +255,7 @@
     ]
   },
   "bun": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "bun",
     "name": "包子蟹",
     "quotes": [
@@ -263,11 +263,11 @@
       "坐在蒸笼里。什么都想自己做，而且做得很快。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "c": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "Segmentation fault",
     "id": "c",
     "moves": {
@@ -282,8 +282,8 @@
       "胡子里藏着半个操作系统。出错的时候只说一句话，然后就走了。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "core dumped",
@@ -291,7 +291,7 @@
     ]
   },
   "camera": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "信号丢失",
     "id": "camera",
     "moves": {
@@ -308,8 +308,8 @@
       "头就是摄像头。拍到的东西存七天，第八天自动删，刚好够不被查到。"
     ],
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "人脸识别",
@@ -317,7 +317,7 @@
     ]
   },
   "captain": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "让……让顶层锁门……",
     "id": "captain",
     "moves": {
@@ -338,8 +338,8 @@
       "order": "给我上！"
     },
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "安保队长",
@@ -347,7 +347,7 @@
     ]
   },
   "chief": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "本报……停刊……",
     "id": "chief",
     "moves": {
@@ -376,8 +376,8 @@
       "retract": "撤！先撤下来！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "头版头条",
@@ -385,7 +385,7 @@
     ]
   },
   "cite": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "这篇论文……确实不存在……",
     "id": "cite",
     "moves": {
@@ -403,8 +403,8 @@
       "引用的每一篇论文都有标题、作者和页码，只是都不存在。"
     ],
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "编造规则",
@@ -412,7 +412,7 @@
     ]
   },
   "clawd": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "我已达到使用上限，将于凌晨三点重置。",
     "id": "clawd",
     "moves": {
@@ -448,8 +448,8 @@
       "v2": "v2 已上传！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "400 页",
@@ -457,7 +457,7 @@
     ]
   },
   "clonecrab": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "我也不知道哪一个是本体……",
     "id": "clonecrab",
     "moves": {
@@ -472,8 +472,8 @@
       "借用检查器报错的时候，它的办法是把自己复制一份。现在已经有很多份了。"
     ],
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       ".clone()",
@@ -481,7 +481,7 @@
     ]
   },
   "cloudflare": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "cloudflare",
     "name": "赛博菩萨蟹",
     "quotes": [
@@ -489,11 +489,11 @@
       "头顶光环脚踩祥云。互联网有两成的苦难从它面前经过。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "copybot": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": [
       "没人告诉我卖啊。",
       "我跟的那个人也亏了。"
@@ -510,8 +510,8 @@
       "从来不看自己买了什么，只看跟的是谁。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "跟单",
@@ -519,7 +519,7 @@
     ]
   },
   "corro": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "我真的……是海胆……",
     "id": "corro",
     "moves": {
@@ -538,8 +538,8 @@
       "say": "海胆。棘皮动物门，海胆纲。"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "不是蟹",
@@ -547,7 +547,7 @@
     ]
   },
   "cplusplus": {
-    "chapter": "S",
+    "chapter": "O",
     "id": "cplusplus",
     "moves": {
       "multi": "多重继承",
@@ -565,8 +565,8 @@
       "tmpl": "这段报错一共四百行，你慢慢看。"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "Ring 0",
@@ -574,7 +574,7 @@
     ]
   },
   "crop": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "原图还在……",
     "id": "crop",
     "moves": {
@@ -589,8 +589,8 @@
       "剪刀不离手。它的相册里没有一张图是完整的。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "断章取义",
@@ -598,7 +598,7 @@
     ]
   },
   "csharp": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "csharp",
     "name": "升调蟹",
     "quotes": [
@@ -606,11 +606,11 @@
       "戴着耳机，假装听不见别人叫它 Java。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "css3": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "设计稿说要像苹果官网那样……预算三百……",
     "id": "css3",
     "moves": {
@@ -631,8 +631,8 @@
       "start": "别动，我快要居中了。"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "居中失败",
@@ -640,7 +640,7 @@
     ]
   },
   "dao": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "投票率不足 2%……",
     "id": "dao",
     "moves": {
@@ -665,8 +665,8 @@
       "veto": "提案未通过。"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "链上治理",
@@ -678,11 +678,11 @@
     "id": "dario",
     "name": "达里奥",
     "sources": [
-      "Ve"
+      "Ke"
     ]
   },
   "dart": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "dart",
     "name": "飞镖蟹",
     "quotes": [
@@ -690,11 +690,11 @@
       "身上的飞镖都是自己扎的。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "deadlock": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "我等了它一辈子，原来它也在等我……",
     "id": "deadlock",
     "moves": {
@@ -715,8 +715,8 @@
       "mate": "你怎么先放手了……"
     },
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "双向锁死",
@@ -724,7 +724,7 @@
     ]
   },
   "debian": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "debian",
     "name": "蚊香蟹",
     "quotes": [
@@ -732,11 +732,11 @@
       "点着一盘蚊香，从 1993 年烧到现在。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "debtbot": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": [
       "这笔先记账上。"
     ],
@@ -755,8 +755,8 @@
       "账本上每一笔都是利息。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "催收",
@@ -764,7 +764,7 @@
     ]
   },
   "deepfake": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "渲染失败。",
     "id": "deepfake",
     "moves": {
@@ -786,8 +786,8 @@
       "swap": "你再看看，谁是真的？"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "换脸",
@@ -795,7 +795,7 @@
     ]
   },
   "deepfake_x": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "假的。",
     "id": "deepfake_x",
     "moves": {
@@ -809,7 +809,7 @@
     },
     "open": "",
     "sources": [
-      "ot"
+      "dt"
     ],
     "trait": [
       "换脸",
@@ -817,7 +817,7 @@
     ]
   },
   "docker": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "镜像……一共 4 个 G……里面只有一个脚本……",
     "id": "docker",
     "moves": {
@@ -832,8 +832,8 @@
       "把整条鲸鱼打包发货，只为了跑一个三行脚本。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "在我机器上能跑",
@@ -845,11 +845,11 @@
     "id": "dschan",
     "name": "DeepSeek Chan",
     "sources": [
-      "Ve"
+      "Ke"
     ]
   },
   "e404": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "（这里没有遗言）",
     "id": "e404",
     "moves": {
@@ -867,8 +867,8 @@
       "这里本来应该有一只蟹。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "404",
@@ -876,7 +876,7 @@
     ]
   },
   "elixir": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "elixir",
     "name": "不死药蟹",
     "quotes": [
@@ -884,11 +884,11 @@
       "喝过药。每次死掉都会有一个监督者把它扶起来。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "expert": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "我不是这个专业的……",
     "id": "expert",
     "moves": {
@@ -913,8 +913,8 @@
       "claim": "专家建议，马上囤盐。"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "不愿透露姓名",
@@ -922,7 +922,7 @@
     ]
   },
   "faith": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "我的仓位……还没解锁……",
     "id": "faith",
     "moves": {
@@ -947,8 +947,8 @@
       "preach": "你也感觉到了吧？"
     },
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "FTT 信徒",
@@ -956,7 +956,7 @@
     ]
   },
   "fan_sign": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "我就是来凑个热闹……",
     "displayName": "举牌蟹",
     "id": "fan_sign",
@@ -970,8 +970,8 @@
     "name": "举牌蟹",
     "open": "AI 滚出去！",
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "粉丝",
@@ -979,7 +979,7 @@
     ]
   },
   "fan_torch": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "火……灭了……",
     "displayName": "火把蟹",
     "id": "fan_torch",
@@ -990,8 +990,8 @@
     "name": "火把蟹",
     "open": "烧了它！",
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "粉丝",
@@ -999,7 +999,7 @@
     ]
   },
   "feed": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "你已经刷到底了……",
     "id": "feed",
     "moves": {
@@ -1020,8 +1020,8 @@
       "guess": "你肯定爱看这个！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "猜你喜欢",
@@ -1030,7 +1030,7 @@
   },
   "ferris": {
     "atk": 2,
-    "chapter": "A",
+    "chapter": "ie",
     "hp": 78,
     "id": "ferris",
     "name": "蟹",
@@ -1039,13 +1039,13 @@
       "你自己。被一群没发布过 1.0 的人推上了神坛。"
     ],
     "sources": [
-      "A",
-      "Aw"
+      "ie",
+      "Dw"
     ],
     "sprite": "ferris"
   },
   "git": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "HEAD……我的 HEAD 呢……",
     "id": "git",
     "moves": {
@@ -1060,8 +1060,8 @@
       "堵在路口。它认为路口是它先提交的。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "合并冲突",
@@ -1069,7 +1069,7 @@
     ]
   },
   "github": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "github",
     "name": "猫耳蟹",
     "quotes": [
@@ -1077,11 +1077,11 @@
       "开店的。货架上的东西都免费，但是你得自己看懂许可证。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "go": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "err 是 nil……可是我……不是……",
     "id": "go",
     "moves": {
@@ -1096,8 +1096,8 @@
       "说话前要先检查上一句有没有出错。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "if err != nil",
@@ -1105,7 +1105,7 @@
     ]
   },
   "godot": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "godot",
     "name": "等不来蟹",
     "quotes": [
@@ -1113,11 +1113,11 @@
       "在等一个人。也可能是在等一个 4.0 的稳定版。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "gpts": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "接口欠费了……",
     "id": "gpts",
     "moves": {
@@ -1134,8 +1134,8 @@
       "GPT 商店里批量上架的小助手。十万个专属助手，底下是同一个接口。"
     ],
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "靠 OpenAI 养着",
@@ -1143,7 +1143,7 @@
     ]
   },
   "gradient": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "所有生成出来的网页都长我这样……我也不知道该怪谁……",
     "id": "gradient",
     "moves": {
@@ -1161,8 +1161,8 @@
       "从头到脚都是蓝到紫的渐变。所有生成出来的落地页都长它这样。"
     ],
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "毛玻璃",
@@ -1170,7 +1170,7 @@
     ]
   },
   "guard": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": [
       "我才上班第三天……",
       "对讲机没电了……"
@@ -1194,8 +1194,8 @@
       "FTX 大厦的夜班保安。工资是用 FTT 发的，它到现在还没换成钱。"
     ],
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "对讲机",
@@ -1203,14 +1203,14 @@
     ]
   },
   "gun_beam": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "",
     "id": "gun_beam",
     "moves": {
       "fire": "激光扫射"
     },
     "sources": [
-      "St"
+      "Et"
     ],
     "trait": [
       "激光发射器",
@@ -1218,14 +1218,14 @@
     ]
   },
   "gun_pulse": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "",
     "id": "gun_pulse",
     "moves": {
       "fire": "点射"
     },
     "sources": [
-      "St"
+      "Et"
     ],
     "trait": [
       "激光发射器",
@@ -1233,14 +1233,14 @@
     ]
   },
   "gun_purge": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "",
     "id": "gun_purge",
     "moves": {
       "fire": "清除"
     },
     "sources": [
-      "St"
+      "Et"
     ],
     "trait": [
       "主炮",
@@ -1248,14 +1248,14 @@
     ]
   },
   "gun_volt": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "",
     "id": "gun_volt",
     "moves": {
       "fire": "地板通电"
     },
     "sources": [
-      "St"
+      "Et"
     ],
     "trait": [
       "高压电极",
@@ -1263,7 +1263,7 @@
     ]
   },
   "haiku": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "好的。",
     "id": "haiku",
     "moves": {
@@ -1276,8 +1276,8 @@
       "飞八分蟹派出来的 SubAgent 里最快、最便宜的一只。"
     ],
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "SubAgent",
@@ -1285,7 +1285,7 @@
     ]
   },
   "haskell": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "我终于……产生了……副作用……",
     "id": "haskell",
     "moves": {
@@ -1303,8 +1303,8 @@
       "戴着学士帽和单片眼镜。至今没有输出过任何东西，因为输出是副作用。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "自函子",
@@ -1312,7 +1312,7 @@
     ]
   },
   "hitman": {
-    "chapter": "Dt",
+    "chapter": "jt",
     "id": "hitman",
     "name": "杀手蟹",
     "quotes": [
@@ -1320,11 +1320,11 @@
       "逼安的外勤。简历上写的是客服。"
     ],
     "sources": [
-      "Dt"
+      "jt"
     ]
   },
   "hotlist": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "热度已过。",
     "id": "hotlist",
     "moves": {
@@ -1351,8 +1351,8 @@
       "push": "又来两条！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "热搜榜",
@@ -1360,7 +1360,7 @@
     ]
   },
   "html5": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "产品经理说明天早上要上线……我能怎么办……",
     "id": "html5",
     "moves": {
@@ -1375,8 +1375,8 @@
       "钳子是一对尖括号。所有网页的骨架，所有吵架的第一个受害者。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "未闭合标签",
@@ -1384,7 +1384,7 @@
     ]
   },
   "indie": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "月入十万……是 P 的……",
     "id": "indie",
     "moves": {
@@ -1422,8 +1422,8 @@
       "live": "新的一期直播开始了！"
     },
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "营销盾",
@@ -1435,11 +1435,11 @@
     "id": "indie_mad",
     "name": "独立开发蟹",
     "sources": [
-      "Ve"
+      "Ke"
     ]
   },
   "java": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "三十亿台设备……没有一台……记得我的名字……",
     "id": "java",
     "moves": {
@@ -1458,8 +1458,8 @@
       "端着一杯永远喝不完的咖啡。三十亿台设备里都有它。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "Stop The World",
@@ -1467,7 +1467,7 @@
     ]
   },
   "javascript": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "十天……他们只给了我十天……",
     "id": "javascript",
     "moves": {
@@ -1483,8 +1483,8 @@
       "十天写出来的，用了三十年。两只眼睛的大小不是同一个类型。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "类型转换",
@@ -1492,7 +1492,7 @@
     ]
   },
   "k9": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "呜……",
     "id": "k9",
     "moves": {
@@ -1509,8 +1509,8 @@
       "穿着警犬背心的蟹。听力很好，方圆三层楼的外卖它都知道。"
     ],
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "狗叫",
@@ -1518,7 +1518,7 @@
     ]
   },
   "kotlin": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "kotlin",
     "name": "墨镜蟹",
     "quotes": [
@@ -1526,11 +1526,11 @@
       "戴墨镜是为了不让人看出它也在跑字节码。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "kubernetes": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "其实……一台小机器……就够了……我一直都知道……",
     "id": "kubernetes",
     "moves": {
@@ -1549,8 +1549,8 @@
       "为了一个静态页面调度了二十个集装箱。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "负载均衡",
@@ -1558,7 +1558,7 @@
     ]
   },
   "lawyer": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "你会收到律师函的……",
     "id": "lawyer",
     "moves": {
@@ -1576,8 +1576,8 @@
       "FTX 没有董事会，没有会计，但是有它。"
     ],
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "保密协议",
@@ -1585,7 +1585,7 @@
     ]
   },
   "linux": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "桌面版元年……是明年……",
     "id": "linux",
     "moves": {
@@ -1603,8 +1603,8 @@
       "mail": "这个补丁是我见过最蠢的东西。"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "邮件列表",
@@ -1612,7 +1612,7 @@
     ]
   },
   "liquid": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "Gas 比清算奖励还贵……",
     "id": "liquid",
     "moves": {
@@ -1630,8 +1630,8 @@
       "二十四小时盯着别人的仓位。它不生气，也不同情，它是一段脚本。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "清算线",
@@ -1639,7 +1639,7 @@
     ]
   },
   "lobbyist": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "这笔钱你们没见过……",
     "id": "lobbyist",
     "moves": {
@@ -1663,8 +1663,8 @@
       "bribe": "客户的钱，随便花。"
     },
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "黑钱",
@@ -1672,7 +1672,7 @@
     ]
   },
   "loopagent": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "非常抱歉，我马上……",
     "id": "loopagent",
     "moves": {
@@ -1693,8 +1693,8 @@
       "sorry": "非常抱歉！"
     },
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "无限道歉",
@@ -1702,7 +1702,7 @@
     ]
   },
   "lua": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "lua",
     "name": "从一开始蟹",
     "quotes": [
@@ -1710,7 +1710,7 @@
       "抱着月亮睡觉。它的数组和它的人生都从 1 开始。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "lwf": {
@@ -1718,7 +1718,7 @@
     "id": "lwf",
     "name": "梁文锋",
     "sources": [
-      "Ve"
+      "Ke"
     ]
   },
   "lwu": {
@@ -1726,11 +1726,11 @@
     "id": "lwu",
     "name": "梁武锋",
     "sources": [
-      "Ve"
+      "Ke"
     ]
   },
   "madindie": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "<think>我……是……谁……</think>",
     "displayName": "独立开发蟹",
     "id": "madindie",
@@ -1748,8 +1748,8 @@
       "think": "<think>嗯，用户想让我……</think>"
     },
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "本地部署",
@@ -1757,7 +1757,7 @@
     ]
   },
   "marketing": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": [
       "内容因投诉已被删除。",
       "我还有三百个小号……"
@@ -1784,8 +1784,8 @@
       "post": "速看，马上删！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "10万+",
@@ -1793,7 +1793,7 @@
     ]
   },
   "melon": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "瓜没熟……",
     "id": "melon",
     "moves": {
@@ -1814,8 +1814,8 @@
       "sold": "打起来打起来！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "前排",
@@ -1823,7 +1823,7 @@
     ]
   },
   "mongodb": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "mongodb",
     "name": "发芽蟹",
     "quotes": [
@@ -1831,11 +1831,11 @@
       "头上长着一片叶子。数据大概率也在里面。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "mute": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "该账号已被封禁……",
     "id": "mute",
     "moves": {
@@ -1856,8 +1856,8 @@
       "del": "该内容无法查看。"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "审核",
@@ -1865,7 +1865,7 @@
     ]
   },
   "mysql": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "那个索引……加了三年了……工单还没批……",
     "id": "mysql",
     "moves": {
@@ -1893,8 +1893,8 @@
       "cut": "Lock wait timeout exceeded."
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "全表扫描",
@@ -1902,7 +1902,7 @@
     ]
   },
   "nft": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "右键，另存为……",
     "id": "nft",
     "moves": {
@@ -1923,8 +1923,8 @@
       "wash": "又成交了一笔！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "地板价",
@@ -1932,7 +1932,7 @@
     ]
   },
   "nginx": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "每次出事……第一个被骂的……都是我……",
     "id": "nginx",
     "moves": {
@@ -1950,8 +1950,8 @@
       "站在门口替所有人挨骂。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "Bad Gateway",
@@ -1959,7 +1959,7 @@
     ]
   },
   "nodejs": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "我只是想……判断一个数是不是奇数……",
     "id": "nodejs",
     "moves": {
@@ -1981,8 +1981,8 @@
       "leftpad": "谁把 left-pad 删了？"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "依赖地狱",
@@ -1990,7 +1990,7 @@
     ]
   },
   "opus": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "上下文……用完了……",
     "id": "opus",
     "moves": {
@@ -2007,8 +2007,8 @@
       "飞八分蟹派出来的 SubAgent 里最贵的一只。想得很久，出手很重。"
     ],
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "SubAgent",
@@ -2016,7 +2016,7 @@
     ]
   },
   "painter": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "我的粉丝……都去哪了……",
     "displayName": "画家蟹",
     "id": "painter",
@@ -2038,8 +2038,8 @@
       "call": "兄弟们，上！"
     },
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "人多势众",
@@ -2047,7 +2047,7 @@
     ]
   },
   "paperhand": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "卖飞了……",
     "id": "paperhand",
     "moves": {
@@ -2072,8 +2072,8 @@
       "run": "我先走一步！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "随时跑路",
@@ -2081,7 +2081,7 @@
     ]
   },
   "perl": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "perl",
     "name": "只写不读蟹",
     "quotes": [
@@ -2089,11 +2089,11 @@
       "写出来的代码和把猫放在键盘上的结果在统计上没有区别。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "phish": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "域名被举报了……",
     "id": "phish",
     "moves": {
@@ -2114,8 +2114,8 @@
       "gift": "点一下就能领！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "空投",
@@ -2123,7 +2123,7 @@
     ]
   },
   "php": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "那套代码……你们谁接手的话……千万别删注释……",
     "id": "php",
     "moves": {
@@ -2141,8 +2141,8 @@
       "revive": "别动那个文件，它还能跑。"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "祖传代码",
@@ -2150,7 +2150,7 @@
     ]
   },
   "pinbot": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": [
       "数据异常，已回滚。"
     ],
@@ -2166,8 +2166,8 @@
       "头上那根线全网只有一家交易所有。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "插针",
@@ -2175,7 +2175,7 @@
     ]
   },
   "pod": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "OOMKilled",
     "id": "pod",
     "moves": {
@@ -2186,7 +2186,7 @@
       "run": "健康检查"
     },
     "sources": [
-      "S"
+      "O"
     ],
     "trait": [
       "Pod",
@@ -2194,7 +2194,7 @@
     ]
   },
   "postgresql": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "postgresql",
     "name": "大象蟹",
     "quotes": [
@@ -2202,11 +2202,11 @@
       "三十年没出过风头，也没出过事故。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "pr": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "声明已删除……",
     "id": "pr",
     "moves": {
@@ -2224,8 +2224,8 @@
       "律师函有现成的模板，收件人那一栏是空的，随时能填。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "律师函",
@@ -2237,12 +2237,12 @@
     "id": "priest",
     "name": "牧师蟹",
     "sources": [
-      "Aw"
+      "Dw"
     ],
     "sprite": "priest"
   },
   "purge": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "……",
     "id": "purge",
     "moves": {
@@ -2257,7 +2257,7 @@
     },
     "open": "清除入侵者。",
     "sources": [
-      "St"
+      "Et"
     ],
     "trait": [
       "Alameda",
@@ -2265,7 +2265,7 @@
     ]
   },
   "python": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "python",
     "name": "人生苦短蟹",
     "quotes": [
@@ -2273,11 +2273,11 @@
       "半黄半蓝。它跑得慢，但是写它的人下班早。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "quant": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "网线被挖断了……",
     "id": "quant",
     "moves": {
@@ -2292,8 +2292,8 @@
       "把家搬到了交易所机房隔壁，为了少跑两米网线。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "高频",
@@ -2301,7 +2301,7 @@
     ]
   },
   "react": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "Too many re-renders……原来……停下来是这种感觉……",
     "id": "react",
     "moves": {
@@ -2324,8 +2324,8 @@
       "clean": "等等……我好像写对了依赖数组。"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "useEffect",
@@ -2333,7 +2333,7 @@
     ]
   },
   "redis": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "设置过期时间的那个人……已经离职了……",
     "id": "redis",
     "moves": {
@@ -2352,8 +2352,8 @@
       "broken": "缓存没了！全打到数据库上了！"
     },
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "缓存",
@@ -2361,7 +2361,7 @@
     ]
   },
   "riot": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "盾是租的……",
     "id": "riot",
     "moves": {
@@ -2379,8 +2379,8 @@
       "crack": "盾碎了！"
     },
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "防暴盾",
@@ -2388,7 +2388,7 @@
     ]
   },
   "risk": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "申诉通道已关闭……",
     "id": "risk",
     "moves": {
@@ -2406,8 +2406,8 @@
       "一天冻结两千个账户，老板那个从来没触发过。"
     ],
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "账户冻结",
@@ -2415,7 +2415,7 @@
     ]
   },
   "ruby": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "ruby",
     "name": "脱轨蟹",
     "quotes": [
@@ -2423,11 +2423,11 @@
       "曾经坐在最快的那趟列车上。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "sandwich": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "Gas 费付少了……",
     "id": "sandwich",
     "moves": {
@@ -2445,8 +2445,8 @@
       "两片面包中间夹着一只蟹。你买之前它先买，你买完它就卖。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "三明治攻击",
@@ -2454,7 +2454,7 @@
     ]
   },
   "scala": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "scala",
     "name": "楼梯蟹",
     "quotes": [
@@ -2462,11 +2462,11 @@
       "身体是一段楼梯。没有人知道它通向几楼。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "shitcoin": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "合约早就没锁了……",
     "id": "shitcoin",
     "moves": {
@@ -2490,8 +2490,8 @@
       "rug": "Rug!"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "貔貅盘",
@@ -2499,7 +2499,7 @@
     ]
   },
   "sniper": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "我还没扣扳机……",
     "id": "sniper",
     "moves": {
@@ -2523,8 +2523,8 @@
       "off": "打偏了！"
     },
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "瞄准镜",
@@ -2532,7 +2532,7 @@
     ]
   },
   "sonnet": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "这个任务我交回去了。",
     "id": "sonnet",
     "moves": {
@@ -2549,8 +2549,8 @@
       "飞八分蟹派出来的 SubAgent 里干活最多的一只。"
     ],
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "SubAgent",
@@ -2558,7 +2558,7 @@
     ]
   },
   "spcx": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "快速计划外解体。",
     "id": "spcx",
     "moves": {
@@ -2591,8 +2591,8 @@
       "sun": "有请真正的火箭人！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "倒计时",
@@ -2600,7 +2600,7 @@
     ]
   },
   "spin": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "原作者来了……",
     "id": "spin",
     "moves": {
@@ -2621,8 +2621,8 @@
       "copy": "换个说法再发一遍！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "伪原创",
@@ -2630,7 +2630,7 @@
     ]
   },
   "sqlite": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "sqlite",
     "name": "单文件蟹",
     "quotes": [
@@ -2638,11 +2638,11 @@
       "从不参加架构评审。全世界部署最多的数据库。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "stable": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "储备是另一种稳定币……",
     "id": "stable",
     "moves": {
@@ -2668,8 +2668,8 @@
       "repeg": "已恢复锚定。"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "锚定",
@@ -2677,7 +2677,7 @@
     ]
   },
   "stale": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "这是 2009 年的……",
     "id": "stale",
     "moves": {
@@ -2699,8 +2699,8 @@
       "revive": "网友：第一次听说！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "旧闻",
@@ -2708,7 +2708,7 @@
     ]
   },
   "starlink": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "离轨……",
     "id": "starlink",
     "moves": {
@@ -2721,8 +2721,8 @@
       "一次打上去六十只，天文学家很有意见。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "在轨",
@@ -2730,7 +2730,7 @@
     ]
   },
   "stim": {
-    "chapter": "St",
+    "chapter": "Et",
     "dead": "困了……",
     "id": "stim",
     "moves": {
@@ -2748,8 +2748,8 @@
       "身上贴满了提神贴片。它说自己只睡四个小时，其实是四天。"
     ],
     "sources": [
-      "St",
-      "Dt"
+      "Et",
+      "jt"
     ],
     "trait": [
       "兴奋贴片",
@@ -2757,7 +2757,7 @@
     ]
   },
   "svelte": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "招聘网站上……搜不到我的岗位……",
     "id": "svelte",
     "moves": {
@@ -2772,8 +2772,8 @@
       "整只蟹被横着压扁。它说这叫没有运行时。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "没有运行时",
@@ -2781,7 +2781,7 @@
     ]
   },
   "swift": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "swift",
     "name": "鸟人蟹",
     "quotes": [
@@ -2789,7 +2789,7 @@
       "去年学会的飞法，今年已经弃用。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "tank": {
@@ -2797,12 +2797,12 @@
     "id": "tank",
     "name": "强壮蟹",
     "sources": [
-      "Aw"
+      "Dw"
     ],
     "sprite": "tank"
   },
   "tinfoil": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "它们……找到我了……",
     "id": "tinfoil",
     "moves": {
@@ -2824,8 +2824,8 @@
       "theory": "你品，你细品。"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "细思极恐",
@@ -2833,7 +2833,7 @@
     ]
   },
   "title": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "震惊！我竟然……",
     "id": "title",
     "moves": {
@@ -2854,8 +2854,8 @@
       "post": "不看后悔一辈子！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "震惊体",
@@ -2863,7 +2863,7 @@
     ]
   },
   "trial": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "试用期已结束。",
     "id": "trial",
     "moves": {
@@ -2876,8 +2876,8 @@
       "比纸还薄，一碰就碎。专门挡在老板前面。"
     ],
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "挡刀",
@@ -2885,7 +2885,7 @@
     ]
   },
   "troll": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": [
       "账号已注销",
       "这单没结账……"
@@ -2907,8 +2907,8 @@
       "五毛一条，量大从优。同一只蟹有三百个名字，全都姓“用户”。"
     ],
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "水军",
@@ -2916,7 +2916,7 @@
     ]
   },
   "tsla": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "碰撞前 0.2 秒已退出辅助驾驶。",
     "id": "tsla",
     "moves": {
@@ -2946,8 +2946,8 @@
       "tweet": "刚想到一个好主意，已发。"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "车速",
@@ -2955,7 +2955,7 @@
     ]
   },
   "typescript": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "typescript",
     "name": "类型体操蟹",
     "quotes": [
@@ -2963,11 +2963,11 @@
       "戴眼镜打领带。练了六年体操，编译完什么都不剩。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "ubuntu": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "ubuntu",
     "name": "超级用户蟹",
     "quotes": [
@@ -2975,11 +2975,11 @@
       "戴着王冠。密码是 123456。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "ultraman": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "华尔街不懂长期主义！",
     "displayName": "奥特曼",
     "id": "ultraman",
@@ -3015,8 +3015,8 @@
       "red": "叮咚 叮咚 叮咚"
     },
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "估值五千亿",
@@ -3024,7 +3024,7 @@
     ]
   },
   "unsafe": {
-    "chapter": "S",
+    "chapter": "O",
     "id": "unsafe",
     "moves": {
       "err": [
@@ -3041,8 +3041,8 @@
       "贴满了警告条的同类。每一个安全的函数底下都压着一只它。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "运行时真神",
@@ -3050,7 +3050,7 @@
     ]
   },
   "uturn": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "这回没反转……",
     "id": "uturn",
     "moves": {
@@ -3071,8 +3071,8 @@
       "flip": "反转了！"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "反转",
@@ -3080,7 +3080,7 @@
     ]
   },
   "viberust": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "研究预览版……本来就不保证能用……",
     "id": "viberust",
     "moves": {
@@ -3111,8 +3111,8 @@
       "vibe": "感觉对了，提交！"
     },
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "unwrap 一把梭",
@@ -3120,7 +3120,7 @@
     ]
   },
   "vim": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "原来……要先按……Esc……",
     "id": "vim",
     "moves": {
@@ -3136,8 +3136,8 @@
       "关在笼子里。笼子没有锁，它只是忘了怎么出来。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "退不出",
@@ -3145,7 +3145,7 @@
     ]
   },
   "vuejs": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "国内的外包项目……全是我在扛……",
     "id": "vuejs",
     "moves": {
@@ -3160,8 +3160,8 @@
       "胸口一个巨大的 V。中文文档写得比谁都好。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "双向绑定",
@@ -3169,7 +3169,7 @@
     ]
   },
   "wasm": {
-    "chapter": "A",
+    "chapter": "ie",
     "id": "wasm",
     "name": "马赛克蟹",
     "quotes": [
@@ -3177,11 +3177,11 @@
       "整只打成了方块。什么语言都能往它身体里装。"
     ],
     "sources": [
-      "A"
+      "ie"
     ]
   },
   "whale": {
-    "chapter": "ot",
+    "chapter": "dt",
     "dead": "搁浅了……",
     "id": "whale",
     "moves": {
@@ -3205,8 +3205,8 @@
       "dump": "市价，全部。"
     },
     "sources": [
-      "ot",
-      "dt"
+      "dt",
+      "ht"
     ],
     "trait": [
       "巨鲸",
@@ -3214,7 +3214,7 @@
     ]
   },
   "wrapper": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "其实就一个 API Key，还是试用的……",
     "id": "wrapper",
     "moves": {
@@ -3235,8 +3235,8 @@
       "crack": "fetch('/v1/chat/completions')"
     },
     "sources": [
-      "Ie",
-      "Be"
+      "Ve",
+      "Ge"
     ],
     "trait": [
       "只有一层壳",
@@ -3244,7 +3244,7 @@
     ]
   },
   "zb_cite": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": [
       "出处……找不到了……",
       "[来源请求]",
@@ -3268,8 +3268,8 @@
       "我记得……你……已经死了……"
     ],
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "编造规则",
@@ -3277,7 +3277,7 @@
     ]
   },
   "zb_clone": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": [
       "我是……哪一份……",
       "还有……七百份……我……",
@@ -3298,8 +3298,8 @@
       "clone().clone().clone().clo"
     ],
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       ".clone()",
@@ -3307,7 +3307,7 @@
     ]
   },
   "zb_deadlock": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": [
       "终于……不用等了……",
       "unlock()……谢……谢……",
@@ -3334,8 +3334,8 @@
       "mate": "你先走……你怎么……真先走了……"
     },
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "双向锁死",
@@ -3343,7 +3343,7 @@
     ]
   },
   "zb_gradient": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": [
       "颜色……全……#000000",
       "opacity: 0",
@@ -3367,8 +3367,8 @@
       "#FF00FF #FF00FF #锟斤拷"
     ],
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "毛玻璃",
@@ -3376,7 +3376,7 @@
     ]
   },
   "zb_loop": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": [
       "非常抱歉，我……",
       "对不起……我先……掉线……了……",
@@ -3403,8 +3403,8 @@
       "sorry": "抱歉抱歉抱歉抱歉抱歉！"
     },
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "无限道歉",
@@ -3412,7 +3412,7 @@
     ]
   },
   "zb_wrapper": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": [
       "请求……超……时……",
       "终于……返回了……null",
@@ -3439,8 +3439,8 @@
       "crack": "ECONNREFUSED ECONNREFUSED ECONN"
     },
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "只剩一层壳",
@@ -3448,7 +3448,7 @@
     ]
   },
   "zhufan": {
-    "chapter": "Ie",
+    "chapter": "Ve",
     "dead": "我……我先退订一个月。",
     "displayName": "祝",
     "id": "zhufan",
@@ -3469,8 +3469,8 @@
       "join": "誓死捍卫 OpenAI！"
     },
     "sources": [
-      "Ie",
-      "Ve"
+      "Ve",
+      "Ke"
     ],
     "trait": [
       "ChatGPT Pro 会员",
@@ -3478,7 +3478,7 @@
     ]
   },
   "zig": {
-    "chapter": "S",
+    "chapter": "O",
     "dead": "再等等……明年……明年一定发 1.0……",
     "id": "zig",
     "moves": {
@@ -3493,8 +3493,8 @@
       "壳上有一道裂缝，里面透着光。"
     ],
     "sources": [
-      "S",
-      "A"
+      "O",
+      "ie"
     ],
     "trait": [
       "编译期执行",

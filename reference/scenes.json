@@ -72,10 +72,10 @@
         }
       ]
     ],
-    "path": "f.intro",
+    "path": "v.intro",
     "play": "intro",
     "scene": 16,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [],
@@ -117,10 +117,10 @@
         }
       ]
     ],
-    "path": "f.react_before",
+    "path": "v.react_before",
     "play": null,
     "scene": null,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [
@@ -165,10 +165,10 @@
         "风吹过水泥地。地面非常平整。"
       ]
     ],
-    "path": "f.ruins",
+    "path": "v.ruins",
     "play": null,
     "scene": 15,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [],
@@ -225,10 +225,10 @@
         }
       ]
     ],
-    "path": "f.k8s_before",
+    "path": "v.k8s_before",
     "play": null,
     "scene": null,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [
@@ -279,10 +279,10 @@
         "它把舵交给你，然后去睡觉了。这是它四年来第一次没有带手机。"
       ]
     ],
-    "path": "f.k8s_after",
+    "path": "v.k8s_after",
     "play": null,
     "scene": 9,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [],
@@ -316,10 +316,10 @@
         }
       ]
     ],
-    "path": "f.arch_before",
+    "path": "v.arch_before",
     "play": null,
     "scene": null,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [
@@ -349,10 +349,10 @@
         "通往祭坛的门打开了。门上用很小的字写着：本模块由 unsafe 实现。"
       ]
     ],
-    "path": "f.arch_after",
+    "path": "v.arch_after",
     "play": null,
     "scene": 10,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [
@@ -381,10 +381,10 @@
         "信徒没说过底下是这样的。"
       ]
     ],
-    "path": "f.altar",
+    "path": "v.altar",
     "play": null,
     "scene": 3,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [],
@@ -429,10 +429,10 @@
         }
       ]
     ],
-    "path": "f.cpp_before",
+    "path": "v.cpp_before",
     "play": null,
     "scene": null,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [
@@ -530,10 +530,10 @@
         }
       ]
     ],
-    "path": "f.encore",
+    "path": "v.encore",
     "play": "encore",
     "scene": 16,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [
@@ -596,77 +596,77 @@
         "你在一片海滩上，用编程语言的优劣殴打了一只海胆。"
       ]
     ],
-    "path": "f.corro_after",
+    "path": "v.corro_after",
     "play": null,
     "scene": 15,
-    "source": "f"
+    "source": "v"
   },
   {
     "cast": [],
     "id": "bun",
     "lines": [],
-    "path": "p.bun",
+    "path": "y.bun",
     "play": null,
     "scene": 0,
-    "source": "p"
+    "source": "y"
   },
   {
     "cast": [],
     "id": "wasm",
     "lines": [],
-    "path": "p.wasm",
+    "path": "y.wasm",
     "play": null,
     "scene": 0,
-    "source": "p"
+    "source": "y"
   },
   {
     "cast": [],
     "id": "sqlite",
     "lines": [],
-    "path": "p.sqlite",
+    "path": "y.sqlite",
     "play": null,
     "scene": 1,
-    "source": "p"
+    "source": "y"
   },
   {
     "cast": [],
     "id": "cloudflare",
     "lines": [],
-    "path": "p.cloudflare",
+    "path": "y.cloudflare",
     "play": null,
     "scene": 13,
-    "source": "p"
+    "source": "y"
   },
   {
     "cast": [],
     "id": "github",
     "lines": [],
-    "path": "p.github",
+    "path": "y.github",
     "play": null,
     "scene": 14,
-    "source": "p"
+    "source": "y"
   },
   {
     "cast": [],
     "id": "lua",
     "lines": [],
-    "path": "p.lua",
+    "path": "y.lua",
     "play": null,
     "scene": 2,
-    "source": "p"
+    "source": "y"
   },
   {
     "cast": [],
     "id": "postgresql",
     "lines": [],
-    "path": "p.postgresql",
+    "path": "y.postgresql",
     "play": null,
     "scene": 2,
-    "source": "p"
+    "source": "y"
   },
   {
     "cast": [],
-    "id": "x",
+    "id": "D",
     "lines": [
       [
         "",
@@ -685,10 +685,10 @@
         "进程已退出，退出码 101。"
       ]
     ],
-    "path": "x",
+    "path": "D",
     "play": null,
     "scene": null,
-    "source": "x"
+    "source": "D"
   },
   {
     "cast": [],
@@ -703,10 +703,10 @@
         "倒下就要从头再来，只留下最深到过第几层。"
       ]
     ],
-    "path": "M.unlock",
+    "path": "P.unlock",
     "play": null,
     "scene": null,
-    "source": "M"
+    "source": "P"
   },
   {
     "cast": [
@@ -772,10 +772,10 @@
         }
       ]
     ],
-    "path": "N.intro",
+    "path": "me.intro",
     "play": "zhu",
     "scene": 117,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [
@@ -804,73 +804,73 @@
         "警戒线后面有什么东西动了一下，又缩了回去。它好像不想看见你。"
       ]
     ],
-    "path": "N.altar",
+    "path": "me.altar",
     "play": null,
     "scene": 3,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
     "id": "bun",
     "lines": [],
-    "path": "N.friends.bun",
+    "path": "me.friends.bun",
     "play": null,
     "scene": 0,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
     "id": "wasm",
     "lines": [],
-    "path": "N.friends.wasm",
+    "path": "me.friends.wasm",
     "play": null,
     "scene": 0,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
     "id": "sqlite",
     "lines": [],
-    "path": "N.friends.sqlite",
+    "path": "me.friends.sqlite",
     "play": null,
     "scene": 1,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
     "id": "cloudflare",
     "lines": [],
-    "path": "N.friends.cloudflare",
+    "path": "me.friends.cloudflare",
     "play": null,
     "scene": 13,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
     "id": "github",
     "lines": [],
-    "path": "N.friends.github",
+    "path": "me.friends.github",
     "play": null,
     "scene": 14,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
     "id": "lua",
     "lines": [],
-    "path": "N.friends.lua",
+    "path": "me.friends.lua",
     "play": null,
     "scene": 2,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
     "id": "postgresql",
     "lines": [],
-    "path": "N.friends.postgresql",
+    "path": "me.friends.postgresql",
     "play": null,
     "scene": 2,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [
@@ -918,10 +918,10 @@
         "您的 Pro 已续费。"
       ]
     ],
-    "path": "N.ending",
+    "path": "me.ending",
     "play": "zhu",
     "scene": 117,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
@@ -940,14 +940,14 @@
         "没有一行代码被人看过。"
       ]
     ],
-    "path": "N.over",
+    "path": "me.over",
     "play": null,
     "scene": null,
-    "source": "N"
+    "source": "me"
   },
   {
     "cast": [],
-    "id": "ue",
+    "id": "he",
     "lines": [
       [
         "终于你带着 Rust 教徒们的希望，",
@@ -962,10 +962,10 @@
         "当然也有 Rust... "
       ]
     ],
-    "path": "ue",
+    "path": "he",
     "play": null,
     "scene": null,
-    "source": "ue"
+    "source": "he"
   },
   {
     "cast": [
@@ -1041,10 +1041,10 @@
         }
       ]
     ],
-    "path": "Ce.opening",
+    "path": "Oe.opening",
     "play": "ch2",
     "scene": 16,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [
@@ -1141,10 +1141,10 @@
         "于是，你带着失业的人们的希望，再次踏上了征途。"
       ]
     ],
-    "path": "Ce.prologue",
+    "path": "Oe.prologue",
     "play": null,
     "scene": 27,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [],
@@ -1179,10 +1179,10 @@
         }
       ]
     ],
-    "path": "Ce.indie_before",
+    "path": "Oe.indie_before",
     "play": null,
     "scene": null,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [
@@ -1221,10 +1221,10 @@
         "直播间的人数从 12.8 万掉到了 3。剩下三个是它的小号。"
       ]
     ],
-    "path": "Ce.indie_after",
+    "path": "Oe.indie_after",
     "play": null,
     "scene": 23,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [],
@@ -1255,10 +1255,10 @@
         }
       ]
     ],
-    "path": "Ce.viberust_before",
+    "path": "Oe.viberust_before",
     "play": null,
     "scene": null,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [
@@ -1283,10 +1283,10 @@
         "原来烂不烂跟语言没关系..."
       ]
     ],
-    "path": "Ce.viberust_after",
+    "path": "Oe.viberust_after",
     "play": null,
     "scene": 24,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [],
@@ -1308,10 +1308,10 @@
         }
       ]
     ],
-    "path": "Ce.agent_before",
+    "path": "Oe.agent_before",
     "play": null,
     "scene": null,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [],
@@ -1336,10 +1336,10 @@
         "行了你赶紧滚吧，下次我会考虑使用 Rust 重构 Claude Code 的。"
       ]
     ],
-    "path": "Ce.agent_rescue",
+    "path": "Oe.agent_rescue",
     "play": null,
     "scene": null,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [],
@@ -1395,59 +1395,59 @@
         }
       ]
     ],
-    "path": "Ce.ultraman_before",
+    "path": "Oe.ultraman_before",
     "play": null,
     "scene": null,
-    "source": "Ce"
+    "source": "Oe"
   },
   {
     "cast": [],
     "id": "css3",
     "lines": [],
-    "path": "Ee.css3",
+    "path": "je.css3",
     "play": null,
     "scene": 27,
-    "source": "Ee"
+    "source": "je"
   },
   {
     "cast": [],
     "id": "php",
     "lines": [],
-    "path": "Ee.php",
+    "path": "je.php",
     "play": null,
     "scene": 17,
-    "source": "Ee"
+    "source": "je"
   },
   {
     "cast": [],
     "id": "react",
     "lines": [],
-    "path": "Ee.react",
+    "path": "je.react",
     "play": null,
     "scene": 18,
-    "source": "Ee"
+    "source": "je"
   },
   {
     "cast": [],
     "id": "cplusplus",
     "lines": [],
-    "path": "Ee.cplusplus",
+    "path": "je.cplusplus",
     "play": null,
     "scene": 19,
-    "source": "Ee"
+    "source": "je"
   },
   {
     "cast": [],
     "id": "kubernetes",
     "lines": [],
-    "path": "Ee.kubernetes",
+    "path": "je.kubernetes",
     "play": null,
     "scene": 19,
-    "source": "Ee"
+    "source": "je"
   },
   {
     "cast": [],
-    "id": "De",
+    "id": "Me",
     "lines": [
       [
         "奥特曼飞走了。",
@@ -1474,14 +1474,14 @@
         "你的使命还没有结束。"
       ]
     ],
-    "path": "De",
+    "path": "Me",
     "play": null,
     "scene": null,
-    "source": "De"
+    "source": "Me"
   },
   {
     "cast": [],
-    "id": "Me",
+    "id": "Le",
     "lines": [
       [
         "",
@@ -1500,10 +1500,10 @@
         "错误已提交给 Agent，Agent 正在道歉。"
       ]
     ],
-    "path": "Me",
+    "path": "Le",
     "play": null,
     "scene": null,
-    "source": "Me"
+    "source": "Le"
   },
   {
     "cast": [],
@@ -1531,10 +1531,10 @@
         }
       ]
     ],
-    "path": "Ne.home",
+    "path": "Re.home",
     "play": null,
     "scene": null,
-    "source": "Ne"
+    "source": "Re"
   },
   {
     "cast": [],
@@ -1549,10 +1549,10 @@
         "一只不留。"
       ]
     ],
-    "path": "Ne.ng.evac.before",
+    "path": "Re.ng.evac.before",
     "play": null,
     "scene": null,
-    "source": "Ne"
+    "source": "Re"
   },
   {
     "cast": [],
@@ -1575,10 +1575,10 @@
         "走吧。"
       ]
     ],
-    "path": "Ne.ng.evac.end",
+    "path": "Re.ng.evac.end",
     "play": null,
     "scene": null,
-    "source": "Ne"
+    "source": "Re"
   },
   {
     "cast": [
@@ -1685,10 +1685,10 @@
         "就这样，两只螃蟹再次踏上征程，保卫技术栈大陆的经济。"
       ]
     ],
-    "path": "qe.opening",
+    "path": "Qe.opening",
     "play": "ch3",
     "scene": 32,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [],
@@ -1757,10 +1757,10 @@
         }
       ]
     ],
-    "path": "qe.tsla_before",
+    "path": "Qe.tsla_before",
     "play": null,
     "scene": null,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -1841,10 +1841,10 @@
         "他居然还在写，我们得加快脚步了"
       ]
     ],
-    "path": "qe.tsla_after",
+    "path": "Qe.tsla_after",
     "play": "ch3",
     "scene": 36,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -1889,10 +1889,10 @@
         "对，它每分钟给我发四十条。"
       ]
     ],
-    "path": "qe.city_in",
+    "path": "Qe.city_in",
     "play": "ch3",
     "scene": 43,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [],
@@ -1931,10 +1931,10 @@
         }
       ]
     ],
-    "path": "qe.hotlist_before",
+    "path": "Qe.hotlist_before",
     "play": null,
     "scene": null,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -1975,10 +1975,10 @@
         "没人写，都是，AI生成的..."
       ]
     ],
-    "path": "qe.hotlist_after",
+    "path": "Qe.hotlist_after",
     "play": "ch3",
     "scene": 46,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [],
@@ -2017,10 +2017,10 @@
         }
       ]
     ],
-    "path": "qe.deepfake_before",
+    "path": "Qe.deepfake_before",
     "play": null,
     "scene": null,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -2053,10 +2053,10 @@
         "显卡拔了，它不动了。"
       ]
     ],
-    "path": "qe.deepfake_after",
+    "path": "Qe.deepfake_after",
     "play": "ch3",
     "scene": 47,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [],
@@ -2095,10 +2095,10 @@
         }
       ]
     ],
-    "path": "qe.chief_before",
+    "path": "Qe.chief_before",
     "play": null,
     "scene": null,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -2155,10 +2155,10 @@
         "走，去港口"
       ]
     ],
-    "path": "qe.chief_after",
+    "path": "Qe.chief_after",
     "play": "ch3",
     "scene": 48,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [],
@@ -2193,10 +2193,10 @@
         }
       ]
     ],
-    "path": "qe.clawd_before",
+    "path": "Qe.clawd_before",
     "play": null,
     "scene": null,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -2265,10 +2265,10 @@
         "还在新华尔街里面。"
       ]
     ],
-    "path": "qe.clawd_after",
+    "path": "Qe.clawd_after",
     "play": "ch3",
     "scene": 38,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -2348,10 +2348,10 @@
         }
       ]
     ],
-    "path": "qe.dario",
+    "path": "Qe.dario",
     "play": "ch3",
     "scene": 40,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -2427,10 +2427,10 @@
         }
       ]
     ],
-    "path": "qe.office",
+    "path": "Qe.office",
     "play": "ch3",
     "scene": 49,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -2479,10 +2479,10 @@
         "刚才炸没了"
       ]
     ],
-    "path": "qe.boomed",
+    "path": "Qe.boomed",
     "play": null,
     "scene": 50,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [
@@ -2536,14 +2536,14 @@
         "那大家的工资都能发了"
       ]
     ],
-    "path": "qe.ending",
+    "path": "Qe.ending",
     "play": "ch3",
     "scene": 39,
-    "source": "qe"
+    "source": "Qe"
   },
   {
     "cast": [],
-    "id": "Ze",
+    "id": "nt",
     "lines": [
       [
         "矿场通上了电，",
@@ -2566,77 +2566,77 @@
         ""
       ]
     ],
-    "path": "Ze",
+    "path": "nt",
     "play": null,
     "scene": null,
-    "source": "Ze"
+    "source": "nt"
   },
   {
     "cast": [],
     "id": "css3",
     "lines": [],
-    "path": "Qe.css3",
+    "path": "rt.css3",
     "play": null,
     "scene": 34,
-    "source": "Qe"
+    "source": "rt"
   },
   {
     "cast": [],
     "id": "go",
     "lines": [],
-    "path": "Qe.go",
+    "path": "rt.go",
     "play": null,
     "scene": 33,
-    "source": "Qe"
+    "source": "rt"
   },
   {
     "cast": [],
     "id": "typescript",
     "lines": [],
-    "path": "Qe.typescript",
+    "path": "rt.typescript",
     "play": null,
     "scene": 34,
-    "source": "Qe"
+    "source": "rt"
   },
   {
     "cast": [],
     "id": "cplusplus",
     "lines": [],
-    "path": "Qe.cplusplus",
+    "path": "rt.cplusplus",
     "play": null,
     "scene": 35,
-    "source": "Qe"
+    "source": "rt"
   },
   {
     "cast": [],
     "id": "python",
     "lines": [],
-    "path": "Qe.python",
+    "path": "rt.python",
     "play": null,
     "scene": 43,
-    "source": "Qe"
+    "source": "rt"
   },
   {
     "cast": [],
     "id": "sqlite",
     "lines": [],
-    "path": "Qe.sqlite",
+    "path": "rt.sqlite",
     "play": null,
     "scene": 44,
-    "source": "Qe"
+    "source": "rt"
   },
   {
     "cast": [],
     "id": "bash",
     "lines": [],
-    "path": "Qe.bash",
+    "path": "rt.bash",
     "play": null,
     "scene": 45,
-    "source": "Qe"
+    "source": "rt"
   },
   {
     "cast": [],
-    "id": "nt",
+    "id": "st",
     "lines": [
       [
         "",
@@ -2655,10 +2655,10 @@
         "交易所提示：您的蟹已被强制平仓。"
       ]
     ],
-    "path": "nt",
+    "path": "st",
     "play": null,
     "scene": null,
-    "source": "nt"
+    "source": "st"
   },
   {
     "cast": [],
@@ -2697,10 +2697,10 @@
         "行了不说了，我这波团战要开了。Assets are fine，少制造点 FUD，挂了。"
       ]
     ],
-    "path": "ht.call",
+    "path": "yt.call",
     "play": null,
     "scene": null,
-    "source": "ht"
+    "source": "yt"
   },
   {
     "cast": [],
@@ -2715,10 +2715,10 @@
         "是"
       ]
     ],
-    "path": "ht.order",
+    "path": "yt.order",
     "play": null,
     "scene": null,
-    "source": "ht"
+    "source": "yt"
   },
   {
     "cast": [],
@@ -2741,10 +2741,10 @@
         "哈哈哈哈哈"
       ]
     ],
-    "path": "ht.guards",
+    "path": "yt.guards",
     "play": null,
     "scene": null,
-    "source": "ht"
+    "source": "yt"
   },
   {
     "cast": [],
@@ -2755,10 +2755,10 @@
         "看来我得快点行动，不然他们找上来了可不好..."
       ]
     ],
-    "path": "ht.glass",
+    "path": "yt.glass",
     "play": null,
     "scene": null,
-    "source": "ht"
+    "source": "yt"
   },
   {
     "cast": [],
@@ -2804,10 +2804,10 @@
         }
       ]
     ],
-    "path": "ht.office",
+    "path": "yt.office",
     "play": null,
     "scene": null,
-    "source": "ht"
+    "source": "yt"
   },
   {
     "cast": [],
@@ -2834,10 +2834,10 @@
         "Funds are SAFU."
       ]
     ],
-    "path": "ht.out",
+    "path": "yt.out",
     "play": null,
     "scene": null,
-    "source": "ht"
+    "source": "yt"
   },
   {
     "cast": [],
@@ -2868,10 +2868,10 @@
         "Funds are SAFU."
       ]
     ],
-    "path": "ht.ghost",
+    "path": "yt.ghost",
     "play": null,
     "scene": null,
-    "source": "ht"
+    "source": "yt"
   },
   {
     "cast": [],
@@ -2890,10 +2890,10 @@
         "是"
       ]
     ],
-    "path": "gt.order",
+    "path": "bt.order",
     "play": null,
     "scene": null,
-    "source": "gt"
+    "source": "bt"
   },
   {
     "cast": [],
@@ -2904,10 +2904,10 @@
         "看来我们得快点行动，不然他们找上来了可不好..."
       ]
     ],
-    "path": "gt.glass",
+    "path": "bt.glass",
     "play": null,
     "scene": null,
-    "source": "gt"
+    "source": "bt"
   },
   {
     "cast": [],
@@ -2953,10 +2953,10 @@
         }
       ]
     ],
-    "path": "gt.office",
+    "path": "bt.office",
     "play": null,
     "scene": null,
-    "source": "gt"
+    "source": "bt"
   },
   {
     "cast": [],
@@ -2987,10 +2987,10 @@
         "Funds are SAFU."
       ]
     ],
-    "path": "gt.ghost",
+    "path": "bt.ghost",
     "play": null,
     "scene": null,
-    "source": "gt"
+    "source": "bt"
   },
   {
     "cast": [],
@@ -3017,10 +3017,10 @@
         "Funds are SAFU."
       ]
     ],
-    "path": "gt.out",
+    "path": "bt.out",
     "play": null,
     "scene": null,
-    "source": "gt"
+    "source": "bt"
   },
   {
     "cast": [],
@@ -3043,10 +3043,10 @@
         "……怪不得刚才那么响。上去吧，记得登记。"
       ]
     ],
-    "path": "_t.captain",
+    "path": "xt.captain",
     "play": null,
     "scene": null,
-    "source": "_t"
+    "source": "xt"
   },
   {
     "cast": [],
@@ -3069,10 +3069,10 @@
         "很专业。请进。"
       ]
     ],
-    "path": "_t.lawyer",
+    "path": "xt.lawyer",
     "play": null,
     "scene": null,
-    "source": "_t"
+    "source": "xt"
   },
   {
     "cast": [],
@@ -3095,10 +3095,10 @@
         "哎呀，快请，快请！"
       ]
     ],
-    "path": "_t.lobbyist",
+    "path": "xt.lobbyist",
     "play": null,
     "scene": null,
-    "source": "_t"
+    "source": "xt"
   },
   {
     "cast": [],
@@ -3121,10 +3121,10 @@
         "那可以忽略。过去吧。"
       ]
     ],
-    "path": "_t.quant",
+    "path": "xt.quant",
     "play": null,
     "scene": null,
-    "source": "_t"
+    "source": "xt"
   },
   {
     "cast": [],
@@ -3147,10 +3147,10 @@
         "好嘞！"
       ]
     ],
-    "path": "_t.stim",
+    "path": "xt.stim",
     "play": null,
     "scene": null,
-    "source": "_t"
+    "source": "xt"
   },
   {
     "cast": [],
@@ -3173,10 +3173,10 @@
         "自己人！快进去，别让价格跑了。"
       ]
     ],
-    "path": "_t.whale",
+    "path": "xt.whale",
     "play": null,
     "scene": null,
-    "source": "_t"
+    "source": "xt"
   },
   {
     "cast": [],
@@ -3248,10 +3248,10 @@
         }
       ]
     ],
-    "path": "LK.intro",
+    "path": "VK.intro",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3293,10 +3293,10 @@
         }
       ]
     ],
-    "path": "LK.react_before",
+    "path": "VK.react_before",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3339,10 +3339,10 @@
         "风吹过水泥地。地面非常平整。"
       ]
     ],
-    "path": "LK.ruins",
+    "path": "VK.ruins",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3399,10 +3399,10 @@
         }
       ]
     ],
-    "path": "LK.k8s_before",
+    "path": "VK.k8s_before",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3441,10 +3441,10 @@
         "它把舵交给你们，然后去睡觉了。这是它四年来第一次没有带手机。"
       ]
     ],
-    "path": "LK.k8s_after",
+    "path": "VK.k8s_after",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3478,10 +3478,10 @@
         }
       ]
     ],
-    "path": "LK.arch_before",
+    "path": "VK.arch_before",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3504,10 +3504,10 @@
         "通往祭坛的门打开了。门上用很小的字写着：本模块由 unsafe 实现。"
       ]
     ],
-    "path": "LK.arch_after",
+    "path": "VK.arch_after",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3530,10 +3530,10 @@
         "信徒没说过底下是这样的。"
       ]
     ],
-    "path": "LK.altar",
+    "path": "VK.altar",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3578,10 +3578,10 @@
         }
       ]
     ],
-    "path": "LK.cpp_before",
+    "path": "VK.cpp_before",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3654,10 +3654,10 @@
         }
       ]
     ],
-    "path": "LK.opening",
+    "path": "VK.opening",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3723,10 +3723,10 @@
         "于是，你们带着失业的人们的希望，再次踏上了征途。"
       ]
     ],
-    "path": "LK.prologue",
+    "path": "VK.prologue",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3761,10 +3761,10 @@
         }
       ]
     ],
-    "path": "LK.indie_before",
+    "path": "VK.indie_before",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3791,10 +3791,10 @@
         "直播间的人数从 12.8 万掉到了 3。剩下三个是它的小号。"
       ]
     ],
-    "path": "LK.indie_after",
+    "path": "VK.indie_after",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3825,10 +3825,10 @@
         }
       ]
     ],
-    "path": "LK.viberust_before",
+    "path": "VK.viberust_before",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3847,10 +3847,10 @@
         "原来烂不烂跟语言没关系..."
       ]
     ],
-    "path": "LK.viberust_after",
+    "path": "VK.viberust_after",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3872,10 +3872,10 @@
         }
       ]
     ],
-    "path": "LK.agent_before",
+    "path": "VK.agent_before",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3900,10 +3900,10 @@
         "行了你们赶紧滚吧，下次我会考虑使用 Rust 重构 Claude Code 的。"
       ]
     ],
-    "path": "LK.agent_rescue",
+    "path": "VK.agent_rescue",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -3959,10 +3959,10 @@
         }
       ]
     ],
-    "path": "LK.ultraman_before",
+    "path": "VK.ultraman_before",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -4013,14 +4013,14 @@
         "你们 {n} 个在一片海滩上，用编程语言的优劣殴打了一只海胆。"
       ]
     ],
-    "path": "LK.corro_after",
+    "path": "VK.corro_after",
     "play": null,
     "scene": null,
-    "source": "LK"
+    "source": "VK"
   },
   {
     "cast": [],
-    "id": "RK",
+    "id": "HK",
     "lines": [
       [
         "",
@@ -4039,14 +4039,14 @@
         "进程已退出，退出码 101。"
       ]
     ],
-    "path": "RK",
+    "path": "HK",
     "play": null,
     "scene": null,
-    "source": "RK"
+    "source": "HK"
   },
   {
     "cast": [],
-    "id": "zK",
+    "id": "UK",
     "lines": [
       [
         "",
@@ -4065,10 +4065,10 @@
         "错误已提交给 Agent，Agent 正在道歉。"
       ]
     ],
-    "path": "zK",
+    "path": "UK",
     "play": null,
     "scene": null,
-    "source": "zK"
+    "source": "UK"
   },
   {
     "cast": [],
@@ -4151,10 +4151,10 @@
         }
       ]
     ],
-    "path": "BK.scenes.h_intro",
+    "path": "WK.scenes.h_intro",
     "play": null,
     "scene": null,
-    "source": "BK"
+    "source": "WK"
   },
   {
     "cast": [],
@@ -4181,10 +4181,10 @@
         "……我看过了，真的删了。"
       ]
     ],
-    "path": "BK.scenes.h_react_after",
+    "path": "WK.scenes.h_react_after",
     "play": null,
     "scene": null,
-    "source": "BK"
+    "source": "WK"
   },
   {
     "cast": [],
@@ -4215,10 +4215,10 @@
         "……舵给你们吧。账单也给你们。"
       ]
     ],
-    "path": "BK.scenes.h_kubernetes_after",
+    "path": "WK.scenes.h_kubernetes_after",
     "play": null,
     "scene": null,
-    "source": "BK"
+    "source": "WK"
   },
   {
     "cast": [],
@@ -4241,10 +4241,10 @@
         "这说明你们的代码具有很强的感染力 🚀"
       ]
     ],
-    "path": "BK.scenes.h_archlinux_after",
+    "path": "WK.scenes.h_archlinux_after",
     "play": null,
     "scene": null,
-    "source": "BK"
+    "source": "WK"
   },
   {
     "cast": [],
@@ -4271,10 +4271,10 @@
         "警戒线后面有什么东西动了一下，又缩了回去。它好像不想看见你们。"
       ]
     ],
-    "path": "BK.scenes.h_altar",
+    "path": "WK.scenes.h_altar",
     "play": null,
     "scene": null,
-    "source": "BK"
+    "source": "WK"
   },
   {
     "cast": [],
@@ -4301,10 +4301,10 @@
         "但是能跑。"
       ]
     ],
-    "path": "BK.scenes.h_over",
+    "path": "WK.scenes.h_over",
     "play": null,
     "scene": null,
-    "source": "BK"
+    "source": "WK"
   },
   {
     "cast": [],
@@ -4350,10 +4350,10 @@
         "你们的 Pro 已续费。"
       ]
     ],
-    "path": "BK.scenes.h_ending",
+    "path": "WK.scenes.h_ending",
     "play": null,
     "scene": null,
-    "source": "BK"
+    "source": "WK"
   },
   {
     "cast": [],
@@ -4389,10 +4389,10 @@
         }
       ]
     ],
-    "path": "VK.dk_home",
+    "path": "GK.dk_home",
     "play": null,
     "scene": null,
-    "source": "VK"
+    "source": "GK"
   },
   {
     "cast": [],
@@ -4436,10 +4436,10 @@
         "那我们自己走出去。"
       ]
     ],
-    "path": "VK.dk_dario",
+    "path": "GK.dk_dario",
     "play": null,
     "scene": null,
-    "source": "VK"
+    "source": "GK"
   },
   {
     "cast": [],
@@ -4482,10 +4482,10 @@
         "写代码也一样！兄弟们，上！"
       ]
     ],
-    "path": "VK.dk_lab",
+    "path": "GK.dk_lab",
     "play": null,
     "scene": null,
-    "source": "VK"
+    "source": "GK"
   },
   {
     "cast": [],
@@ -4516,10 +4516,10 @@
         "来，我帮你们把手牌也优化一下。"
       ]
     ],
-    "path": "VK.dk_indie",
+    "path": "GK.dk_indie",
     "play": null,
     "scene": null,
-    "source": "VK"
+    "source": "GK"
   },
   {
     "cast": [],
@@ -4530,10 +4530,10 @@
         "终于要出去了……"
       ]
     ],
-    "path": "VK.dk_evac",
+    "path": "GK.dk_evac",
     "play": null,
     "scene": null,
-    "source": "VK"
+    "source": "GK"
   },
   {
     "cast": [],
@@ -4566,14 +4566,14 @@
         }
       ]
     ],
-    "path": "VK.dk_end",
+    "path": "GK.dk_end",
     "play": null,
     "scene": null,
-    "source": "VK"
+    "source": "GK"
   },
   {
     "cast": [],
-    "id": "UK",
+    "id": "qK",
     "lines": [
       [
         "",
@@ -4592,9 +4592,9 @@
         "交易所提示：你们的蟹已被强制平仓。"
       ]
     ],
-    "path": "UK",
+    "path": "qK",
     "play": null,
     "scene": null,
-    "source": "UK"
+    "source": "qK"
   }
 ]

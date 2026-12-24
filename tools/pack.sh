@@ -14,10 +14,15 @@ rm -rf "$stage"
 mkdir -p "$dist" "$stage"
 
 NAME=钓蟹大冒险
-VER=1.0.0
+VER=${VER:-1.0.0}
 
-linux_bin=$here/bazel-bin/host/crab
-[ -x "$linux_bin" ] || { echo "先跑 bazel build //host:crab"; exit 1; }
+# 引擎优先用刚 bazel 构建的；CI 上没有 bazel/rattle 工具链时退回仓库里的 bin/。
+if [ -x "$here/bazel-bin/host/crab" ]; then
+    linux_bin=$here/bazel-bin/host/crab
+else
+    linux_bin=$here/bin/crab.linux-x86_64
+fi
+[ -f "$linux_bin" ] || { echo "找不到引擎（bazel-bin/host/crab 或 bin/crab.linux-x86_64）"; exit 1; }
 [ -d "$here/original" ] || { echo "缺 original/，先跑 tools/fetch_original.py + tools/fetch_assets.py"; exit 1; }
 
 assemble() {
@@ -84,8 +89,11 @@ assemble "$win"
 mkdir -p "$win/$NAME"
 if [ -f "$dist/windows/crab.exe" ]; then
     cp "$dist/windows/crab.exe" "$win/$NAME/crab.exe"
+elif [ -f "$here/bin/crab.exe" ]; then
+    cp "$here/bin/crab.exe" "$win/$NAME/crab.exe"
 else
-    echo "!! 没有 dist/windows/crab.exe，先跑 tools/build_windows.sh"
+    echo "!! 既没有 dist/windows/crab.exe 也没有 bin/crab.exe"
+    exit 1
 fi
 cat > "$win/$NAME/启动游戏.bat" <<'BAT'
 @echo off

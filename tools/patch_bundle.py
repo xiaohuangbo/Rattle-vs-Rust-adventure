@@ -20,9 +20,9 @@ import re
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 源永远是未打补丁的原版，保证幂等：重复跑不会叠补丁。
-SRC = os.path.join(HERE, 'original', 'js', 'game-vAdpm6r4.orig.js')
-DST = os.path.join(HERE, 'original', 'js', 'game-vAdpm6r4.patched.js')
-SERVED = os.path.join(HERE, 'original', 'js', 'game-vAdpm6r4.js')
+SRC = os.path.join(HERE, 'original', 'js', 'game-BGYJVL81.orig.js')
+DST = os.path.join(HERE, 'original', 'js', 'game-BGYJVL81.patched.js')
+SERVED = os.path.join(HERE, 'original', 'js', 'game-BGYJVL81.js')
 
 CJK = re.compile(r'[\u4e00-\u9fff]')
 
@@ -76,6 +76,9 @@ RUNTIME = r'''
   window.__tick=function(){ var t=window.__settingsTick; if(t) t.value++; };
   window.__applyLang=function(lang){
     window.__lang=lang;
+    // 同步上游原生繁中开关（phone 模块读 localStorage crab-lang，刷新生效）：
+    // 繁体 -> zh-TW（走上游转换表 + CrabHeiTC 字体），其余回 zh-CN 简体底。
+    try{ localStorage.setItem('crab-lang', lang===1?'zh-TW':'zh-CN'); }catch(e){}
     for(var i=0;i<objs.length;i++){
       (function walk(dst,src){
         for(var k in src){
@@ -141,44 +144,46 @@ RUNTIME = r'''
 })();
 '''
 
-# 12-24 下午困难模式包（game-vAdpm6r4.js）压缩名又全变了：
-#   aX->b7(renderList) W->G(toDisplayString) G->K(unref) z->B(sound)
-#   G5->IR(patchFlags) yK->Px(ref) sK->Sx(reactive-store) R5->kR
-#   R7->nz(settings按钮表构造) RJ->Oee kq->g$ ZK->d$ P9->Tz
+# 12-25 包（game-BGYJVL81.js）压缩名又变了：
+#   b7->i7(renderList) G->G(toDisplayString) K->K(unref) B->B(sound)
+#   IR->AR(patchFlags) Px->Tx(ref) Sx->px(reactive-store) kR->bR
+#   nz->XR(settings按钮表构造) Oee->cte g$->ete d$->m$ Tz->yz
+#   文案表 P->F；Settings 的 emit 闭包 o->d；上游新增原生繁中单选（zh-CN/zh-HK/zh-TW，
+#   存 localStorage crab-lang，刷新生效）——我们的语言按钮同步写 crab-lang 保持一致。
 # Settings 组件：extra 支持三项式 + 函数标签（随语言实时刷新）
-SETTINGS_OLD = "b7(e.extra,([e,t])=>(q(),J(`button`,{key:e,onClick:e=>o(t)},G(e),9,IR)))"
+SETTINGS_OLD = "i7(t.extra,([e,t])=>(q(),J(`button`,{key:e,onClick:e=>d(t)},G(e),9,AR)))"
 # 注意括号配平：{key:...,onClick:n=>{...}} 需要三个收尾花括号
 # （else 块、箭头函数体、对象字面量），少一个就会在 G( 处报语法错。
-SETTINGS_NEW = ("b7(e.extra,(x,i)=>(q(),J(`button`,{key:i,onClick:n=>{B(`click`);"
-                "if(x[2]){x[1]&&x[1]();window.__tick();}else{o(x[1]);}}},"
-                "G(typeof x[0]===`function`?((window.__settingsTick&&window.__settingsTick.value),x[0]()):x[0]),9,IR)))")
+SETTINGS_NEW = ("i7(t.extra,(x,i)=>(q(),J(`button`,{key:i,onClick:n=>{B(`click`);"
+                "if(x[2]){x[1]&&x[1]();window.__tick();}else{d(x[1]);}}},"
+                "G(typeof x[0]===`function`?((window.__settingsTick&&window.__settingsTick.value),x[0]()):x[0]),9,AR)))")
 
-SETTINGS_SETUP_OLD = "setup(e,{emit:t}){let n=t,r=Sx(Jn),i=P.settings,a=kR();"
-SETTINGS_SETUP_NEW = "setup(e,{emit:t}){window.__settingsTick=Px(0);let n=t,r=Sx(Jn),i=P.settings,a=kR();"
+SETTINGS_SETUP_OLD = "setup(t,{emit:r}){let i=r,o=px(er),s=F.settings,c=bR();"
+SETTINGS_SETUP_NEW = "setup(t,{emit:r}){window.__settingsTick=Tx(0);let i=r,o=px(er),s=F.settings,c=bR();"
 
-# 标题页的「设置」走的是另一个构造（nz() 不带 extra），语言按钮也要挂上去。
-TITLE_SETTINGS_OLD = "account:i(()=>d$()),settings:()=>nz()})}"
-TITLE_SETTINGS_NEW = "account:i(()=>d$()),settings:()=>nz(__extra())})}"
+# 标题页的「设置」走的是另一个构造（XR() 不带 extra），语言按钮也要挂上去。
+TITLE_SETTINGS_OLD = "account:r(()=>m$()),settings:()=>XR()})}"
+TITLE_SETTINGS_NEW = "account:r(()=>m$()),settings:()=>XR(__extra())})}"
 
 # 整条替换，顺带把 toTitle/giveUp 的标签也改成函数（否则切语言后还是旧文案）
-FA_OLD = ("settings:()=>nz([$.run?.net?[P.settings.toTitle,()=>Oee.quit()]:$.bv?[P.settings.giveUp,()=>$.bv?.giveUp()]:[P.settings.toTitle,g$]])")
-FA_NEW = ("settings:()=>nz(__extra([$.run?.net?[()=>P.settings.toTitle,()=>Oee.quit()]:$.bv?[()=>P.settings.giveUp,()=>$.bv?.giveUp()]:[()=>P.settings.toTitle,g$]]))")
+FA_OLD = ("settings:()=>XR([$.run?.net?[F.settings.toTitle,()=>cte.quit()]:$.bv?[F.settings.giveUp,()=>$.bv?.giveUp()]:[F.settings.toTitle,ete]])")
+FA_NEW = ("settings:()=>XR(__extra([$.run?.net?[()=>F.settings.toTitle,()=>cte.quit()]:$.bv?[()=>F.settings.giveUp,()=>$.bv?.giveUp()]:[()=>F.settings.toTitle,ete]]))")
 
 # 标题菜单在 setup 里把 c.items[e] 拷成了字符串，切语言不会更新。
 # 改成 getter 惰性读取，再给渲染加一个响应式 tick，切语言就能当场刷新。
-TITLE_LABEL_OLD = "name:d.items[e]"
-TITLE_LABEL_NEW = "get name(){return d.items[e]}"
+TITLE_LABEL_OLD = "name:_.items[e]"
+TITLE_LABEL_NEW = "get name(){return _.items[e]}"
 TITLE_RENDER_OLD = "J(`div`,{id:`ide`,ref_key:`ide`"
 TITLE_RENDER_NEW = "J(`div`,{id:(window.__langTick.value,`ide`),ref_key:`ide`"
 # 注意：TitleScreen 在 var 声明链里，不能往中间插语句，
-# 所以 tick 在 setup 里惰性创建（ref 工厂在新包叫 yK）。
-TITLE_SETUP_OLD = "setup(t){let i=t,o=d.tips,[s,c]=Tz()"
-TITLE_SETUP_NEW = "setup(t){window.__langTick=window.__langTick||Px(0);let i=t,o=d.tips,[s,c]=Tz()"
+# 所以 tick 在 setup 里惰性创建（ref 工厂在新包叫 Tx）。
+TITLE_SETUP_OLD = "setup(e){let t=e,n=_.tips,[i,a]=yz()"
+TITLE_SETUP_NEW = "setup(e){window.__langTick=window.__langTick||Tx(0);let t=e,n=_.tips,[i,a]=yz()"
 
 # 主页底部「非商业用途」改成可点，点开 PROJECT LICENSE
-LICENSE_OLD = "Y(`em`,null,G(K(d).license),1)"
+LICENSE_OLD = "Y(`em`,null,G(K(_).license),1)"
 LICENSE_NEW = ("Y(`em`,{class:`license`,onClick:()=>window.__showLicense&&window.__showLicense()},"
-               "G(K(d).license),1)")
+               "G(K(_).license),1)")
 
 
 def block_end(s, start):

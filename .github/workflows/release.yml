@@ -1,0 +1,103 @@
+name: 构建并发布
+
+# 手动触发：Actions 页面 → 「构建并发布」→ Run workflow。
+# 版本号规则 YY-MM-DD-N（上海时区当天日期 + 当天第几次构建），
+# 例如当天第一次 = 26-12-25-1，第二次 = 26-12-25-2，隔天回到 -1。
+# 产物：linux / windows / macos 三个压缩包，自动挂到 GitHub Release。
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: 发布说明（可选，会附加在 Release 正文）
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 计算版本号 YY-MM-DD-N
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export TZ=Asia/Shanghai
+          D=$(date +%y-%m-%d)
+          LAST=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate \
+                   --jq '.[].tag_name' 2>/dev/null | grep "^v$D-" || true)
+          if [ -n "$LAST" ]; then
+            N=$(echo "$LAST" | sed "s/^v$D-//" | sort -n | tail -1)
+          else
+            N=0
+          fi
+          N=$((N + 1))
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          echo "ver=$D-$N" >> "$GITHUB_OUTPUT"
+          echo "tag=v$D-$N" >> "$GITHUB_OUTPUT"
+          echo "本次版本：$D-$N"
+
+      - name: 打包三个平台
+        env:
+          VER: ${{ steps.ver.outputs.ver }}
+        run: |
+          set -euo pipefail
+          bash tools/pack.sh
+          ls -la dist/
+
+      - name: 校验产物
+        env:
+          VER: ${{ steps.ver.outputs.ver }}
+        run: |
+          set -euo pipefail
+          cd dist
+          for f in "diaoxiedazuozhan-$VER-linux-x86_64.tar.gz" \
+                   "diaoxiedazuozhan-$VER-windows-x86_64.zip" \
+                   "diaoxiedazuozhan-$VER-macos.tar.gz"; do
+            [ -s "$f" ] || { echo "!! 缺产物 $f"; exit 1; }
+            echo "OK $f $(du -h "$f" | cut -f1)"
+          done
+          # 抽查：引擎、入口 html、新 bundle、pack 清单必须在包里
+          tar tzf "diaoxiedazuozhan-$VER-linux-x86_64.tar.gz" | grep -q '/crab$'
+          tar tzf "diaoxiedazuozhan-$VER-linux-x86_64.tar.gz" | grep -q 'original/index.html'
+          unzip -l "diaoxiedazuozhan-$VER-windows-x86_64.zip" | grep -q 'crab.exe'
+          unzip -l "diaoxiedazuozhan-$VER-windows-x86_64.zip" | grep -qE 'packs/index-[a-f0-9]+\.json'
+
+      - name: 创建 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VER: ${{ steps.ver.outputs.ver }}
+          TAG: ${{ steps.ver.outputs.tag }}
+          NOTES: ${{ github.event.inputs.notes }}
+        run: |
+          set -euo pipefail
+          cd dist
+          BODY="钓蟹大冒险 Rattle 版 \`$VER\`（自动构建）
+
+          - Linux: \`diaoxiedazuozhan-$VER-linux-x86_64.tar.gz\` — 解压后 ./启动游戏.sh
+          - Windows: \`diaoxiedazuozhan-$VER-windows-x86_64.zip\` — 解压后双击 启动游戏.bat
+          - macOS: \`diaoxiedazuozhan-$VER-macos.tar.gz\` — 无原生引擎，连局域网/ Docker，见 README
+
+          账号/房间/聊天走官方服务器，登录配置见启动后 http://127.0.0.1:8788/connect"
+          if [ -n "$NOTES" ]; then BODY="$BODY
+
+          ---
+          $NOTES"; fi
+          gh release create "$TAG" \
+            "diaoxiedazuozhan-$VER-linux-x86_64.tar.gz" \
+            "diaoxiedazuozhan-$VER-windows-x86_64.zip" \
+            "diaoxiedazuozhan-$VER-macos.tar.gz" \
+            --title "$TAG" \
+            --notes "$BODY"
+          echo "已发布：$TAG"
