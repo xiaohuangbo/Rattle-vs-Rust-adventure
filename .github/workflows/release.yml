@@ -68,11 +68,16 @@ jobs:
             [ -s "$f" ] || { echo "!! 缺产物 $f"; exit 1; }
             echo "OK $f $(du -h "$f" | cut -f1)"
           done
-          # 抽查：引擎、入口 html、新 bundle、pack 清单必须在包里
-          tar tzf "diaoxiedazuozhan-$VER-linux-x86_64.tar.gz" | grep -q '/crab$'
-          tar tzf "diaoxiedazuozhan-$VER-linux-x86_64.tar.gz" | grep -q 'original/index.html'
-          unzip -l "diaoxiedazuozhan-$VER-windows-x86_64.zip" | grep -q 'crab.exe'
-          unzip -l "diaoxiedazuozhan-$VER-windows-x86_64.zip" | grep -qE 'packs/index-[a-f0-9]+\.json'
+          # 抽查：引擎、入口 html、新 bundle、pack 清单必须在包里。
+          # 注意：不能用 `tar | grep -q`——grep 命中即退，tar 收到 SIGPIPE
+          # 在 pipefail 下会以退出码 2 炸掉整个 step。先落清单文件再查。
+          tar tzf "diaoxiedazuozhan-$VER-linux-x86_64.tar.gz" > /tmp/lin.txt
+          unzip -l "diaoxiedazuozhan-$VER-windows-x86_64.zip" > /tmp/win.txt
+          grep -q '/crab$' /tmp/lin.txt
+          grep -q 'original/index.html' /tmp/lin.txt
+          grep -qE 'js/game-[A-Za-z0-9_-]+\.js' /tmp/lin.txt
+          grep -q 'crab.exe' /tmp/win.txt
+          grep -qE 'packs/index-[a-f0-9]+\.json' /tmp/win.txt
 
       - name: 创建 Release
         env:
