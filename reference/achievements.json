@@ -4,139 +4,118 @@
     "desc": "打败顺便一提蟹和单子蟹",
     "id": "archlinux",
     "name": "没有人问你",
-    "source": "A"
+    "source": "ne"
   },
   "bash": {
     "chapter": 1,
     "desc": "追上了删库跑路蟹",
     "id": "bash",
     "name": "带薪离职",
-    "source": "A"
+    "source": "ne"
   },
   "broke": {
     "chapter": 1,
     "desc": "在免费版的状态下打赢一个 Boss",
     "id": "broke",
     "name": "白嫖也是一种架构",
-    "source": "A"
+    "source": "ne"
   },
   "cargo": {
     "chapter": 1,
     "desc": "在终局之前一次 Unsafe 都没有用过",
     "id": "cargo",
     "name": "编译是一种修行",
-    "source": "A"
+    "source": "ne"
   },
   "cat": {
     "chapter": 1,
     "desc": "摸了猫五次",
     "id": "cat",
     "name": "猫没有理你",
-    "source": "A"
-  },
-  "ch2": {
-    "chapter": 2,
-    "desc": "通关第二章",
-    "id": "ch2",
-    "name": "长期主义",
-    "source": "ut"
+    "source": "ne"
   },
   "codex": {
     "chapter": 1,
     "desc": "见过所有的螃蟹",
     "id": "codex",
     "name": "螃蟹大全",
-    "source": "A"
+    "source": "ne"
   },
   "corro": {
     "chapter": 1,
     "desc": "打败了一只海胆",
     "id": "corro",
     "name": "你甚至分不清什么是编程语言",
-    "source": "A"
+    "source": "ne"
   },
   "cplusplus": {
     "chapter": 1,
     "desc": "用内存修改器卸载了 Ring 0 驱动",
     "id": "cplusplus",
     "name": "空指针也是指针",
-    "source": "A"
+    "source": "ne"
   },
   "end": {
     "chapter": 1,
     "desc": "通关",
     "id": "end",
     "name": "先上线再说",
-    "source": "A"
+    "source": "ne"
   },
   "fish10": {
     "chapter": 1,
     "desc": "一共钓上来十只蟹",
     "id": "fish10",
     "name": "钓蟹达人",
-    "source": "A"
-  },
-  "handmade": {
-    "chapter": 2,
-    "desc": "第二章打一场 Boss 战，一次补全都不用",
-    "id": "handmade",
-    "name": "纯手工",
-    "source": "ut"
+    "source": "ne"
   },
   "hard": {
     "chapter": 1,
     "desc": "打通困难模式",
     "id": "hard",
     "name": "能跑就行",
-    "source": "A"
+    "source": "ne"
   },
   "kubernetes": {
     "chapter": 1,
     "desc": "打败船长蟹",
     "id": "kubernetes",
     "name": "缩容到零",
-    "source": "A"
+    "source": "ne"
   },
   "loop10": {
     "chapter": 1,
     "desc": "在无尽模式里走到第 10 层",
     "id": "loop10",
     "name": "谁来写一个 break",
-    "source": "A"
+    "source": "ne"
   },
   "loop5": {
     "chapter": 1,
     "desc": "在无尽模式里走到第 5 层",
     "id": "loop5",
     "name": "第五次迭代",
-    "source": "A"
+    "source": "ne"
   },
   "overflow": {
     "chapter": 1,
     "desc": "往 Buffer[4] 里塞了五张牌",
     "id": "overflow",
     "name": "栈溢出",
-    "source": "A"
+    "source": "ne"
   },
   "react": {
     "chapter": 1,
     "desc": "打败钩子成瘾蟹",
     "id": "react",
     "name": "停止渲染",
-    "source": "A"
+    "source": "ne"
   },
   "regret": {
     "chapter": 1,
     "desc": "在同一次对话里说了五次不满意",
     "id": "regret",
     "name": "您说得对",
-    "source": "A"
-  },
-  "unplug": {
-    "chapter": 2,
-    "desc": "在一块区域里拔掉所有 Prompt 喷泉",
-    "id": "unplug",
-    "name": "拔网线",
-    "source": "ut"
+    "source": "ne"
   }
 }

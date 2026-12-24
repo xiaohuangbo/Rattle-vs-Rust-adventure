@@ -158,7 +158,13 @@ def main():
 
     man = pack_manifest()
     scenes = sorted({x for p in man['packs'] for x in p[2]})
-    bundle = os.path.join(ORIG, 'js', 'game-DULgU3LV.orig.js')
+    # 自动找当前主 bundle（每次上游更新哈希都变，别写死）
+    cands = [f for f in os.listdir(os.path.join(ORIG, 'js'))
+             if re.fullmatch(r'game-[A-Za-z0-9_-]+\.orig\.js', f)]
+    if not cands:
+        raise SystemExit('找不到 game-*.orig.js，先跑 tools/fetch_original.py')
+    bundle = os.path.join(ORIG, 'js', sorted(cands)[-1])
+    print('bundle:', os.path.basename(bundle))
     music = music_parts(bundle) if os.path.exists(bundle) else {}
     need = list(scenes)
     for g, parts in music.items():

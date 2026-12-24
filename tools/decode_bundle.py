@@ -1,3 +1,9 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""解密 bundle 里的凯撒文案：u(`密文`,7321) -> u(`明文`,7321)。
+
+供 tools/extract.js 抽 i18n 词条用（extract.js 只认明文）。
+用法：python3 tools/decode_bundle.py [输入js] [输出js]
 """
 import re
 import sys

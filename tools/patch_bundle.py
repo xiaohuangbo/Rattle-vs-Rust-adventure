@@ -20,9 +20,9 @@ import re
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 源永远是未打补丁的原版，保证幂等：重复跑不会叠补丁。
-SRC = os.path.join(HERE, 'original', 'js', 'game-DULgU3LV.orig.js')
-DST = os.path.join(HERE, 'original', 'js', 'game-DULgU3LV.patched.js')
-SERVED = os.path.join(HERE, 'original', 'js', 'game-DULgU3LV.js')
+SRC = os.path.join(HERE, 'original', 'js', 'game-vAdpm6r4.orig.js')
+DST = os.path.join(HERE, 'original', 'js', 'game-vAdpm6r4.patched.js')
+SERVED = os.path.join(HERE, 'original', 'js', 'game-vAdpm6r4.js')
 
 CJK = re.compile(r'[\u4e00-\u9fff]')
 
@@ -141,28 +141,28 @@ RUNTIME = r'''
 })();
 '''
 
-# 2024-12 新包（game-DULgU3LV.js）里的压缩名全变了：
-#   Je->aX(renderList) X->J(createBlock) Y->q(openBlock) K->W(toDisplayString)
-#   V->z(sound) Z_->G5(patchFlags) cZ->yK(ref) CX->sK(reactive-store)
-#   F->P(文案表) q1->R7(settings按钮表构造) AM->RJ JA->kq
+# 12-24 下午困难模式包（game-vAdpm6r4.js）压缩名又全变了：
+#   aX->b7(renderList) W->G(toDisplayString) G->K(unref) z->B(sound)
+#   G5->IR(patchFlags) yK->Px(ref) sK->Sx(reactive-store) R5->kR
+#   R7->nz(settings按钮表构造) RJ->Oee kq->g$ ZK->d$ P9->Tz
 # Settings 组件：extra 支持三项式 + 函数标签（随语言实时刷新）
-SETTINGS_OLD = "aX(e.extra,([e,t])=>(q(),J(`button`,{key:e,onClick:e=>o(t)},W(e),9,G5)))"
+SETTINGS_OLD = "b7(e.extra,([e,t])=>(q(),J(`button`,{key:e,onClick:e=>o(t)},G(e),9,IR)))"
 # 注意括号配平：{key:...,onClick:n=>{...}} 需要三个收尾花括号
-# （else 块、箭头函数体、对象字面量），少一个就会在 W( 处报语法错。
-SETTINGS_NEW = ("aX(e.extra,(x,i)=>(q(),J(`button`,{key:i,onClick:n=>{z(`click`);"
+# （else 块、箭头函数体、对象字面量），少一个就会在 G( 处报语法错。
+SETTINGS_NEW = ("b7(e.extra,(x,i)=>(q(),J(`button`,{key:i,onClick:n=>{B(`click`);"
                 "if(x[2]){x[1]&&x[1]();window.__tick();}else{o(x[1]);}}},"
-                "W(typeof x[0]===`function`?((window.__settingsTick&&window.__settingsTick.value),x[0]()):x[0]),9,G5)))")
+                "G(typeof x[0]===`function`?((window.__settingsTick&&window.__settingsTick.value),x[0]()):x[0]),9,IR)))")
 
-SETTINGS_SETUP_OLD = "setup(e,{emit:t}){let n=t,r=sK(vi),i=P.settings,a=R5();"
-SETTINGS_SETUP_NEW = "setup(e,{emit:t}){window.__settingsTick=yK(0);let n=t,r=sK(vi),i=P.settings,a=R5();"
+SETTINGS_SETUP_OLD = "setup(e,{emit:t}){let n=t,r=Sx(Jn),i=P.settings,a=kR();"
+SETTINGS_SETUP_NEW = "setup(e,{emit:t}){window.__settingsTick=Px(0);let n=t,r=Sx(Jn),i=P.settings,a=kR();"
 
-# 标题页的「设置」走的是另一个构造（R7() 不带 extra），语言按钮也要挂上去。
-TITLE_SETTINGS_OLD = "account:i(()=>ZK()),settings:()=>R7()})}"
-TITLE_SETTINGS_NEW = "account:i(()=>ZK()),settings:()=>R7(__extra())})}"
+# 标题页的「设置」走的是另一个构造（nz() 不带 extra），语言按钮也要挂上去。
+TITLE_SETTINGS_OLD = "account:i(()=>d$()),settings:()=>nz()})}"
+TITLE_SETTINGS_NEW = "account:i(()=>d$()),settings:()=>nz(__extra())})}"
 
 # 整条替换，顺带把 toTitle/giveUp 的标签也改成函数（否则切语言后还是旧文案）
-FA_OLD = ("settings:()=>R7([$.run?.net?[P.settings.toTitle,()=>RJ.quit()]:$.bv?[P.settings.giveUp,()=>$.bv?.giveUp()]:[P.settings.toTitle,kq]])")
-FA_NEW = ("settings:()=>R7(__extra([$.run?.net?[()=>P.settings.toTitle,()=>RJ.quit()]:$.bv?[()=>P.settings.giveUp,()=>$.bv?.giveUp()]:[()=>P.settings.toTitle,kq]]))")
+FA_OLD = ("settings:()=>nz([$.run?.net?[P.settings.toTitle,()=>Oee.quit()]:$.bv?[P.settings.giveUp,()=>$.bv?.giveUp()]:[P.settings.toTitle,g$]])")
+FA_NEW = ("settings:()=>nz(__extra([$.run?.net?[()=>P.settings.toTitle,()=>Oee.quit()]:$.bv?[()=>P.settings.giveUp,()=>$.bv?.giveUp()]:[()=>P.settings.toTitle,g$]]))")
 
 # 标题菜单在 setup 里把 c.items[e] 拷成了字符串，切语言不会更新。
 # 改成 getter 惰性读取，再给渲染加一个响应式 tick，切语言就能当场刷新。
@@ -172,13 +172,13 @@ TITLE_RENDER_OLD = "J(`div`,{id:`ide`,ref_key:`ide`"
 TITLE_RENDER_NEW = "J(`div`,{id:(window.__langTick.value,`ide`),ref_key:`ide`"
 # 注意：TitleScreen 在 var 声明链里，不能往中间插语句，
 # 所以 tick 在 setup 里惰性创建（ref 工厂在新包叫 yK）。
-TITLE_SETUP_OLD = "setup(t){let i=t,o=d.tips,[s,c]=P9()"
-TITLE_SETUP_NEW = "setup(t){window.__langTick=window.__langTick||yK(0);let i=t,o=d.tips,[s,c]=P9()"
+TITLE_SETUP_OLD = "setup(t){let i=t,o=d.tips,[s,c]=Tz()"
+TITLE_SETUP_NEW = "setup(t){window.__langTick=window.__langTick||Px(0);let i=t,o=d.tips,[s,c]=Tz()"
 
 # 主页底部「非商业用途」改成可点，点开 PROJECT LICENSE
-LICENSE_OLD = "Y(`em`,null,W(G(d).license),1)"
+LICENSE_OLD = "Y(`em`,null,G(K(d).license),1)"
 LICENSE_NEW = ("Y(`em`,{class:`license`,onClick:()=>window.__showLicense&&window.__showLicense()},"
-               "W(G(d).license),1)")
+               "G(K(d).license),1)")
 
 
 def block_end(s, start):

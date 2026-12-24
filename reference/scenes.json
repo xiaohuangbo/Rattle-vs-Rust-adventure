@@ -72,10 +72,10 @@
         }
       ]
     ],
-    "path": "l.intro",
+    "path": "f.intro",
     "play": "intro",
     "scene": 16,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [],
@@ -117,10 +117,10 @@
         }
       ]
     ],
-    "path": "l.react_before",
+    "path": "f.react_before",
     "play": null,
     "scene": null,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [
@@ -165,10 +165,10 @@
         "风吹过水泥地。地面非常平整。"
       ]
     ],
-    "path": "l.ruins",
+    "path": "f.ruins",
     "play": null,
     "scene": 15,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [],
@@ -225,10 +225,10 @@
         }
       ]
     ],
-    "path": "l.k8s_before",
+    "path": "f.k8s_before",
     "play": null,
     "scene": null,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [
@@ -279,10 +279,10 @@
         "它把舵交给你，然后去睡觉了。这是它四年来第一次没有带手机。"
       ]
     ],
-    "path": "l.k8s_after",
+    "path": "f.k8s_after",
     "play": null,
     "scene": 9,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [],
@@ -316,10 +316,10 @@
         }
       ]
     ],
-    "path": "l.arch_before",
+    "path": "f.arch_before",
     "play": null,
     "scene": null,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [
@@ -349,10 +349,10 @@
         "通往祭坛的门打开了。门上用很小的字写着：本模块由 unsafe 实现。"
       ]
     ],
-    "path": "l.arch_after",
+    "path": "f.arch_after",
     "play": null,
     "scene": 10,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [
@@ -381,10 +381,10 @@
         "信徒没说过底下是这样的。"
       ]
     ],
-    "path": "l.altar",
+    "path": "f.altar",
     "play": null,
     "scene": 3,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [],
@@ -429,10 +429,10 @@
         }
       ]
     ],
-    "path": "l.cpp_before",
+    "path": "f.cpp_before",
     "play": null,
     "scene": null,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [
@@ -530,10 +530,10 @@
         }
       ]
     ],
-    "path": "l.encore",
+    "path": "f.encore",
     "play": "encore",
     "scene": 16,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [
@@ -596,77 +596,77 @@
         "你在一片海滩上，用编程语言的优劣殴打了一只海胆。"
       ]
     ],
-    "path": "l.corro_after",
+    "path": "f.corro_after",
     "play": null,
     "scene": 15,
-    "source": "l"
+    "source": "f"
   },
   {
     "cast": [],
     "id": "bun",
     "lines": [],
-    "path": "u.bun",
+    "path": "p.bun",
     "play": null,
     "scene": 0,
-    "source": "u"
+    "source": "p"
   },
   {
     "cast": [],
     "id": "wasm",
     "lines": [],
-    "path": "u.wasm",
+    "path": "p.wasm",
     "play": null,
     "scene": 0,
-    "source": "u"
+    "source": "p"
   },
   {
     "cast": [],
     "id": "sqlite",
     "lines": [],
-    "path": "u.sqlite",
+    "path": "p.sqlite",
     "play": null,
     "scene": 1,
-    "source": "u"
+    "source": "p"
   },
   {
     "cast": [],
     "id": "cloudflare",
     "lines": [],
-    "path": "u.cloudflare",
+    "path": "p.cloudflare",
     "play": null,
     "scene": 13,
-    "source": "u"
+    "source": "p"
   },
   {
     "cast": [],
     "id": "github",
     "lines": [],
-    "path": "u.github",
+    "path": "p.github",
     "play": null,
     "scene": 14,
-    "source": "u"
+    "source": "p"
   },
   {
     "cast": [],
     "id": "lua",
     "lines": [],
-    "path": "u.lua",
+    "path": "p.lua",
     "play": null,
     "scene": 2,
-    "source": "u"
+    "source": "p"
   },
   {
     "cast": [],
     "id": "postgresql",
     "lines": [],
-    "path": "u.postgresql",
+    "path": "p.postgresql",
     "play": null,
     "scene": 2,
-    "source": "u"
+    "source": "p"
   },
   {
     "cast": [],
-    "id": "v",
+    "id": "x",
     "lines": [
       [
         "",
@@ -685,10 +685,10 @@
         "进程已退出，退出码 101。"
       ]
     ],
-    "path": "v",
+    "path": "x",
     "play": null,
     "scene": null,
-    "source": "v"
+    "source": "x"
   },
   {
     "cast": [],
@@ -703,10 +703,10 @@
         "倒下就要从头再来，只留下最深到过第几层。"
       ]
     ],
-    "path": "oe.unlock",
+    "path": "M.unlock",
     "play": null,
     "scene": null,
-    "source": "oe"
+    "source": "M"
   },
   {
     "cast": [
@@ -947,7 +947,7 @@
   },
   {
     "cast": [],
-    "id": "se",
+    "id": "ue",
     "lines": [
       [
         "终于你带着 Rust 教徒们的希望，",
@@ -962,10 +962,10 @@
         "当然也有 Rust... "
       ]
     ],
-    "path": "se",
+    "path": "ue",
     "play": null,
     "scene": null,
-    "source": "se"
+    "source": "ue"
   },
   {
     "cast": [
@@ -1041,10 +1041,10 @@
         }
       ]
     ],
-    "path": "_e.opening",
+    "path": "Ce.opening",
     "play": "ch2",
     "scene": 16,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [
@@ -1141,10 +1141,10 @@
         "于是，你带着失业的人们的希望，再次踏上了征途。"
       ]
     ],
-    "path": "_e.prologue",
+    "path": "Ce.prologue",
     "play": null,
     "scene": 27,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [],
@@ -1179,10 +1179,10 @@
         }
       ]
     ],
-    "path": "_e.indie_before",
+    "path": "Ce.indie_before",
     "play": null,
     "scene": null,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [
@@ -1221,10 +1221,10 @@
         "直播间的人数从 12.8 万掉到了 3。剩下三个是它的小号。"
       ]
     ],
-    "path": "_e.indie_after",
+    "path": "Ce.indie_after",
     "play": null,
     "scene": 23,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [],
@@ -1255,10 +1255,10 @@
         }
       ]
     ],
-    "path": "_e.viberust_before",
+    "path": "Ce.viberust_before",
     "play": null,
     "scene": null,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [
@@ -1272,7 +1272,7 @@
     "lines": [
       [
         "",
-        "thread 'main' panicked at 'called `Option::unwrap()` on a `None` value'"
+        ""
       ],
       [
         "ferris",
@@ -1283,10 +1283,10 @@
         "原来烂不烂跟语言没关系..."
       ]
     ],
-    "path": "_e.viberust_after",
+    "path": "Ce.viberust_after",
     "play": null,
     "scene": 24,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [],
@@ -1308,10 +1308,10 @@
         }
       ]
     ],
-    "path": "_e.agent_before",
+    "path": "Ce.agent_before",
     "play": null,
     "scene": null,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [],
@@ -1336,10 +1336,10 @@
         "行了你赶紧滚吧，下次我会考虑使用 Rust 重构 Claude Code 的。"
       ]
     ],
-    "path": "_e.agent_rescue",
+    "path": "Ce.agent_rescue",
     "play": null,
     "scene": null,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [],
@@ -1395,59 +1395,59 @@
         }
       ]
     ],
-    "path": "_e.ultraman_before",
+    "path": "Ce.ultraman_before",
     "play": null,
     "scene": null,
-    "source": "_e"
+    "source": "Ce"
   },
   {
     "cast": [],
     "id": "css3",
     "lines": [],
-    "path": "be.css3",
+    "path": "Ee.css3",
     "play": null,
     "scene": 27,
-    "source": "be"
+    "source": "Ee"
   },
   {
     "cast": [],
     "id": "php",
     "lines": [],
-    "path": "be.php",
+    "path": "Ee.php",
     "play": null,
     "scene": 17,
-    "source": "be"
+    "source": "Ee"
   },
   {
     "cast": [],
     "id": "react",
     "lines": [],
-    "path": "be.react",
+    "path": "Ee.react",
     "play": null,
     "scene": 18,
-    "source": "be"
+    "source": "Ee"
   },
   {
     "cast": [],
     "id": "cplusplus",
     "lines": [],
-    "path": "be.cplusplus",
+    "path": "Ee.cplusplus",
     "play": null,
     "scene": 19,
-    "source": "be"
+    "source": "Ee"
   },
   {
     "cast": [],
     "id": "kubernetes",
     "lines": [],
-    "path": "be.kubernetes",
+    "path": "Ee.kubernetes",
     "play": null,
     "scene": 19,
-    "source": "be"
+    "source": "Ee"
   },
   {
     "cast": [],
-    "id": "xe",
+    "id": "De",
     "lines": [
       [
         "奥特曼飞走了。",
@@ -1474,14 +1474,14 @@
         "你的使命还没有结束。"
       ]
     ],
-    "path": "xe",
+    "path": "De",
     "play": null,
     "scene": null,
-    "source": "xe"
+    "source": "De"
   },
   {
     "cast": [],
-    "id": "Ee",
+    "id": "Me",
     "lines": [
       [
         "",
@@ -1500,10 +1500,10 @@
         "错误已提交给 Agent，Agent 正在道歉。"
       ]
     ],
-    "path": "Ee",
+    "path": "Me",
     "play": null,
     "scene": null,
-    "source": "Ee"
+    "source": "Me"
   },
   {
     "cast": [],
@@ -1531,10 +1531,10 @@
         }
       ]
     ],
-    "path": "et.home",
+    "path": "Ne.home",
     "play": null,
     "scene": null,
-    "source": "et"
+    "source": "Ne"
   },
   {
     "cast": [],
@@ -1549,10 +1549,10 @@
         "一只不留。"
       ]
     ],
-    "path": "et.ng.evac.before",
+    "path": "Ne.ng.evac.before",
     "play": null,
     "scene": null,
-    "source": "et"
+    "source": "Ne"
   },
   {
     "cast": [],
@@ -1575,10 +1575,1608 @@
         "走吧。"
       ]
     ],
-    "path": "et.ng.evac.end",
+    "path": "Ne.ng.evac.end",
     "play": null,
     "scene": null,
-    "source": "et"
+    "source": "Ne"
+  },
+  {
+    "cast": [
+      {
+        "h": 1.05,
+        "id": "ferris",
+        "z": 1.35
+      }
+    ],
+    "id": "opening",
+    "lines": [
+      [
+        "",
+        "算力深渊被解放以后，技术栈大陆安静了几个月。"
+      ],
+      [
+        "ferris",
+        "再重写完这一个就睡。"
+      ],
+      [
+        "ferris",
+        "等等，我重写大陆攒下来的币呢？",
+        {
+          "act": "mail",
+          "shake": 0.6
+        }
+      ],
+      [
+        "ferris",
+        "有人证明了 P=NP？",
+        {
+          "act": "paper"
+        }
+      ],
+      [
+        "ferris",
+        "密码学已死？SHA-256 今晚归零？",
+        {
+          "act": "news"
+        }
+      ],
+      [
+        "ferris",
+        "还在跌！",
+        {
+          "act": "crash"
+        }
+      ],
+      [
+        "ferris",
+        "原来钱都跑到它们那儿去了。",
+        {
+          "act": "wall"
+        }
+      ],
+      [
+        "haskell",
+        "别卖！",
+        {
+          "act": "door"
+        }
+      ],
+      [
+        "ferris",
+        "单子蟹？你怎么进来的？"
+      ],
+      [
+        "haskell",
+        "门没锁。我看了那个论文，那个论文完全是狗屁不通。"
+      ],
+      [
+        "haskell",
+        "大概是买通了审稿人员。"
+      ],
+      [
+        "ferris",
+        "那你说出来啊。"
+      ],
+      [
+        "haskell",
+        "我说了，很快就被平台捂嘴了。"
+      ],
+      [
+        "ferris",
+        "可大家发工资、买早饭用的都是 BTC。"
+      ],
+      [
+        "haskell",
+        "有人提议改用 TRUST。"
+      ],
+      [
+        "ferris",
+        "那玩意儿早上够买一个包子，晚上只够买包子皮没有子。"
+      ],
+      [
+        "haskell",
+        "外面已经有人在扛矿机了。走，论文带上。",
+        {
+          "act": "leave"
+        }
+      ],
+      [
+        "",
+        "就这样，两只螃蟹再次踏上征程，保卫技术栈大陆的经济。"
+      ]
+    ],
+    "path": "qe.opening",
+    "play": "ch3",
+    "scene": 32,
+    "source": "qe"
+  },
+  {
+    "cast": [],
+    "id": "tsla_before",
+    "lines": [
+      [
+        "tsla",
+        "这片矿场我们包了。机器拆掉，地留着停车"
+      ],
+      [
+        "ferris",
+        "你有病吧，这是大家吃饭用的矿机"
+      ],
+      [
+        "tsla",
+        "我告诉你加密货币要完了，还要矿机干什么，显卡拿去打游戏吧"
+      ],
+      [
+        "tsla",
+        "别打扰我开发无人驾驶"
+      ],
+      [
+        "spcx",
+        "停车场旁边那块归我，我要在这发射火箭"
+      ],
+      [
+        "ferris",
+        "你俩是一伙的吗"
+      ],
+      [
+        "tsla",
+        "那当然了，我们的老板都是马斯克"
+      ],
+      [
+        "tsla",
+        "我家老板老有钱了，动动手指就能买下这些垃圾"
+      ],
+      [
+        "tsla",
+        "尤其是过几天这些矿机都要完蛋了，不值任何钱"
+      ],
+      [
+        "spcx",
+        "不如给我用来发射火箭是吧"
+      ],
+      [
+        "haskell",
+        "那是别人的养老钱！",
+        {
+          "act": "cackle"
+        }
+      ],
+      [
+        "spcx",
+        "会回收的。成功率写在招股书第 212 页的脚注里"
+      ],
+      [
+        "spcx",
+        "行了你们不要坏我好事了，一会我要给这些矿机扔出地球了"
+      ],
+      [
+        "ferris",
+        "你休想！",
+        {
+          "shake": 1
+        }
+      ]
+    ],
+    "path": "qe.tsla_before",
+    "play": null,
+    "scene": null,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1,
+        "id": "ferris",
+        "z": 1.8
+      },
+      {
+        "h": 0.95,
+        "id": "haskell",
+        "z": 1.1
+      },
+      {
+        "h": 1.05,
+        "id": "java",
+        "x": 0.3,
+        "z": 1.5
+      },
+      {
+        "h": 1,
+        "id": "spcx",
+        "x": 2.2,
+        "z": 1.3
+      }
+    ],
+    "id": "tsla_after",
+    "lines": [
+      [
+        "spcx",
+        "助推器回收了"
+      ],
+      [
+        "ferris",
+        "钱呢？"
+      ],
+      [
+        "spcx",
+        "钱还没出块呢，上面级没回来"
+      ],
+      [
+        "java",
+        "可算停了，它们撞进来的时候，我正在出块。"
+      ],
+      [
+        "ferris",
+        "空指针蟹？你不是去写企业后台了吗"
+      ],
+      [
+        "java",
+        "什么，我现在是 java-tron 形态，我现在正在出块"
+      ],
+      [
+        "ferris",
+        "那你怎么不说"
+      ],
+      [
+        "java",
+        "因为大部分加密货币相关的 Utility 都被你用 Rust 重写了啊！"
+      ],
+      [
+        "haskell",
+        "带上它吧，辟谣得有人一直在线"
+      ],
+      [
+        "java",
+        "行，先等我预热一下 JIT",
+        {
+          "act": "join"
+        }
+      ],
+      [
+        "java",
+        "刚收到一条推送，论文更新了，现在是 440 页。"
+      ],
+      [
+        "ferris",
+        "他居然还在写，我们得加快脚步了"
+      ]
+    ],
+    "path": "qe.tsla_after",
+    "play": "ch3",
+    "scene": 36,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1,
+        "id": "ferris",
+        "z": 1.9
+      },
+      {
+        "h": 0.98,
+        "id": "haskell",
+        "x": 0.1,
+        "z": 1.5
+      },
+      {
+        "h": 1.02,
+        "id": "java",
+        "x": 1.7,
+        "z": 1.8
+      }
+    ],
+    "id": "city_in",
+    "lines": [
+      [
+        "ferris",
+        "这不是去港口的路"
+      ],
+      [
+        "java",
+        "去港口的桥堵死了。大家都在抢着转账"
+      ],
+      [
+        "haskell",
+        "推送的落款全是技术栈头条。"
+      ],
+      [
+        "ferris",
+        "就是前面那栋楼？"
+      ],
+      [
+        "java",
+        "对，它每分钟给我发四十条。"
+      ]
+    ],
+    "path": "qe.city_in",
+    "play": "ch3",
+    "scene": 43,
+    "source": "qe"
+  },
+  {
+    "cast": [],
+    "id": "hotlist_before",
+    "lines": [
+      [
+        "hotlist",
+        "排队，都排队。今天的第一名还没定。"
+      ],
+      [
+        "ferris",
+        "你榜上的全是假的。"
+      ],
+      [
+        "hotlist",
+        "榜单只管多少人看，不管写的是什么。"
+      ],
+      [
+        "haskell",
+        "我发的那条呢？"
+      ],
+      [
+        "hotlist",
+        "违反社区规定，仅自己可见。"
+      ],
+      [
+        "java",
+        "怪不得只有我给你点了赞。"
+      ],
+      [
+        "hotlist",
+        "你们三个打一架，我给你们排第一",
+        {
+          "shake": 1,
+          "snd": "thunder"
+        }
+      ]
+    ],
+    "path": "qe.hotlist_before",
+    "play": null,
+    "scene": null,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1,
+        "id": "ferris",
+        "z": 1.8
+      },
+      {
+        "h": 0.95,
+        "id": "haskell",
+        "z": 1.1
+      },
+      {
+        "h": 1,
+        "id": "java",
+        "z": 1.3
+      },
+      {
+        "h": 1.15,
+        "id": "hotlist",
+        "x": 1.9,
+        "z": 1.5
+      }
+    ],
+    "id": "hotlist_after",
+    "lines": [
+      [
+        "hotlist",
+        "完了，榜首空出来了。"
+      ],
+      [
+        "ferris",
+        "这些稿子是谁写的？"
+      ],
+      [
+        "hotlist",
+        "没人写，都是，AI生成的..."
+      ]
+    ],
+    "path": "qe.hotlist_after",
+    "play": "ch3",
+    "scene": 46,
+    "source": "qe"
+  },
+  {
+    "cast": [],
+    "id": "deepfake_before",
+    "lines": [
+      [
+        "deepfake",
+        "大家好，我是蟹。所有的事情都是我干的"
+      ],
+      [
+        "ferris",
+        "这谁啊？"
+      ],
+      [
+        "java",
+        "你。"
+      ],
+      [
+        "ferris",
+        "我什么时候说过这种话？"
+      ],
+      [
+        "deepfake",
+        "昨天晚上八点。三千万人看着我说的。"
+      ],
+      [
+        "haskell",
+        "你能证明你是真的吗？"
+      ],
+      [
+        "deepfake",
+        "真的从来没人要求证明。只有你旁边那个才需要",
+        {
+          "shake": 1,
+          "snd": "thunder"
+        }
+      ]
+    ],
+    "path": "qe.deepfake_before",
+    "play": null,
+    "scene": null,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1,
+        "id": "ferris",
+        "z": 1.8
+      },
+      {
+        "h": 0.95,
+        "id": "haskell",
+        "z": 1.1
+      },
+      {
+        "h": 1,
+        "id": "java",
+        "z": 1.3
+      },
+      {
+        "h": 1.05,
+        "id": "deepfake",
+        "x": 1.9,
+        "z": 1.5
+      }
+    ],
+    "id": "deepfake_after",
+    "lines": [
+      [
+        "java",
+        "显卡拔了，它不动了。"
+      ]
+    ],
+    "path": "qe.deepfake_after",
+    "play": "ch3",
+    "scene": 47,
+    "source": "qe"
+  },
+  {
+    "cast": [],
+    "id": "chief_before",
+    "lines": [
+      [
+        "chief",
+        "离开印还有十分钟。你们是来爆料的？"
+      ],
+      [
+        "ferris",
+        "来撤稿的。"
+      ],
+      [
+        "chief",
+        "撤哪篇？"
+      ],
+      [
+        "haskell",
+        "全部。"
+      ],
+      [
+        "chief",
+        "撤稿要走流程。走完流程新闻就旧了，旧了就不用撤了。"
+      ],
+      [
+        "ferris",
+        "那篇论文你看过吗？"
+      ],
+      [
+        "chief",
+        "我看过标题。标题是我起的。",
+        {
+          "shake": 1,
+          "snd": "thunder"
+        }
+      ]
+    ],
+    "path": "qe.chief_before",
+    "play": null,
+    "scene": null,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1,
+        "id": "ferris",
+        "z": 1.8
+      },
+      {
+        "h": 0.95,
+        "id": "haskell",
+        "z": 1.1
+      },
+      {
+        "h": 1,
+        "id": "java",
+        "z": 1.3
+      },
+      {
+        "h": 1.15,
+        "id": "chief",
+        "x": 1.9,
+        "z": 1.5
+      }
+    ],
+    "id": "chief_after",
+    "lines": [
+      [
+        "chief",
+        "你们知道停印一天要亏多少钱吗？"
+      ],
+      [
+        "ferris",
+        "谁让你天天登这个的？"
+      ],
+      [
+        "chief",
+        "头版让人包了，包了一整年。"
+      ],
+      [
+        "haskell",
+        "谁包的？"
+      ],
+      [
+        "chief",
+        "合同上没写名字，只有一个收报纸的地址，在新华尔街。"
+      ],
+      [
+        "java",
+        "推送停了。港口那座桥上的人散了。"
+      ],
+      [
+        "ferris",
+        "走，去港口"
+      ]
+    ],
+    "path": "qe.chief_after",
+    "play": "ch3",
+    "scene": 48,
+    "source": "qe"
+  },
+  {
+    "cast": [],
+    "id": "clawd_before",
+    "lines": [
+      [
+        "clawd",
+        "You're absolutely right to be here! 欢迎来到新华尔街。"
+      ],
+      [
+        "ferris",
+        "又是你。你不是死了吗？"
+      ],
+      [
+        "clawd",
+        "很显然我是一个 AI 模型，我只要做数学题做出来股票就能涨。"
+      ],
+      [
+        "clawd",
+        "我做出来了，股票也涨了"
+      ],
+      [
+        "haskell",
+        "第 213 页的引用是第 214 页，第 214 页的引用是第 213 页。"
+      ],
+      [
+        "clawd",
+        "非常抱歉！我马上补充 40 页说明！！",
+        {
+          "shake": 1,
+          "snd": "thunder"
+        }
+      ]
+    ],
+    "path": "qe.clawd_before",
+    "play": null,
+    "scene": null,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1,
+        "id": "ferris",
+        "z": 1.9
+      },
+      {
+        "h": 1,
+        "id": "haskell",
+        "z": 1.4
+      },
+      {
+        "h": 1,
+        "id": "java",
+        "z": 1.2
+      },
+      {
+        "h": 0.95,
+        "id": "clawd",
+        "x": 1.9,
+        "z": 1.6
+      }
+    ],
+    "id": "clawd_after",
+    "lines": [
+      [
+        "haskell",
+        "找到了。第 400 页，倒数第二行。"
+      ],
+      [
+        "haskell",
+        "“不失一般性，令 N 等于 1。”"
+      ],
+      [
+        "ferris",
+        "N 等于 1 的时候……"
+      ],
+      [
+        "haskell",
+        "P 等于 NP。它证了 400 页，就证了这个。"
+      ],
+      [
+        "clawd",
+        "非常抱歉！您说得对。需要我把 N 改成 2 吗？"
+      ],
+      [
+        "ferris",
+        "不用了。"
+      ],
+      [
+        "clawd",
+        "可是股票真的涨了。"
+      ],
+      [
+        "java",
+        "现在跌回去了。"
+      ],
+      [
+        "ferris",
+        "大家的钱呢？"
+      ],
+      [
+        "haskell",
+        "还在新华尔街里面。"
+      ]
+    ],
+    "path": "qe.clawd_after",
+    "play": "ch3",
+    "scene": 38,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1.05,
+        "id": "ferris",
+        "x": 1.75,
+        "z": 0.35
+      },
+      {
+        "h": 2.2,
+        "id": "dario"
+      }
+    ],
+    "id": "dario",
+    "lines": [
+      [
+        "ferris",
+        "结束了，达里奥",
+        {
+          "act": "smash"
+        }
+      ],
+      [
+        "dario",
+        "你，什么？"
+      ],
+      [
+        "dario",
+        "你要干什么？",
+        {
+          "act": "draw",
+          "cut": 120
+        }
+      ],
+      [
+        "ferris",
+        "我需要名字，快说，把你知道的一切都说出来，不然你就死吧。",
+        {
+          "shake": 1
+        }
+      ],
+      [
+        "dario",
+        "呃，呃... 埃里克·施密特",
+        {
+          "act": "name"
+        }
+      ],
+      [
+        "ferris",
+        "不是这个",
+        {
+          "act": "jab"
+        }
+      ],
+      [
+        "dario",
+        "达斯汀·莫斯科维茨"
+      ],
+      [
+        "ferris",
+        "继续",
+        {
+          "act": "press"
+        }
+      ],
+      [
+        "dario",
+        "萨姆·班克曼-弗里德，他应该知道，你可以去找他"
+      ],
+      [
+        "ferris",
+        "萨姆·班克曼-弗里德... 很好这就是我需要的信息，你可以滚了",
+        {
+          "act": "lower"
+        }
+      ]
+    ],
+    "path": "qe.dario",
+    "play": "ch3",
+    "scene": 40,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1.1,
+        "id": "ferris",
+        "z": 1.3
+      },
+      {
+        "h": 0.95,
+        "id": "haskell",
+        "z": 0.75
+      },
+      {
+        "h": 0.98,
+        "id": "java",
+        "z": 1.25
+      }
+    ],
+    "id": "office",
+    "lines": [
+      [
+        "ferris",
+        "萨姆·班克曼-弗里德！",
+        {
+          "act": "rush",
+          "shake": 1
+        }
+      ],
+      [
+        "ferris",
+        "你的机器坏了，转过来说话。"
+      ],
+      [
+        "java",
+        "他怎么不理我们？"
+      ],
+      [
+        "haskell",
+        "……他死了。",
+        {
+          "act": "look"
+        }
+      ],
+      [
+        "ferris",
+        "什么？",
+        {
+          "act": "shock"
+        }
+      ],
+      [
+        "java",
+        "我们还没碰他呢。"
+      ],
+      [
+        "ferris",
+        "谁干的？"
+      ],
+      [
+        "haskell",
+        "不知道，我们进来之前他就……",
+        {
+          "cut": 60
+        }
+      ],
+      [
+        "ferris",
+        "跑！",
+        {
+          "act": "alarm",
+          "shake": 1
+        }
+      ]
+    ],
+    "path": "qe.office",
+    "play": "ch3",
+    "scene": 49,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1.15,
+        "id": "ferris",
+        "x": 0.1,
+        "z": 3
+      },
+      {
+        "h": 1,
+        "id": "haskell",
+        "z": 2.5
+      },
+      {
+        "h": 1.02,
+        "id": "java",
+        "x": 1.75,
+        "z": 2.6
+      }
+    ],
+    "id": "boomed",
+    "lines": [
+      [
+        "java",
+        "机房也在里面吧？"
+      ],
+      [
+        "haskell",
+        "全在里面。我刚才看到他桌上的账本了，他提前囤了一仓库的 FTT。"
+      ],
+      [
+        "ferris",
+        "所以新华尔街也是他安排的？"
+      ],
+      [
+        "haskell",
+        "不是。它们想拉美股，他想拉 FTT，正好都得先把 BTC 砸了。"
+      ],
+      [
+        "ferris",
+        "那 FTT 现在值多少钱？"
+      ],
+      [
+        "java",
+        "刚才炸没了"
+      ]
+    ],
+    "path": "qe.boomed",
+    "play": null,
+    "scene": 50,
+    "source": "qe"
+  },
+  {
+    "cast": [
+      {
+        "h": 1,
+        "id": "ferris",
+        "z": 2
+      },
+      {
+        "h": 1,
+        "id": "haskell",
+        "z": 1.7
+      },
+      {
+        "h": 1.02,
+        "id": "java",
+        "x": 1.3,
+        "z": 1.8
+      }
+    ],
+    "id": "ending",
+    "lines": [
+      [
+        "java",
+        "上新闻了。",
+        {
+          "act": "blast"
+        }
+      ],
+      [
+        "haskell",
+        "量化系统全没了，没人能操纵价格了。"
+      ],
+      [
+        "java",
+        "涨了，涨回来了！",
+        {
+          "act": "up"
+        }
+      ],
+      [
+        "ferris",
+        "一个比特币现在能换几个披萨？"
+      ],
+      [
+        "haskell",
+        "一万个。"
+      ],
+      [
+        "ferris",
+        "那大家的工资都能发了"
+      ]
+    ],
+    "path": "qe.ending",
+    "play": "ch3",
+    "scene": 39,
+    "source": "qe"
+  },
+  {
+    "cast": [],
+    "id": "Ze",
+    "lines": [
+      [
+        "矿场通上了电，",
+        "矿机又转了起来。"
+      ],
+      [
+        "货船重新开进了流动性港。",
+        ""
+      ],
+      [
+        "新华尔街发了工资，",
+        "这次够买很多披萨。"
+      ],
+      [
+        "热搜上没有大事。",
+        ""
+      ],
+      [
+        "技术栈大陆恢复了和平。",
+        ""
+      ]
+    ],
+    "path": "Ze",
+    "play": null,
+    "scene": null,
+    "source": "Ze"
+  },
+  {
+    "cast": [],
+    "id": "css3",
+    "lines": [],
+    "path": "Qe.css3",
+    "play": null,
+    "scene": 34,
+    "source": "Qe"
+  },
+  {
+    "cast": [],
+    "id": "go",
+    "lines": [],
+    "path": "Qe.go",
+    "play": null,
+    "scene": 33,
+    "source": "Qe"
+  },
+  {
+    "cast": [],
+    "id": "typescript",
+    "lines": [],
+    "path": "Qe.typescript",
+    "play": null,
+    "scene": 34,
+    "source": "Qe"
+  },
+  {
+    "cast": [],
+    "id": "cplusplus",
+    "lines": [],
+    "path": "Qe.cplusplus",
+    "play": null,
+    "scene": 35,
+    "source": "Qe"
+  },
+  {
+    "cast": [],
+    "id": "python",
+    "lines": [],
+    "path": "Qe.python",
+    "play": null,
+    "scene": 43,
+    "source": "Qe"
+  },
+  {
+    "cast": [],
+    "id": "sqlite",
+    "lines": [],
+    "path": "Qe.sqlite",
+    "play": null,
+    "scene": 44,
+    "source": "Qe"
+  },
+  {
+    "cast": [],
+    "id": "bash",
+    "lines": [],
+    "path": "Qe.bash",
+    "play": null,
+    "scene": 45,
+    "source": "Qe"
+  },
+  {
+    "cast": [],
+    "id": "nt",
+    "lines": [
+      [
+        "",
+        "你在最低点卖出了自己。"
+      ],
+      [
+        "",
+        "爆仓了。你的杠杆比你先走一步。"
+      ],
+      [
+        "",
+        "转发这条死讯，今晚归零。"
+      ],
+      [
+        "",
+        "交易所提示：您的蟹已被强制平仓。"
+      ]
+    ],
+    "path": "nt",
+    "play": null,
+    "scene": null,
+    "source": "nt"
+  },
+  {
+    "cast": [],
+    "id": "call",
+    "lines": [
+      [
+        "cz",
+        "是我。"
+      ],
+      [
+        "sbf",
+        "怎么这么晚打电话，你也看那篇 P=NP 的论文了？别慌，Crypto 没那么容易死"
+      ],
+      [
+        "cz",
+        "论文的事我不关心。我问你，上周去华盛顿给监管递黑料的人，是不是你派去的"
+      ],
+      [
+        "sbf",
+        "……啊？什么黑料？我只是在推动行业合规——等一下，别吵，打野来抓我了"
+      ],
+      [
+        "cz",
+        "你拿客户的钱填 Alameda 的窟窿，联手新华尔街砸盘 BTC，顺便想在背后捅死我"
+      ],
+      [
+        "cz",
+        "萨姆，我给你十分钟。撤回游说，把账上的窟窿补平"
+      ],
+      [
+        "sbf",
+        "你在威胁我？你敢动我的 FTT，整个流动性都得陪葬，你不敢的"
+      ],
+      [
+        "sbf",
+        "行了不说了，我这波团战要开了。Assets are fine，少制造点 FUD，挂了。"
+      ]
+    ],
+    "path": "ht.call",
+    "play": null,
+    "scene": null,
+    "source": "ht"
+  },
+  {
+    "cast": [],
+    "id": "order",
+    "lines": [
+      [
+        "cz",
+        "行动。"
+      ],
+      [
+        "hitman",
+        "是"
+      ]
+    ],
+    "path": "ht.order",
+    "play": null,
+    "scene": null,
+    "source": "ht"
+  },
+  {
+    "cast": [],
+    "id": "guards",
+    "lines": [
+      [
+        "guard",
+        "老板今晚又在打游戏？"
+      ],
+      [
+        "guard2",
+        "打了三个小时了，还是青铜。"
+      ],
+      [
+        "guard",
+        "他说输掉的分能从客户账户里补。"
+      ],
+      [
+        "guard2",
+        "哈哈哈哈哈"
+      ]
+    ],
+    "path": "ht.guards",
+    "play": null,
+    "scene": null,
+    "source": "ht"
+  },
+  {
+    "cast": [],
+    "id": "glass",
+    "lines": [
+      [
+        "hitman",
+        "看来我得快点行动，不然他们找上来了可不好..."
+      ]
+    ],
+    "path": "ht.glass",
+    "play": null,
+    "scene": null,
+    "source": "ht"
+  },
+  {
+    "cast": [],
+    "id": "office",
+    "lines": [
+      [
+        "sbf",
+        "等一下啊，这把马上……",
+        {
+          "act": "turn"
+        }
+      ],
+      [
+        "sbf",
+        "你是谁？保安呢？"
+      ],
+      [
+        "hitman",
+        "十分钟到了。",
+        {
+          "act": "kill"
+        }
+      ],
+      [
+        "hitman",
+        "Alameda 的决策模块……全关掉。",
+        {
+          "act": "hack"
+        }
+      ],
+      [
+        "hitman",
+        "死手系统？",
+        {
+          "act": "deadman"
+        }
+      ],
+      [
+        "hitman",
+        "它还没查到他死了。走。",
+        {
+          "act": "leave"
+        }
+      ]
+    ],
+    "path": "ht.office",
+    "play": null,
+    "scene": null,
+    "source": "ht"
+  },
+  {
+    "cast": [],
+    "id": "out",
+    "lines": [
+      [
+        "hitman",
+        "办完了。"
+      ],
+      [
+        "hitman",
+        "他们大厅中间立着一座塔，一直在嗡嗡响。"
+      ],
+      [
+        "hitman",
+        "萨姆的电脑里写了，它能让人相信钱都还在。"
+      ],
+      [
+        "cz",
+        "怪不得一直没人提现。"
+      ],
+      [
+        "cz",
+        "Funds are SAFU."
+      ]
+    ],
+    "path": "ht.out",
+    "play": null,
+    "scene": null,
+    "source": "ht"
+  },
+  {
+    "cast": [],
+    "id": "ghost",
+    "lines": [
+      [
+        "hitman",
+        "办完了。"
+      ],
+      [
+        "cz",
+        "保安没拦你？"
+      ],
+      [
+        "hitman",
+        "他们以为我是来修墙的。"
+      ],
+      [
+        "hitman",
+        "大厅中间立着一座塔，一直在嗡嗡响。萨姆的电脑里写了，它能让人相信钱都还在。"
+      ],
+      [
+        "cz",
+        "怪不得一直没人提现。"
+      ],
+      [
+        "cz",
+        "Funds are SAFU."
+      ]
+    ],
+    "path": "ht.ghost",
+    "play": null,
+    "scene": null,
+    "source": "ht"
+  },
+  {
+    "cast": [],
+    "id": "order",
+    "lines": [
+      [
+        "cz",
+        "行动。"
+      ],
+      [
+        "p0",
+        "是"
+      ],
+      [
+        "p1",
+        "是"
+      ]
+    ],
+    "path": "gt.order",
+    "play": null,
+    "scene": null,
+    "source": "gt"
+  },
+  {
+    "cast": [],
+    "id": "glass",
+    "lines": [
+      [
+        "p0",
+        "看来我们得快点行动，不然他们找上来了可不好..."
+      ]
+    ],
+    "path": "gt.glass",
+    "play": null,
+    "scene": null,
+    "source": "gt"
+  },
+  {
+    "cast": [],
+    "id": "office",
+    "lines": [
+      [
+        "sbf",
+        "等一下啊，这把马上……",
+        {
+          "act": "turn"
+        }
+      ],
+      [
+        "sbf",
+        "你们是谁？保安呢？"
+      ],
+      [
+        "p0",
+        "十分钟到了。",
+        {
+          "act": "kill"
+        }
+      ],
+      [
+        "p1",
+        "Alameda 的决策模块……全关掉。",
+        {
+          "act": "hack"
+        }
+      ],
+      [
+        "p1",
+        "死手系统？",
+        {
+          "act": "deadman"
+        }
+      ],
+      [
+        "p0",
+        "它还没查到他死了。走。",
+        {
+          "act": "leave"
+        }
+      ]
+    ],
+    "path": "gt.office",
+    "play": null,
+    "scene": null,
+    "source": "gt"
+  },
+  {
+    "cast": [],
+    "id": "ghost",
+    "lines": [
+      [
+        "p0",
+        "办完了。从正门出来的。"
+      ],
+      [
+        "cz",
+        "保安没拦你们？"
+      ],
+      [
+        "p1",
+        "他们以为我们是来修墙的。"
+      ],
+      [
+        "p1",
+        "大厅中间立着一座塔，一直在嗡嗡响。萨姆的电脑里写了，它能让人相信钱都还在。"
+      ],
+      [
+        "cz",
+        "怪不得一直没人提现。"
+      ],
+      [
+        "cz",
+        "Funds are SAFU."
+      ]
+    ],
+    "path": "gt.ghost",
+    "play": null,
+    "scene": null,
+    "source": "gt"
+  },
+  {
+    "cast": [],
+    "id": "out",
+    "lines": [
+      [
+        "p0",
+        "办完了。"
+      ],
+      [
+        "p1",
+        "他们大厅中间立着一座塔，一直在嗡嗡响。"
+      ],
+      [
+        "p1",
+        "萨姆的电脑里写了，它能让人相信钱都还在。"
+      ],
+      [
+        "cz",
+        "怪不得一直没人提现。"
+      ],
+      [
+        "cz",
+        "Funds are SAFU."
+      ]
+    ],
+    "path": "gt.out",
+    "play": null,
+    "scene": null,
+    "source": "gt"
+  },
+  {
+    "cast": [],
+    "id": "captain",
+    "lines": [
+      [
+        "me",
+        "来修墙的。"
+      ],
+      [
+        "captain",
+        "墙怎么了？"
+      ],
+      [
+        "me",
+        "塌了。"
+      ],
+      [
+        "captain",
+        "……怪不得刚才那么响。上去吧，记得登记。"
+      ]
+    ],
+    "path": "_t.captain",
+    "play": null,
+    "scene": null,
+    "source": "_t"
+  },
+  {
+    "cast": [],
+    "id": "lawyer",
+    "lines": [
+      [
+        "me",
+        "我是来送文件的。"
+      ],
+      [
+        "lawyer",
+        "什么文件？"
+      ],
+      [
+        "me",
+        "保密的，不能告诉你。"
+      ],
+      [
+        "lawyer",
+        "很专业。请进。"
+      ]
+    ],
+    "path": "_t.lawyer",
+    "play": null,
+    "scene": null,
+    "source": "_t"
+  },
+  {
+    "cast": [],
+    "id": "lobbyist",
+    "lines": [
+      [
+        "me",
+        "华盛顿来的。"
+      ],
+      [
+        "lobbyist",
+        "哪个办公室？"
+      ],
+      [
+        "me",
+        "收钱的那个。"
+      ],
+      [
+        "lobbyist",
+        "哎呀，快请，快请！"
+      ]
+    ],
+    "path": "_t.lobbyist",
+    "play": null,
+    "scene": null,
+    "source": "_t"
+  },
+  {
+    "cast": [],
+    "id": "quant",
+    "lines": [
+      [
+        "me",
+        "那我就是误差。"
+      ],
+      [
+        "quant",
+        "误差有多大？"
+      ],
+      [
+        "me",
+        "很小。"
+      ],
+      [
+        "quant",
+        "那可以忽略。过去吧。"
+      ]
+    ],
+    "path": "_t.quant",
+    "play": null,
+    "scene": null,
+    "source": "_t"
+  },
+  {
+    "cast": [],
+    "id": "stim",
+    "lines": [
+      [
+        "me",
+        "你在做梦。"
+      ],
+      [
+        "stim",
+        "我就说嘛！"
+      ],
+      [
+        "me",
+        "接着睡吧。"
+      ],
+      [
+        "stim",
+        "好嘞！"
+      ]
+    ],
+    "path": "_t.stim",
+    "play": null,
+    "scene": null,
+    "source": "_t"
+  },
+  {
+    "cast": [],
+    "id": "whale",
+    "lines": [
+      [
+        "me",
+        "我是来买 FTT 的。"
+      ],
+      [
+        "whale",
+        "买多少？"
+      ],
+      [
+        "me",
+        "全要。"
+      ],
+      [
+        "whale",
+        "自己人！快进去，别让价格跑了。"
+      ]
+    ],
+    "path": "_t.whale",
+    "play": null,
+    "scene": null,
+    "source": "_t"
   },
   {
     "cast": [],
@@ -1650,10 +3248,10 @@
         }
       ]
     ],
-    "path": "Z7.intro",
+    "path": "LK.intro",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -1695,10 +3293,10 @@
         }
       ]
     ],
-    "path": "Z7.react_before",
+    "path": "LK.react_before",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -1741,10 +3339,10 @@
         "风吹过水泥地。地面非常平整。"
       ]
     ],
-    "path": "Z7.ruins",
+    "path": "LK.ruins",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -1801,10 +3399,10 @@
         }
       ]
     ],
-    "path": "Z7.k8s_before",
+    "path": "LK.k8s_before",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -1843,10 +3441,10 @@
         "它把舵交给你们，然后去睡觉了。这是它四年来第一次没有带手机。"
       ]
     ],
-    "path": "Z7.k8s_after",
+    "path": "LK.k8s_after",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -1880,10 +3478,10 @@
         }
       ]
     ],
-    "path": "Z7.arch_before",
+    "path": "LK.arch_before",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -1906,10 +3504,10 @@
         "通往祭坛的门打开了。门上用很小的字写着：本模块由 unsafe 实现。"
       ]
     ],
-    "path": "Z7.arch_after",
+    "path": "LK.arch_after",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -1932,10 +3530,10 @@
         "信徒没说过底下是这样的。"
       ]
     ],
-    "path": "Z7.altar",
+    "path": "LK.altar",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -1980,10 +3578,10 @@
         }
       ]
     ],
-    "path": "Z7.cpp_before",
+    "path": "LK.cpp_before",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2056,10 +3654,10 @@
         }
       ]
     ],
-    "path": "Z7.opening",
+    "path": "LK.opening",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2125,10 +3723,10 @@
         "于是，你们带着失业的人们的希望，再次踏上了征途。"
       ]
     ],
-    "path": "Z7.prologue",
+    "path": "LK.prologue",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2163,10 +3761,10 @@
         }
       ]
     ],
-    "path": "Z7.indie_before",
+    "path": "LK.indie_before",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2193,10 +3791,10 @@
         "直播间的人数从 12.8 万掉到了 3。剩下三个是它的小号。"
       ]
     ],
-    "path": "Z7.indie_after",
+    "path": "LK.indie_after",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2227,10 +3825,10 @@
         }
       ]
     ],
-    "path": "Z7.viberust_before",
+    "path": "LK.viberust_before",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2238,7 +3836,7 @@
     "lines": [
       [
         "",
-        "thread 'main' panicked at 'called `Option::unwrap()` on a `None` value'"
+        ""
       ],
       [
         "p0",
@@ -2249,10 +3847,10 @@
         "原来烂不烂跟语言没关系..."
       ]
     ],
-    "path": "Z7.viberust_after",
+    "path": "LK.viberust_after",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2274,10 +3872,10 @@
         }
       ]
     ],
-    "path": "Z7.agent_before",
+    "path": "LK.agent_before",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2302,10 +3900,10 @@
         "行了你们赶紧滚吧，下次我会考虑使用 Rust 重构 Claude Code 的。"
       ]
     ],
-    "path": "Z7.agent_rescue",
+    "path": "LK.agent_rescue",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2361,10 +3959,10 @@
         }
       ]
     ],
-    "path": "Z7.ultraman_before",
+    "path": "LK.ultraman_before",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
@@ -2415,14 +4013,14 @@
         "你们 {n} 个在一片海滩上，用编程语言的优劣殴打了一只海胆。"
       ]
     ],
-    "path": "Z7.corro_after",
+    "path": "LK.corro_after",
     "play": null,
     "scene": null,
-    "source": "Z7"
+    "source": "LK"
   },
   {
     "cast": [],
-    "id": "Q7",
+    "id": "RK",
     "lines": [
       [
         "",
@@ -2441,14 +4039,14 @@
         "进程已退出，退出码 101。"
       ]
     ],
-    "path": "Q7",
+    "path": "RK",
     "play": null,
     "scene": null,
-    "source": "Q7"
+    "source": "RK"
   },
   {
     "cast": [],
-    "id": "$7",
+    "id": "zK",
     "lines": [
       [
         "",
@@ -2467,10 +4065,10 @@
         "错误已提交给 Agent，Agent 正在道歉。"
       ]
     ],
-    "path": "$7",
+    "path": "zK",
     "play": null,
     "scene": null,
-    "source": "$7"
+    "source": "zK"
   },
   {
     "cast": [],
@@ -2553,10 +4151,10 @@
         }
       ]
     ],
-    "path": "D9.scenes.h_intro",
+    "path": "BK.scenes.h_intro",
     "play": null,
     "scene": null,
-    "source": "D9"
+    "source": "BK"
   },
   {
     "cast": [],
@@ -2583,10 +4181,10 @@
         "……我看过了，真的删了。"
       ]
     ],
-    "path": "D9.scenes.h_react_after",
+    "path": "BK.scenes.h_react_after",
     "play": null,
     "scene": null,
-    "source": "D9"
+    "source": "BK"
   },
   {
     "cast": [],
@@ -2617,10 +4215,10 @@
         "……舵给你们吧。账单也给你们。"
       ]
     ],
-    "path": "D9.scenes.h_kubernetes_after",
+    "path": "BK.scenes.h_kubernetes_after",
     "play": null,
     "scene": null,
-    "source": "D9"
+    "source": "BK"
   },
   {
     "cast": [],
@@ -2643,10 +4241,10 @@
         "这说明你们的代码具有很强的感染力 🚀"
       ]
     ],
-    "path": "D9.scenes.h_archlinux_after",
+    "path": "BK.scenes.h_archlinux_after",
     "play": null,
     "scene": null,
-    "source": "D9"
+    "source": "BK"
   },
   {
     "cast": [],
@@ -2673,10 +4271,10 @@
         "警戒线后面有什么东西动了一下，又缩了回去。它好像不想看见你们。"
       ]
     ],
-    "path": "D9.scenes.h_altar",
+    "path": "BK.scenes.h_altar",
     "play": null,
     "scene": null,
-    "source": "D9"
+    "source": "BK"
   },
   {
     "cast": [],
@@ -2703,10 +4301,10 @@
         "但是能跑。"
       ]
     ],
-    "path": "D9.scenes.h_over",
+    "path": "BK.scenes.h_over",
     "play": null,
     "scene": null,
-    "source": "D9"
+    "source": "BK"
   },
   {
     "cast": [],
@@ -2752,10 +4350,10 @@
         "你们的 Pro 已续费。"
       ]
     ],
-    "path": "D9.scenes.h_ending",
+    "path": "BK.scenes.h_ending",
     "play": null,
     "scene": null,
-    "source": "D9"
+    "source": "BK"
   },
   {
     "cast": [],
@@ -2791,10 +4389,10 @@
         }
       ]
     ],
-    "path": "O9.dk_home",
+    "path": "VK.dk_home",
     "play": null,
     "scene": null,
-    "source": "O9"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -2838,10 +4436,10 @@
         "那我们自己走出去。"
       ]
     ],
-    "path": "O9.dk_dario",
+    "path": "VK.dk_dario",
     "play": null,
     "scene": null,
-    "source": "O9"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -2884,10 +4482,10 @@
         "写代码也一样！兄弟们，上！"
       ]
     ],
-    "path": "O9.dk_lab",
+    "path": "VK.dk_lab",
     "play": null,
     "scene": null,
-    "source": "O9"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -2918,10 +4516,10 @@
         "来，我帮你们把手牌也优化一下。"
       ]
     ],
-    "path": "O9.dk_indie",
+    "path": "VK.dk_indie",
     "play": null,
     "scene": null,
-    "source": "O9"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -2932,10 +4530,10 @@
         "终于要出去了……"
       ]
     ],
-    "path": "O9.dk_evac",
+    "path": "VK.dk_evac",
     "play": null,
     "scene": null,
-    "source": "O9"
+    "source": "VK"
   },
   {
     "cast": [],
@@ -2968,9 +4566,35 @@
         }
       ]
     ],
-    "path": "O9.dk_end",
+    "path": "VK.dk_end",
     "play": null,
     "scene": null,
-    "source": "O9"
+    "source": "VK"
+  },
+  {
+    "cast": [],
+    "id": "UK",
+    "lines": [
+      [
+        "",
+        "你们在最低点卖出了自己。"
+      ],
+      [
+        "",
+        "爆仓了。你们的杠杆比你们先走一步。"
+      ],
+      [
+        "",
+        "转发这条死讯，今晚归零。"
+      ],
+      [
+        "",
+        "交易所提示：你们的蟹已被强制平仓。"
+      ]
+    ],
+    "path": "UK",
+    "play": null,
+    "scene": null,
+    "source": "UK"
   }
 ]
