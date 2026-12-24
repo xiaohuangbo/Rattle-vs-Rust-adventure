@@ -46,6 +46,9 @@
 
 `original/packs/` 里现在躺着 **125MB / 191 个 .pak**，全量校验过，一个不差。
 
+清单 `scenes` 里的 1133 个素材（第三章 55 个 `stages/ch3/*.glb`、alameda 过场视频、ch3sky、boom 帧、新卡牌/蟹图/圣物/音效等）也已全部以散文件同步到 `original/assets/`，本地引擎不依赖 pack 懒加载也能直接命中。
+更新原版后跑一次 `python3 tools/sync_assets.py` 就能把缺的补齐（`--check` 只检查不下载）。
+
 你可能会问：密钥都给你了，加密有个屁用。
 对，有个屁用，一眼丁真鉴定为溜溜梅网络架构。但这就是原版的架构，我们照搬，不然它前端不认。
 
@@ -187,6 +190,10 @@ Origin: https://cubk.cn        ->  200 / 101
 
 登录完会自动跳回 `http://127.0.0.1:8787/`（游戏本体），不是 8788。
 
+cookie 存在 **`~/.config/crab-adventure/upstream.json`**（用户级，不跟安装目录走）。
+仓库副本、`dist/` 副本、解压出来的包，读的都是同一份——换目录不用再配一次。
+想换位置：设 `CRAB_STATE` 环境变量。
+
 页面上的「当前状态」会拿 cookie 真打一次官方 `/api/me`：
 
 - 显示「已登录：xxx」= cookie 有效
@@ -276,7 +283,7 @@ bazel build //host:crab
 原神/          原版前端 + 全部素材（一行没改，只打补丁）
   脚刹/              game-DULgU3LV.js 等
   包包/           192 个加密 .pak（125MB）
-  产业/          直链素材（卡牌 160、螃蟹 64、音乐 182…）
+  产业/          直链素材（卡牌 269、螃蟹 170、音乐 198…）
 主人/              Rattle 引擎（HTTP + WebSocket + 账号 + 存档）
   国内漏洞响应平台/网页套接字.rt        WebSocket：大厅 + 房间
   国内漏洞响应平台/情况.rt     REST + 游戏状态

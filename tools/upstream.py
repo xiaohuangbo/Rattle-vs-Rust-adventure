@@ -57,12 +57,13 @@ UA = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-# 仓库里脚本在 tools/ 下，状态放仓库根的 build/；
-# 打包后脚本在包根，状态就放包根的 build/。
-if os.path.basename(HERE) == 'tools':
-    STATE_FILE = os.path.join(ROOT, 'build', 'upstream.json')
-else:
-    STATE_FILE = os.path.join(HERE, 'build', 'upstream.json')
+
+# cookie 是**用户级**设置，不能跟着安装目录走。
+# 放在 ~/.config/crab-adventure/ 下，仓库副本、dist 副本、解压出来的包全都读同一份。
+# 想用别的位置：设 CRAB_STATE 环境变量。
+STATE_FILE = os.environ.get(
+    'CRAB_STATE',
+    os.path.join(os.path.expanduser('~'), '.config', 'crab-adventure', 'upstream.json'))
 
 WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
 
@@ -160,7 +161,19 @@ def load_state():
         with open(STATE_FILE, encoding='utf-8') as f:
             return json.load(f)
     except Exception:
-        return {'cookie': '', 'name': ''}
+        pass
+    # 老版本把状态放在安装目录里；迁一次到全局位置，免得换目录就丢。
+    for old in (os.path.join(ROOT, 'build', 'upstream.json'),
+                os.path.join(HERE, 'build', 'upstream.json')):
+        try:
+            with open(old, encoding='utf-8') as f:
+                st = json.load(f)
+            if st.get('cookie'):
+                save_state(st)
+                return st
+        except Exception:
+            continue
+    return {'cookie': '', 'name': ''}
 
 
 def save_state(st):
